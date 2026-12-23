@@ -909,8 +909,10 @@
           .map(x => `<tr><td>${x.role_name}</td><td><span class="pill ${x.category === 'Data' ? 'pill-teal' : ''}">${x.category}</span></td><td class="num-col">${x.open_jobs}</td></tr>`)
           .join('');
 
-        // Category AI Table
-        document.getElementById('cat-ai-body').innerHTML = d.by_category.map(x => `
+        // Category AI Table (sorted descending by AI share %)
+        document.getElementById('cat-ai-body').innerHTML = [...d.by_category]
+          .sort((a, b) => (b.ai_share_pct - a.ai_share_pct) || (b.ai_jobs - a.ai_jobs))
+          .map(x => `
           <tr>
             <td><strong>${x.category}</strong></td>
             <td class="num-col">${x.open_jobs}</td>
