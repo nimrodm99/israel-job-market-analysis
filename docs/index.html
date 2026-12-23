@@ -967,9 +967,18 @@
         renderRoles();
 
         // Unclassified Table
-        document.getElementById('unclass-body').innerHTML = d.top_unclassified_titles
-          .map(x => `<tr><td>${x.raw_title}</td><td class="num-col">${x.count}</td></tr>`)
-          .join('');
+        window._unclassRows = d.top_unclassified_titles || [];
+        window._renderUnclass = () => {
+          const isHe = document.documentElement.lang === 'he';
+          document.getElementById('unclass-body').innerHTML = window._unclassRows
+            .map(x => {
+              const display = isHe ? x.raw_title : (x.title_en || x.raw_title);
+              const tip = (!isHe && x.title_en && x.title_en !== x.raw_title) ? ` title="${x.raw_title}"` : '';
+              return `<tr><td${tip}>${display}</td><td class="num-col">${x.count}</td></tr>`;
+            })
+            .join('');
+        };
+        window._renderUnclass();
 
         // Top 15 Normalized Roles Chart (Overview)
         const topRoles = d.by_role.filter(r => r.role_name !== 'Other/Unclassified').slice(0, 15);
@@ -1106,7 +1115,7 @@
         const getFiltered = () => {
           const q = searchEl.value.trim().toLowerCase();
           return allJobs.filter(j =>
-            (!q || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q) || j.role.toLowerCase().includes(q)) &&
+            (!q || j.title.toLowerCase().includes(q) || (j.title_en || '').toLowerCase().includes(q) || j.company.toLowerCase().includes(q) || j.role.toLowerCase().includes(q)) &&
             (roleEl.value === 'all' || j.role === roleEl.value) &&
             (compEl.value === 'all' || j.company === compEl.value) &&
             (cityEl.value === 'all' || j.city === cityEl.value) &&
@@ -1118,6 +1127,7 @@
         const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
         const render = () => {
+          const isHe = document.documentElement.lang === 'he';
           const filtered = getFiltered();
           const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
           if (currentPage > totalPages) currentPage = totalPages;
@@ -1129,9 +1139,12 @@
           document.getElementById('jobs-prev').disabled = currentPage <= 1;
           document.getElementById('jobs-next').disabled = currentPage >= totalPages;
 
-          document.getElementById('open-jobs-body').innerHTML = pageRows.map(j => `
+          document.getElementById('open-jobs-body').innerHTML = pageRows.map(j => {
+            const displayTitle = isHe ? j.title : (j.title_en || j.title);
+            const tip = (!isHe && j.title_en && j.title_en !== j.title) ? ` title="${esc(j.title)}"` : '';
+            return `
             <tr>
-              <td style="font-weight:500;">${esc(j.title)}</td>
+              <td style="font-weight:500;"${tip}>${esc(displayTitle)}</td>
               <td><span class="pill ${j.category === 'Other/Unclassified' ? 'pill-amber' : j.category === 'Data' ? 'pill-teal' : ''}">${esc(j.role)}</span></td>
               <td>${esc(j.company)}</td>
               <td style="white-space:nowrap;">${esc(j.city)}</td>
@@ -1139,8 +1152,10 @@
               <td>${j.is_ai ? '<span class="pill pill-amber">AI</span>' : ''}</td>
               <td style="white-space:nowrap;">${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;font-weight:500;">View →</a>` : '—'}</td>
             </tr>
-          `).join('');
+          `;
+          }).join('');
         };
+        window._renderOpenJobs = render;
 
         [searchEl, roleEl, compEl, cityEl, catEl, aiEl].forEach(el => {
           el.addEventListener(el === searchEl ? 'input' : 'change', () => { currentPage = 1; render(); });
@@ -1301,6 +1316,8 @@
         const m = lu.textContent.match(/\d{4}-\d{2}-\d{2}/);
         if (m) lu.textContent = isHe ? `עודכן לאחרונה: ${m[0]} UTC` : `Last updated: ${m[0]} UTC`;
       }
+      if (window._renderOpenJobs) window._renderOpenJobs();
+      if (window._renderUnclass) window._renderUnclass();
     }
 
     document.querySelectorAll('.lang-btn').forEach(btn => {

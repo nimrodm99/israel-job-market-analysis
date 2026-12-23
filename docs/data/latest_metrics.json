@@ -3,10 +3,10 @@
   "total_open_jobs": 647,
   "total_closed_jobs": 0,
   "companies_tracked": 64,
-  "classified_jobs": 416,
-  "coverage_pct": 64.3,
-  "unclassified_jobs": 231,
-  "manager_jobs": 86,
+  "classified_jobs": 430,
+  "coverage_pct": 66.5,
+  "unclassified_jobs": 217,
+  "manager_jobs": 92,
   "ai_mentioned_jobs": 244,
   "ai_mention_share_pct": 37.7,
   "by_ats": {
@@ -18,33 +18,33 @@
   "by_category": [
     {
       "category": "Other/Unclassified",
-      "open_jobs": 269,
+      "open_jobs": 255,
       "ai_jobs": 58,
-      "ai_share_pct": 21.6
+      "ai_share_pct": 22.7
     },
     {
       "category": "Software",
-      "open_jobs": 115,
+      "open_jobs": 116,
       "ai_jobs": 48,
-      "ai_share_pct": 41.7
+      "ai_share_pct": 41.4
     },
     {
       "category": "Product",
-      "open_jobs": 71,
+      "open_jobs": 73,
       "ai_jobs": 36,
-      "ai_share_pct": 50.7
+      "ai_share_pct": 49.3
     },
     {
       "category": "GTM",
-      "open_jobs": 65,
+      "open_jobs": 67,
       "ai_jobs": 26,
-      "ai_share_pct": 40.0
+      "ai_share_pct": 38.8
     },
     {
       "category": "Business Operations",
-      "open_jobs": 41,
+      "open_jobs": 50,
       "ai_jobs": 7,
-      "ai_share_pct": 17.1
+      "ai_share_pct": 14.0
     },
     {
       "category": "Platform/Infrastructure",
@@ -87,22 +87,22 @@
     {
       "role_name": "Other/Unclassified",
       "category": "Other/Unclassified",
-      "open_jobs": 269
+      "open_jobs": 255
     },
     {
       "role_name": "Backend Engineer",
       "category": "Software",
-      "open_jobs": 88
+      "open_jobs": 89
     },
     {
       "role_name": "Product Manager",
       "category": "Product",
-      "open_jobs": 52
+      "open_jobs": 53
     },
     {
       "role_name": "Account Executive",
       "category": "GTM",
-      "open_jobs": 17
+      "open_jobs": 18
     },
     {
       "role_name": "Security Engineer",
@@ -117,7 +117,7 @@
     {
       "role_name": "Project Manager",
       "category": "Product",
-      "open_jobs": 12
+      "open_jobs": 13
     },
     {
       "role_name": "Data Scientist",
@@ -132,6 +132,16 @@
     {
       "role_name": "Software Architect",
       "category": "Software",
+      "open_jobs": 10
+    },
+    {
+      "role_name": "Legal Counsel",
+      "category": "Business Operations",
+      "open_jobs": 10
+    },
+    {
+      "role_name": "Operations Manager",
+      "category": "Business Operations",
       "open_jobs": 10
     },
     {
@@ -165,11 +175,6 @@
       "open_jobs": 9
     },
     {
-      "role_name": "Operations Manager",
-      "category": "Business Operations",
-      "open_jobs": 9
-    },
-    {
       "role_name": "Data Engineer",
       "category": "Data",
       "open_jobs": 8
@@ -180,13 +185,18 @@
       "open_jobs": 8
     },
     {
+      "role_name": "Account Manager",
+      "category": "GTM",
+      "open_jobs": 7
+    },
+    {
       "role_name": "Security Researcher",
       "category": "Cybersecurity",
       "open_jobs": 7
     },
     {
-      "role_name": "Account Manager",
-      "category": "GTM",
+      "role_name": "Accountant",
+      "category": "Business Operations",
       "open_jobs": 6
     },
     {
@@ -202,11 +212,6 @@
     {
       "role_name": "Frontend Engineer",
       "category": "Software",
-      "open_jobs": 5
-    },
-    {
-      "role_name": "Accountant",
-      "category": "Business Operations",
       "open_jobs": 5
     },
     {
@@ -232,11 +237,6 @@
     {
       "role_name": "SRE",
       "category": "Platform/Infrastructure",
-      "open_jobs": 4
-    },
-    {
-      "role_name": "Legal Counsel",
-      "category": "Business Operations",
       "open_jobs": 4
     },
     {
@@ -310,6 +310,11 @@
       "open_jobs": 2
     },
     {
+      "role_name": "Fraud/Risk Analyst",
+      "category": "Business Operations",
+      "open_jobs": 1
+    },
+    {
       "role_name": "UX Designer",
       "category": "Design",
       "open_jobs": 1
@@ -368,19 +373,19 @@
   "by_seniority": [
     {
       "seniority": "Unknown",
-      "open_jobs": 334
+      "open_jobs": 317
     },
     {
       "seniority": "Senior",
-      "open_jobs": 133
+      "open_jobs": 140
     },
     {
       "seniority": "Manager",
-      "open_jobs": 125
+      "open_jobs": 130
     },
     {
       "seniority": "Lead",
-      "open_jobs": 34
+      "open_jobs": 39
     },
     {
       "seniority": "Director",
@@ -1102,102 +1107,127 @@
   "top_unclassified_titles": [
     {
       "raw_title": "בנקאי.ת שירות",
+      "title_en": "Service Banker",
       "count": 12
     },
     {
       "raw_title": "בנקאי.ת שירות טלפוני לדיסקונט 360 בראשון לציון",
+      "title_en": "Phone Service Banker - Discount 360 (Rishon LeZion)",
       "count": 7
     },
     {
       "raw_title": "בנקאים.ות לסניפי השפלה והדרום",
+      "title_en": "Branch Bankers - Shfela & South",
       "count": 3
     },
     {
       "raw_title": "רכז.ת עסקים - סניף הרצליה",
+      "title_en": "Business Banking Coordinator - Herzliya Branch",
       "count": 3
     },
     {
       "raw_title": "בנקאי.ת שירות טלפוני - פריסה ארצית",
+      "title_en": "Phone Service Banker - Nationwide",
       "count": 3
     },
     {
       "raw_title": "יועץ.ת השקעו דובר.ת צרפתית",
+      "title_en": "Investment Advisor (French Speaker)",
       "count": 3
     },
     {
       "raw_title": "בנקאי.ת שירות במרחב השרון והצפון",
+      "title_en": "Service Banker - Sharon & North",
       "count": 3
     },
     {
       "raw_title": "Senior Infrastructure Developer",
+      "title_en": "Senior Infrastructure Developer",
       "count": 3
     },
     {
       "raw_title": "AI R&D Forward Deployment Engineer",
+      "title_en": "AI R&D Forward Deployment Engineer",
       "count": 2
     },
     {
       "raw_title": "R&D Director",
+      "title_en": "R&D Director",
       "count": 2
     },
     {
       "raw_title": "אחראי.ת ניהול סיכונים מומחה.ית",
+      "title_en": "Senior Risk Management Specialist",
       "count": 2
     },
     {
       "raw_title": "בנקאי.ת בק אופיס למרכז מזומנים",
+      "title_en": "Back-Office Banker - Cash Center",
       "count": 2
     },
     {
       "raw_title": "Engagement Operations Specialist",
+      "title_en": "Engagement Operations Specialist",
       "count": 2
     },
     {
       "raw_title": "SW Development Team Leader",
+      "title_en": "SW Development Team Leader",
       "count": 2
     },
     {
       "raw_title": "Senior C/C++ Core Developer",
+      "title_en": "Senior C/C++ Core Developer",
       "count": 2
     },
     {
       "raw_title": "QA Performance Engineer",
+      "title_en": "QA Performance Engineer",
       "count": 2
     },
     {
       "raw_title": "Linux Kernel Developer",
+      "title_en": "Linux Kernel Developer",
       "count": 2
     },
     {
       "raw_title": "Strategy & Ops Senior Lead",
+      "title_en": "Strategy & Ops Senior Lead",
       "count": 1
     },
     {
       "raw_title": "User communications Product leader",
+      "title_en": "User communications Product leader",
       "count": 1
     },
     {
       "raw_title": "Chief Information Security Officer",
+      "title_en": "Chief Information Security Officer",
       "count": 1
     },
     {
       "raw_title": "Senior Car Insurance Pricing Expert (Relocation to TLV)",
+      "title_en": "Senior Car Insurance Pricing Expert (Relocation to TLV)",
       "count": 1
     },
     {
       "raw_title": "Senior Car Insurance Pricing Expert",
+      "title_en": "Senior Car Insurance Pricing Expert",
       "count": 1
     },
     {
       "raw_title": "IT Manager, AI Ops",
+      "title_en": "IT Manager, AI Ops",
       "count": 1
     },
     {
       "raw_title": "Senior IT Systems Engineer",
+      "title_en": "Senior IT Systems Engineer",
       "count": 1
     },
     {
       "raw_title": "Ecosystem Startups, Account Director",
+      "title_en": "Ecosystem Startups, Account Director",
       "count": 1
     }
   ]

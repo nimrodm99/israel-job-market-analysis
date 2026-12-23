@@ -129,12 +129,26 @@ def load_skills(seed_path: Path) -> list[tuple[str, re.Pattern[str]]]:
     return skills
 
 
+def load_translations(seed_path: Path) -> dict[str, str]:
+    if not seed_path.exists():
+        return {}
+    mapping: dict[str, str] = {}
+    with seed_path.open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            raw = (row.get("raw_title") or "").strip()
+            en = (row.get("title_en") or "").strip()
+            if raw and en:
+                mapping[raw] = en
+    return mapping
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Export dashboard JSON and update closed jobs archive.")
     parser.add_argument("--snapshot-file", type=Path, required=True)
     parser.add_argument("--docs-data-dir", type=Path, default=Path("docs/data"))
     parser.add_argument("--taxonomy-seed", type=Path, default=Path("dbt/seeds/role_taxonomy.csv"))
     parser.add_argument("--skills-seed", type=Path, default=Path("dbt/seeds/skill_keywords.csv"))
+    parser.add_argument("--translations-seed", type=Path, default=Path("dbt/seeds/title_translations_he_en.csv"))
     return parser.parse_args()
 
 
@@ -154,6 +168,7 @@ def main() -> int:
 
     rules = load_rules(args.taxonomy_seed)
     skills = load_skills(args.skills_seed)
+    translations = load_translations(args.translations_seed)
 
     rows = [
         json.loads(line)
@@ -235,20 +250,22 @@ def main() -> int:
             url = (p.get("url_active_page") or p.get("url_comeet_hosted_page") or "").strip()
             pub_date = (p.get("time_updated") or "")[:10]
 
+        title_en = translations.get(raw_title, raw_title)
+
         role_name, cat = "Other/Unclassified", "Other/Unclassified"
         for _, pat, rn, ct in rules:
-            if pat.search(raw_title):
+            if pat.search(raw_title) or pat.search(title_en):
                 role_name, cat = rn, ct
                 classified += 1
                 break
         if cat == "Other/Unclassified":
             unclassified[raw_title] += 1
 
-        sen = extract_seniority(raw_title)
-        is_mgr = bool(MGR_RE.search(raw_title.lower()) and not NON_MGR_RE.search(raw_title.lower()))
+        sen = extract_seniority(title_en)
+        is_mgr = bool(MGR_RE.search(title_en.lower()) and not NON_MGR_RE.search(title_en.lower()))
         if is_mgr:
             mgr_count += 1
-        is_ai = bool(AI_RE.search(f"{raw_title} {desc}") or AI_TITLE_RE.search(raw_title))
+        is_ai = bool(AI_RE.search(f"{title_en} {desc}") or AI_TITLE_RE.search(title_en))
         city = norm_city(loc)
         job_key = make_job_key(r["company_name"], raw_title, city)
 
@@ -260,6 +277,7 @@ def main() -> int:
             "company": r["company_name"],
             "ats": ats,
             "title": raw_title,
+            "title_en": title_en,
             "role": role_name,
             "category": cat,
             "seniority": sen,
@@ -306,6 +324,7 @@ def main() -> int:
                             "company": prev_job["company"],
                             "ats": prev_job.get("ats", ""),
                             "title": prev_job["title"],
+                            "title_en": prev_job.get("title_en") or translations.get(prev_job["title"], prev_job["title"]),
                             "role": prev_job["role"],
                             "category": prev_job["category"],
                             "seniority": prev_job["seniority"],
@@ -408,7 +427,8 @@ def main() -> int:
             ],
         },
         "top_unclassified_titles": [
-            {"raw_title": t, "count": c} for t, c in unclassified.most_common(25)
+            {"raw_title": t, "title_en": translations.get(t, t), "count": c}
+            for t, c in unclassified.most_common(25)
         ],
     }
     (out_dir / "latest_metrics.json").write_text(
