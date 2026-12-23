@@ -1,0 +1,73 @@
+priority,keyword_pattern,role_name,category,alias_notes
+10,\b(analytics engineer|dbt developer)\b,Analytics Engineer,Data,Analytics Engineer and dbt developer aliases
+11,\b(data platform engineer|data infrastructure engineer)\b,Data Platform Engineer,Data,Data Platform / Data Infra Engineer
+12,\b(data architect|big data architect)\b,Data Architect,Data,Data Architect
+13,\b(etl developer|etl engineer|informatica|ssis|talend developer)\b,ETL Developer,Data,ETL Developer / ETL Engineer
+14,\b(database administrator|\bdba\b|sql server dba|oracle dba|postgres dba)\b,DBA,Data,DBA and Database Administrator aliases
+15,\b(bi developer|bi engineer|business intelligence developer|business intelligence engineer|power ?bi developer|tableau developer|looker developer)\b,BI Developer,Data,BI Developer/Engineer and Power BI/Tableau/Looker developer aliases
+16,\b(data engineer|big data engineer|spark engineer|snowflake engineer|databricks engineer|data warehouse (tech )?lead|data warehouse engineer|dwh engineer)\b,Data Engineer,Data,Data Engineer and Data Warehouse Engineer/Lead aliases (distinct from Analytics/ETL/BI)
+17,\b(product analyst)\b,Product Analyst,Data,Product Analyst belongs to Data per taxonomy rules
+18,\b(data analyst|bi analyst|business intelligence analyst|insights analyst|analytics analyst)\b,Data Analyst,Data,Data Analyst and BI Analyst aliases
+20,\b(mlops engineer|ml ops engineer|machine learning ops|ai platform engineer|llmops)\b,MLOps Engineer,AI/ML,MLOps and AI Platform Engineer
+21,\b(computer vision engineer|computer vision scientist|cv engineer)\b,Computer Vision Engineer,AI/ML,Computer Vision Engineer
+22,\b(nlp engineer|natural language processing engineer|speech engineer)\b,NLP Engineer,AI/ML,NLP Engineer
+23,\b(research scientist|applied scientist|ai researcher|ml researcher)\b,Research Scientist,AI/ML,Research / Applied Scientist
+24,\b(algorithm engineer|algorithms engineer|algo engineer|signal processing engineer)\b,Algorithm Engineer,AI/ML,Algorithm Engineer
+25,\b(data scientist|data science|decision scientist)\b,Data Scientist,AI/ML,Data Scientist and Data Science alias
+26,\b(machine learning engineer|ml engineer|applied ml engineer|deep learning engineer)\b,Machine Learning Engineer,AI/ML,ML Engineer and Deep Learning Engineer
+27,\b(ai engineer|genai engineer|gen ai engineer|generative ai engineer|llm engineer|agentic ai engineer|ai transformation engineer|forward deployed ai engineer)\b,AI/GenAI Engineer,AI/ML,AI/GenAI/LLM/Agentic AI Engineer
+30,\b(application security engineer|appsec engineer|appsec|product security engineer)\b,Application Security Engineer,Cybersecurity,AppSec / Product Security Engineer
+31,\b(penetration tester|pentester|red team|offensive security|ethical hacker)\b,Penetration Tester,Cybersecurity,Penetration Tester / Red Team
+32,\b(security researcher|vulnerability researcher|malware researcher|threat researcher|reverse engineer)\b,Security Researcher,Cybersecurity,Security / Threat / Vulnerability Researcher
+33,\b(soc analyst|mdr security analyst|security operations analyst|cyber defense analyst|threat intelligence analyst|incident response analyst|threat hunter)\b,SOC Analyst,Cybersecurity,SOC and MDR Security Analyst belong to Cybersecurity
+34,\b(grc analyst|grc engineer|governance risk compliance|security compliance analyst|cyber compliance)\b,GRC Analyst,Cybersecurity,GRC Analyst
+35,\b(security engineer|cybersecurity engineer|cyber security engineer|infosec engineer|cloud security engineer|detection engineer|iam engineer|security architect|network security engineer)\b,Security Engineer,Cybersecurity,Security / Cloud Security / Detection Engineer
+40,\b(\bsdet\b|software development engineer in test)\b,SDET,QA,SDET
+41,\b(qa automation|automation engineer|test automation|automation developer|automation tester)\b,QA Automation Engineer,QA,QA Automation Engineer
+42,\b(manual qa|qa engineer|quality assurance engineer|software tester|qa analyst|qa specialist)\b,Manual QA Engineer,QA,Manual QA / QA Engineer
+50,\b(site reliability engineer|\bsre\b|reliability engineer)\b,SRE,Platform/Infrastructure,SRE
+51,\b(devops engineer|dev ops engineer|devops|devsecops|release engineer|build engineer)\b,DevOps Engineer,Platform/Infrastructure,DevOps / DevSecOps Engineer
+52,\b(cloud engineer|cloud architect|cloud infrastructure engineer|aws engineer|gcp engineer|azure engineer|finops engineer)\b,Cloud Engineer,Platform/Infrastructure,Cloud / FinOps Engineer
+53,\b(platform engineer|developer experience engineer|devex engineer|internal developer platform)\b,Platform Engineer,Platform/Infrastructure,Platform / DevEx Engineer
+54,\b(network engineer|netops|network architect|telecom engineer)\b,Network Engineer,Platform/Infrastructure,Network Engineer
+55,\b(system administrator|sysadmin|systems administrator|it administrator|it engineer|linux administrator|it system (team )?lead)\b,System Administrator,Platform/Infrastructure,SysAdmin / IT Engineer
+56,\b(infrastructure engineer|infra engineer|production engineer|storage engineer|compute engineer|gpu cluster engineer)\b,Infrastructure Engineer,Platform/Infrastructure,Infrastructure / Production Engineer
+60,\b(ios engineer|ios developer|ios sw engineer|swift developer)\b,iOS Engineer,Software,iOS Engineer and macOS/iOS SW Engineer alias
+61,\b(android engineer|android developer|kotlin mobile developer)\b,Android Engineer,Software,Android Engineer
+62,\b(embedded software engineer|embedded engineer|embedded developer|embedded linux|rtos engineer)\b,Embedded Software Engineer,Software,Embedded Software Engineer
+63,\b(firmware engineer|firmware developer|fpga engineer|asic|rtl engineer|chip design)\b,Firmware Engineer,Software,Firmware / RTL / Silicon Engineer
+64,\b(software architect|solutions architect|system architect|technical architect|principal architect)\b,Software Architect,Software,Software / Solutions / Technical Architect
+65,\b(full[ -]?stack engineer|full[ -]?stack developer|fullstack)\b,Full Stack Engineer,Software,Full Stack Engineer
+66,\b(front[ -]?end engineer|front[ -]?end developer|frontend|react developer|angular developer|vue developer|web developer|ui engineer)\b,Frontend Engineer,Software,Frontend / Web / UI Engineer
+67,\b(back[ -]?end engineer|back[ -]?end developer|backend|java developer|python developer|go engineer|golang engineer|node\.?js developer|\.net developer|c\+\+ engineer|rust engineer|software engineer|software developer|\bsw engineer\b|software team lead(er)?|api engineer|core engineer)\b,Backend Engineer,Software,Backend / General Software / SW Engineer alias
+70,\b(technical product manager|platform product manager|api product manager|ai product manager)\b,Technical Product Manager,Product,Technical / AI / Platform PM
+71,\b(product owner)\b,Product Owner,Product,Product Owner
+72,\b(technical program manager|\btpm\b|program manager)\b,Technical Program Manager,Product,TPM / Program Manager
+73,\b(business analyst)\b,Business Analyst,Product,Business Analyst belongs to Product per taxonomy rules
+74,\b(systems analyst|system analyst)\b,Systems Analyst,Product,Systems Analyst belongs to Product per taxonomy rules
+75,\b(project manager|delivery manager|scrum master)\b,Project Manager,Product,Project / Delivery Manager
+76,\b(product manager|group product manager|product lead|product director|head of product)\b,Product Manager,Product,Product Manager belongs to Product
+80,\b(ux researcher|user researcher|design researcher)\b,UX Researcher,Design,UX / User Researcher
+81,\b(brand designer|brand director|graphic designer|visual designer|creative designer|motion designer|marketing designer)\b,Brand Designer,Design,Brand / Visual / Graphic Designer
+82,\b(ui designer|user interface designer)\b,UI Designer,Design,UI Designer
+83,\b(ux designer|user experience designer|interaction designer)\b,UX Designer,Design,UX Designer
+84,\b(product designer)\b,Product Designer,Design,Product Designer
+90,\b(growth marketing manager|growth marketer|growth manager|performance marketing|demand generation|demand gen|user acquisition|paid acquisition)\b,Growth Marketing Manager,GTM,Growth / Performance / Demand Generation Marketing
+91,\b(marketing analyst|growth analyst|digital analyst|campaign analyst)\b,Marketing Analyst,GTM,Marketing Analyst belongs to GTM
+92,\b(marketing manager|product marketing|pmm|content manager|brand manager|communications manager|field marketing|partner marketing|social media|seo manager|copywriter)\b,Marketing Manager,GTM,Marketing / PMM / Content / Comms
+93,\b(solutions engineer|solution engineer|pre-?sales|sales engineer|field engineer|forward deployed engineer)\b,Solutions Engineer,GTM,Solutions / Pre-Sales / Forward Deployed Engineer
+94,\b(customer success manager|\bcsm\b|customer success|onboarding manager|implementation manager)\b,Customer Success Manager,GTM,Customer Success Manager
+95,\b(technical support engineer|support engineer|customer support engineer|application support|tier [23] support|escalations engineer)\b,Technical Support Engineer,GTM,Technical Support Engineer
+96,\b(business development manager|\bbdm\b|partnerships? (manager|lead)|channel manager|alliances manager|strategic partnerships)\b,Business Development Manager,GTM,BDM / Partnerships / Alliances
+97,\b(sales development representative|\bsdr\b|business development representative|\bbdr\b)\b,SDR,GTM,SDR / BDR
+98,\b(account manager|customer account manager|renewal manager|renewals manager|relationship manager)\b,Account Manager,GTM,Account Manager / Renewals
+99,\b(account executive|\bae\b|enterprise sales|regional sales|sales manager|sales director|inside sales|commercial sales)\b,Account Executive,GTM,Account Executive / Sales
+100,\b(fp&a|financial analyst|finance analyst|revenue analyst|pricing analyst|treasury analyst)\b,FP&A Analyst,Business Operations,FP&A / Financial Analyst
+101,\b(fraud analyst|risk analyst|fraud & risk|trust & safety|aml analyst|chargeback analyst|underwriting analyst)\b,Fraud/Risk Analyst,Business Operations,Fraud/Risk Analyst belongs to Business Operations
+102,\b(operations analyst|ops analyst|revops analyst|sales ops analyst|revenue operations|sales operations|bizops analyst|deal desk)\b,Operations Analyst,Business Operations,Operations / RevOps / BizOps Analyst
+103,\b(controller|assistant controller|corporate controller|financial controller)\b,Controller,Business Operations,Controller
+104,\b(accountant|accounting|bookkeeper|payroll|tax specialist|tax manager|audit manager|auditor|ar specialist|ap specialist|billing specialist)\b,Accountant,Business Operations,Accountant / Payroll / Tax / Billing
+105,\b(legal counsel|general counsel|corporate counsel|privacy counsel|commercial counsel|attorney|lawyer|paralegal|legal operations|dpo|data protection officer)\b,Legal Counsel,Business Operations,Legal Counsel / Attorney / Privacy
+106,\b(hr business partner|\bhrbp\b|people partner|people operations|hr operations|hr manager|hr generalist|compensation|total rewards|people & culture)\b,HR Business Partner,Business Operations,HRBP / People Partner / HR & People Ops
+107,\b(recruiter|talent acquisition|sourcer|recruiting coordinator|talent partner)\b,Recruiter,Business Operations,Recruiter / Talent Acquisition / Sourcer
+108,\b(operations manager|business operations|office manager|workplace manager|facilities manager|it operations|chief of staff|procurement|supply chain|logistics manager|executive assistant)\b,Operations Manager,Business Operations,Operations / Office / Workplace / Procurement Manager

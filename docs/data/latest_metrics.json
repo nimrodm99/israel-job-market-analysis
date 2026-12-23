@@ -1,0 +1,653 @@
+{
+  "last_updated": "2026-12-23",
+  "total_open_jobs": 402,
+  "companies_tracked": 40,
+  "classified_jobs": 310,
+  "coverage_pct": 77.1,
+  "unclassified_jobs": 92,
+  "manager_jobs": 56,
+  "ai_mentioned_jobs": 181,
+  "ai_mention_share_pct": 45.0,
+  "by_category": [
+    {
+      "category": "Other/Unclassified",
+      "open_jobs": 92,
+      "ai_jobs": 38,
+      "ai_share_pct": 41.3
+    },
+    {
+      "category": "Software",
+      "open_jobs": 84,
+      "ai_jobs": 36,
+      "ai_share_pct": 42.9
+    },
+    {
+      "category": "Product",
+      "open_jobs": 58,
+      "ai_jobs": 32,
+      "ai_share_pct": 55.2
+    },
+    {
+      "category": "GTM",
+      "open_jobs": 50,
+      "ai_jobs": 16,
+      "ai_share_pct": 32.0
+    },
+    {
+      "category": "Business Operations",
+      "open_jobs": 29,
+      "ai_jobs": 7,
+      "ai_share_pct": 24.1
+    },
+    {
+      "category": "AI/ML",
+      "open_jobs": 25,
+      "ai_jobs": 25,
+      "ai_share_pct": 100.0
+    },
+    {
+      "category": "Cybersecurity",
+      "open_jobs": 23,
+      "ai_jobs": 11,
+      "ai_share_pct": 47.8
+    },
+    {
+      "category": "Platform/Infrastructure",
+      "open_jobs": 18,
+      "ai_jobs": 7,
+      "ai_share_pct": 38.9
+    },
+    {
+      "category": "Design",
+      "open_jobs": 10,
+      "ai_jobs": 3,
+      "ai_share_pct": 30.0
+    },
+    {
+      "category": "Data",
+      "open_jobs": 10,
+      "ai_jobs": 6,
+      "ai_share_pct": 60.0
+    },
+    {
+      "category": "QA",
+      "open_jobs": 3,
+      "ai_jobs": 0,
+      "ai_share_pct": 0.0
+    }
+  ],
+  "by_role": [
+    {
+      "role_name": "Other/Unclassified",
+      "category": "Other/Unclassified",
+      "open_jobs": 92
+    },
+    {
+      "role_name": "Backend Engineer",
+      "category": "Software",
+      "open_jobs": 66
+    },
+    {
+      "role_name": "Product Manager",
+      "category": "Product",
+      "open_jobs": 45
+    },
+    {
+      "role_name": "Security Engineer",
+      "category": "Cybersecurity",
+      "open_jobs": 12
+    },
+    {
+      "role_name": "Data Scientist",
+      "category": "AI/ML",
+      "open_jobs": 12
+    },
+    {
+      "role_name": "Account Executive",
+      "category": "GTM",
+      "open_jobs": 11
+    },
+    {
+      "role_name": "Marketing Manager",
+      "category": "GTM",
+      "open_jobs": 11
+    },
+    {
+      "role_name": "Product Designer",
+      "category": "Design",
+      "open_jobs": 8
+    },
+    {
+      "role_name": "Project Manager",
+      "category": "Product",
+      "open_jobs": 8
+    },
+    {
+      "role_name": "Customer Success Manager",
+      "category": "GTM",
+      "open_jobs": 8
+    },
+    {
+      "role_name": "Software Architect",
+      "category": "Software",
+      "open_jobs": 7
+    },
+    {
+      "role_name": "DevOps Engineer",
+      "category": "Platform/Infrastructure",
+      "open_jobs": 7
+    },
+    {
+      "role_name": "Operations Manager",
+      "category": "Business Operations",
+      "open_jobs": 7
+    },
+    {
+      "role_name": "AI/GenAI Engineer",
+      "category": "AI/ML",
+      "open_jobs": 6
+    },
+    {
+      "role_name": "Data Engineer",
+      "category": "Data",
+      "open_jobs": 5
+    },
+    {
+      "role_name": "Full Stack Engineer",
+      "category": "Software",
+      "open_jobs": 5
+    },
+    {
+      "role_name": "Security Researcher",
+      "category": "Cybersecurity",
+      "open_jobs": 5
+    },
+    {
+      "role_name": "HR Business Partner",
+      "category": "Business Operations",
+      "open_jobs": 5
+    },
+    {
+      "role_name": "Solutions Engineer",
+      "category": "GTM",
+      "open_jobs": 5
+    },
+    {
+      "role_name": "Account Manager",
+      "category": "GTM",
+      "open_jobs": 4
+    },
+    {
+      "role_name": "Business Development Manager",
+      "category": "GTM",
+      "open_jobs": 4
+    },
+    {
+      "role_name": "Technical Support Engineer",
+      "category": "GTM",
+      "open_jobs": 4
+    },
+    {
+      "role_name": "Machine Learning Engineer",
+      "category": "AI/ML",
+      "open_jobs": 4
+    },
+    {
+      "role_name": "SRE",
+      "category": "Platform/Infrastructure",
+      "open_jobs": 4
+    },
+    {
+      "role_name": "Legal Counsel",
+      "category": "Business Operations",
+      "open_jobs": 4
+    },
+    {
+      "role_name": "Recruiter",
+      "category": "Business Operations",
+      "open_jobs": 3
+    },
+    {
+      "role_name": "Application Security Engineer",
+      "category": "Cybersecurity",
+      "open_jobs": 3
+    },
+    {
+      "role_name": "QA Automation Engineer",
+      "category": "QA",
+      "open_jobs": 3
+    },
+    {
+      "role_name": "Research Scientist",
+      "category": "AI/ML",
+      "open_jobs": 3
+    },
+    {
+      "role_name": "Accountant",
+      "category": "Business Operations",
+      "open_jobs": 3
+    },
+    {
+      "role_name": "FP&A Analyst",
+      "category": "Business Operations",
+      "open_jobs": 3
+    },
+    {
+      "role_name": "Controller",
+      "category": "Business Operations",
+      "open_jobs": 3
+    },
+    {
+      "role_name": "Frontend Engineer",
+      "category": "Software",
+      "open_jobs": 3
+    },
+    {
+      "role_name": "Brand Designer",
+      "category": "Design",
+      "open_jobs": 2
+    },
+    {
+      "role_name": "Technical Program Manager",
+      "category": "Product",
+      "open_jobs": 2
+    },
+    {
+      "role_name": "Cloud Engineer",
+      "category": "Platform/Infrastructure",
+      "open_jobs": 2
+    },
+    {
+      "role_name": "iOS Engineer",
+      "category": "Software",
+      "open_jobs": 2
+    },
+    {
+      "role_name": "SOC Analyst",
+      "category": "Cybersecurity",
+      "open_jobs": 2
+    },
+    {
+      "role_name": "Platform Engineer",
+      "category": "Platform/Infrastructure",
+      "open_jobs": 2
+    },
+    {
+      "role_name": "SDR",
+      "category": "GTM",
+      "open_jobs": 2
+    },
+    {
+      "role_name": "Network Engineer",
+      "category": "Platform/Infrastructure",
+      "open_jobs": 2
+    },
+    {
+      "role_name": "Systems Analyst",
+      "category": "Product",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "Growth Marketing Manager",
+      "category": "GTM",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "Technical Product Manager",
+      "category": "Product",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "Data Platform Engineer",
+      "category": "Data",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "System Administrator",
+      "category": "Platform/Infrastructure",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "Penetration Tester",
+      "category": "Cybersecurity",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "Product Owner",
+      "category": "Product",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "Data Analyst",
+      "category": "Data",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "Product Analyst",
+      "category": "Data",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "BI Developer",
+      "category": "Data",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "Analytics Engineer",
+      "category": "Data",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "Android Engineer",
+      "category": "Software",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "Operations Analyst",
+      "category": "Business Operations",
+      "open_jobs": 1
+    }
+  ],
+  "by_seniority": [
+    {
+      "seniority": "Unknown",
+      "open_jobs": 144
+    },
+    {
+      "seniority": "Manager",
+      "open_jobs": 98
+    },
+    {
+      "seniority": "Senior",
+      "open_jobs": 93
+    },
+    {
+      "seniority": "Lead",
+      "open_jobs": 22
+    },
+    {
+      "seniority": "Director",
+      "open_jobs": 18
+    },
+    {
+      "seniority": "Staff",
+      "open_jobs": 13
+    },
+    {
+      "seniority": "VP",
+      "open_jobs": 6
+    },
+    {
+      "seniority": "Junior",
+      "open_jobs": 4
+    },
+    {
+      "seniority": "Principal",
+      "open_jobs": 3
+    },
+    {
+      "seniority": "Mid",
+      "open_jobs": 1
+    }
+  ],
+  "top_companies": [
+    {
+      "company": "Cato Networks",
+      "open_jobs": 45,
+      "ai_jobs": 12,
+      "ai_share_pct": 26.7
+    },
+    {
+      "company": "Nebius",
+      "open_jobs": 41,
+      "ai_jobs": 20,
+      "ai_share_pct": 48.8
+    },
+    {
+      "company": "Wiz",
+      "open_jobs": 28,
+      "ai_jobs": 10,
+      "ai_share_pct": 35.7
+    },
+    {
+      "company": "Lemonade",
+      "open_jobs": 22,
+      "ai_jobs": 11,
+      "ai_share_pct": 50.0
+    },
+    {
+      "company": "Payoneer",
+      "open_jobs": 22,
+      "ai_jobs": 9,
+      "ai_share_pct": 40.9
+    },
+    {
+      "company": "Via",
+      "open_jobs": 22,
+      "ai_jobs": 8,
+      "ai_share_pct": 36.4
+    },
+    {
+      "company": "JFrog",
+      "open_jobs": 21,
+      "ai_jobs": 8,
+      "ai_share_pct": 38.1
+    },
+    {
+      "company": "AppsFlyer",
+      "open_jobs": 19,
+      "ai_jobs": 7,
+      "ai_share_pct": 36.8
+    },
+    {
+      "company": "Riskified",
+      "open_jobs": 19,
+      "ai_jobs": 7,
+      "ai_share_pct": 36.8
+    },
+    {
+      "company": "NICE",
+      "open_jobs": 17,
+      "ai_jobs": 10,
+      "ai_share_pct": 58.8
+    },
+    {
+      "company": "Similarweb",
+      "open_jobs": 16,
+      "ai_jobs": 10,
+      "ai_share_pct": 62.5
+    },
+    {
+      "company": "Navan",
+      "open_jobs": 10,
+      "ai_jobs": 5,
+      "ai_share_pct": 50.0
+    },
+    {
+      "company": "WalkMe",
+      "open_jobs": 10,
+      "ai_jobs": 0,
+      "ai_share_pct": 0.0
+    },
+    {
+      "company": "Axonius",
+      "open_jobs": 9,
+      "ai_jobs": 7,
+      "ai_share_pct": 77.8
+    },
+    {
+      "company": "ClickHouse",
+      "open_jobs": 8,
+      "ai_jobs": 2,
+      "ai_share_pct": 25.0
+    }
+  ],
+  "by_city": [
+    {
+      "city": "Tel Aviv",
+      "open_jobs": 290
+    },
+    {
+      "city": "Israel (Unspecified)",
+      "open_jobs": 29
+    },
+    {
+      "city": "Remote - Israel",
+      "open_jobs": 27
+    },
+    {
+      "city": "Herzliya",
+      "open_jobs": 20
+    },
+    {
+      "city": "Other Israel",
+      "open_jobs": 19
+    },
+    {
+      "city": "Raanana",
+      "open_jobs": 17
+    }
+  ],
+  "data_ai_deep_dive": {
+    "total_jobs": 35,
+    "top_skills": [
+      {
+        "skill": "Python",
+        "jobs": 23,
+        "share_pct": 65.7
+      },
+      {
+        "skill": "LLM / GenAI",
+        "jobs": 19,
+        "share_pct": 54.3
+      },
+      {
+        "skill": "AWS",
+        "jobs": 16,
+        "share_pct": 45.7
+      },
+      {
+        "skill": "SQL",
+        "jobs": 13,
+        "share_pct": 37.1
+      },
+      {
+        "skill": "RAG",
+        "jobs": 12,
+        "share_pct": 34.3
+      },
+      {
+        "skill": "OpenAI / Anthropic",
+        "jobs": 11,
+        "share_pct": 31.4
+      },
+      {
+        "skill": "Go",
+        "jobs": 9,
+        "share_pct": 25.7
+      },
+      {
+        "skill": "Spark",
+        "jobs": 9,
+        "share_pct": 25.7
+      },
+      {
+        "skill": "PyTorch",
+        "jobs": 9,
+        "share_pct": 25.7
+      },
+      {
+        "skill": "Airflow",
+        "jobs": 8,
+        "share_pct": 22.9
+      },
+      {
+        "skill": "Snowflake",
+        "jobs": 7,
+        "share_pct": 20.0
+      },
+      {
+        "skill": "Databricks",
+        "jobs": 7,
+        "share_pct": 20.0
+      },
+      {
+        "skill": "LangChain / LangGraph",
+        "jobs": 7,
+        "share_pct": 20.0
+      },
+      {
+        "skill": "GCP",
+        "jobs": 6,
+        "share_pct": 17.1
+      },
+      {
+        "skill": "Azure",
+        "jobs": 6,
+        "share_pct": 17.1
+      }
+    ]
+  },
+  "top_unclassified_titles": [
+    {
+      "raw_title": "Strategy & Ops Senior Lead",
+      "count": 1
+    },
+    {
+      "raw_title": "User communications Product leader",
+      "count": 1
+    },
+    {
+      "raw_title": "Chief Information Security Officer",
+      "count": 1
+    },
+    {
+      "raw_title": "Senior Car Insurance Pricing Expert (Relocation to TLV)",
+      "count": 1
+    },
+    {
+      "raw_title": "Senior Car Insurance Pricing Expert",
+      "count": 1
+    },
+    {
+      "raw_title": "IT Manager, AI Ops",
+      "count": 1
+    },
+    {
+      "raw_title": "Ecosystem Startups, Account Director",
+      "count": 1
+    },
+    {
+      "raw_title": "Sales Enablement Manager",
+      "count": 1
+    },
+    {
+      "raw_title": "Commission Analyst",
+      "count": 1
+    },
+    {
+      "raw_title": "Talent Network - Didn't See the Role You Were Looking for? Apply Here!",
+      "count": 1
+    },
+    {
+      "raw_title": "Global Travel Operations",
+      "count": 1
+    },
+    {
+      "raw_title": "Research Engineer (Cyber security)",
+      "count": 1
+    },
+    {
+      "raw_title": "PLG Lifecycle Manager",
+      "count": 1
+    },
+    {
+      "raw_title": "Lakebase Sales Specialist",
+      "count": 1
+    },
+    {
+      "raw_title": "Manager I, Engineering - Husky",
+      "count": 1
+    }
+  ]
+}

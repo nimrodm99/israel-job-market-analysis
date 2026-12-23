@@ -1,0 +1,8 @@
+# Ingestion
+PyYAML>=6.0.2,<7.0
+requests>=2.32.3,<3.0
+databricks-sql-connector>=3.7.0,<5.0
+
+# Transformation (dbt Core + Databricks adapter)
+dbt-core>=1.9.0,<2.0
+dbt-databricks>=1.9.0,<2.0

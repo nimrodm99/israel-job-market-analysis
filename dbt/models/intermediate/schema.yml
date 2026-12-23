@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: int_jobs_unioned
+    description: "Unified schema across Greenhouse, Ashby, and Lever enriched with deterministic role_taxonomy.csv classification, separate seniority, is_manager, and AI/ML signals."
+    columns:
+      - name: source_job_key
+        tests: [not_null]
+      - name: cross_source_job_key
+        tests: [not_null]
+      - name: raw_title
+        tests: [not_null]
+      - name: role_name
+        tests: [not_null]
+      - name: category
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - "Data"
+                - "AI/ML"
+                - "Software"
+                - "Platform/Infrastructure"
+                - "Cybersecurity"
+                - "QA"
+                - "Product"
+                - "Design"
+                - "GTM"
+                - "Business Operations"
+                - "Other/Unclassified"
+      - name: seniority
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Junior", "Mid", "Senior", "Staff", "Principal", "Lead", "Manager", "Director", "VP", "Unknown"]
+      - name: is_manager
+        tests: [not_null]
+      - name: is_ai_mentioned
+        tests: [not_null]
+
+  - name: int_jobs_deduped
+    description: "One row per unique job per snapshot_date after cross-source deduplication."
+    columns:
+      - name: job_key
+        tests: [not_null]
+      - name: snapshot_date
+        tests: [not_null]
+      - name: raw_title
+        tests: [not_null]
+      - name: duplicate_record_count
+        tests: [not_null]
+
+  - name: int_job_lifecycle
+    description: "Job-grain lifecycle model computing first_seen_date, last_seen_date, closed_date, days_open, and baseline flag."
+    columns:
+      - name: job_key
+        tests: [not_null, unique]
+      - name: first_seen_date
+        tests: [not_null]
+      - name: last_seen_date
+        tests: [not_null]
+      - name: is_open
+        tests: [not_null]
+      - name: days_open
+        tests: [not_null]
+
+unit_tests:
+  - name: test_job_lifecycle_open_closed_and_baseline
+    description: "Verifies open vs closed inference, closed_date calculation, days_open, and baseline onboarding flag."
+    model: int_job_lifecycle
+    given:
+      - input: ref('int_jobs_deduped')
+        rows:
+          - { job_key: 'job_open', snapshot_date: '2026-12-23', ingested_at_utc: '2026-12-23 05:00:00', source_ats: 'greenhouse', company_slug: 'wizinc', company_name: 'Wiz', onboarding_date: '2026-12-23', external_job_id: '1', raw_title: 'Senior Data Engineer', department_raw: 'Data', role_name: 'Data Engineer', category: 'Data', seniority: 'Senior', is_manager: false, is_classified: true, location_raw: 'Tel Aviv', city_normalized: 'Tel Aviv', workplace_type: 'hybrid', published_at: null, updated_at: null, job_url: 'https://example.com/1', description_plain: 'Python Spark SQL', is_ai_mentioned: true, duplicate_record_count: 1, distinct_source_count: 1 }
+          - { job_key: 'job_open', snapshot_date: '2026-12-25', ingested_at_utc: '2026-12-25 05:00:00', source_ats: 'greenhouse', company_slug: 'wizinc', company_name: 'Wiz', onboarding_date: '2026-12-23', external_job_id: '1', raw_title: 'Senior Data Engineer', department_raw: 'Data', role_name: 'Data Engineer', category: 'Data', seniority: 'Senior', is_manager: false, is_classified: true, location_raw: 'Tel Aviv', city_normalized: 'Tel Aviv', workplace_type: 'hybrid', published_at: null, updated_at: null, job_url: 'https://example.com/1', description_plain: 'Python Spark SQL', is_ai_mentioned: true, duplicate_record_count: 1, distinct_source_count: 1 }
+          - { job_key: 'job_closed', snapshot_date: '2026-12-24', ingested_at_utc: '2026-12-24 05:00:00', source_ats: 'ashby', company_slug: 'lemonade', company_name: 'Lemonade', onboarding_date: '2026-12-23', external_job_id: '2', raw_title: 'Backend Engineer', department_raw: 'Engineering', role_name: 'Backend Engineer', category: 'Software', seniority: 'Unknown', is_manager: false, is_classified: true, location_raw: 'TLV', city_normalized: 'Tel Aviv', workplace_type: 'unspecified', published_at: null, updated_at: null, job_url: 'https://example.com/2', description_plain: 'Java Microservices', is_ai_mentioned: false, duplicate_record_count: 1, distinct_source_count: 1 }
+    expect:
+      rows:
+        - { job_key: 'job_open', first_seen_date: '2026-12-23', last_seen_date: '2026-12-25', is_open: true, closed_date: null, days_open: 3, is_baseline_load: true }
+        - { job_key: 'job_closed', first_seen_date: '2026-12-24', last_seen_date: '2026-12-24', is_open: false, closed_date: '2026-12-25', days_open: 2, is_baseline_load: false }

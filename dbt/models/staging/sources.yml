@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Raw daily ATS snapshots landed in Databricks Delta Bronze by GitHub Actions."
+    database: "{{ env_var('DATABRICKS_CATALOG', 'workspace') }}"
+    schema: "{{ env_var('DATABRICKS_BRONZE_SCHEMA', 'bronze') }}"
+    tables:
+      - name: bronze_job_snapshots
+        description: "One row per open Israel job per daily snapshot date, preserving verbatim raw JSON."
+        loaded_at_field: ingested_at_utc
+        freshness:
+          warn_after: { count: 26, period: hour }
+          error_after: { count: 50, period: hour }
+        columns:
+          - name: snapshot_date
+            description: "UTC date of the daily snapshot partition."
+            tests: [not_null]
+          - name: ingested_at_utc
+            description: "UTC timestamp when the snapshot was ingested."
+            tests: [not_null]
+          - name: source_ats
+            description: "ATS provider (greenhouse, ashby, lever)."
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ["greenhouse", "ashby", "lever"]
+          - name: company_slug
+            tests: [not_null]
+          - name: external_job_id
+            tests: [not_null]
+          - name: raw_payload
+            tests: [not_null]
+
+      - name: bronze_ingestion_runs
+        description: "Operational metadata log for every daily ingestion run."
+        loaded_at_field: ingested_at_utc
+        freshness:
+          warn_after: { count: 26, period: hour }
+          error_after: { count: 50, period: hour }
+        columns:
+          - name: run_id
+            tests: [not_null, unique]
+          - name: status
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ["success", "failed"]

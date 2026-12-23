@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_greenhouse_jobs
+    description: "Cleaned Greenhouse job postings parsed from raw JSON payloads."
+    columns:
+      - name: external_job_id
+        tests: [not_null]
+      - name: snapshot_date
+        tests: [not_null]
+      - name: job_title
+        tests: [not_null]
+
+  - name: stg_ashby_jobs
+    description: "Cleaned Ashby job postings parsed from raw JSON payloads."
+    columns:
+      - name: external_job_id
+        tests: [not_null]
+      - name: snapshot_date
+        tests: [not_null]
+      - name: job_title
+        tests: [not_null]
+
+  - name: stg_lever_jobs
+    description: "Cleaned Lever job postings parsed from raw JSON payloads."
+    columns:
+      - name: external_job_id
+        tests: [not_null]
+      - name: snapshot_date
+        tests: [not_null]
+      - name: job_title
+        tests: [not_null]
+
+  - name: stg_ingestion_runs
+    description: "Daily ingestion run telemetry for monitoring and freshness."
+    columns:
+      - name: run_id
+        tests: [not_null, unique]
+      - name: status
+        tests: [not_null]

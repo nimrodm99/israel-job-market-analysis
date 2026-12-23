@@ -1,0 +1,56 @@
+name: CI Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Compile Python modules & validate config/sample
+        run: |
+          python -m py_compile ingestion/fetch_jobs.py ingestion/load_to_databricks.py
+          python - << 'EOF'
+          import json
+          from pathlib import Path
+          import yaml
+
+          cfg = yaml.safe_load(Path("config/companies.yml").read_text(encoding="utf-8"))
+          assert len(cfg["companies"]) >= 1, "No companies configured"
+
+          sample = Path("data/samples/bronze_job_snapshots_sample.jsonl")
+          rows = [json.loads(line) for line in sample.read_text(encoding="utf-8").splitlines() if line.strip()]
+          assert len(rows) > 0, "Sample JSONL is empty"
+          keys = {(r["snapshot_date"], r["source_ats"], r["company_slug"], r["external_job_id"]) for r in rows}
+          assert len(keys) == len(rows), "Duplicate natural keys in sample JSONL"
+          print(f"Validated {len(cfg['companies'])} companies and {len(rows)} sample rows.")
+          EOF
+
+      - name: Parse dbt project (offline validation)
+        working-directory: dbt
+        env:
+          DBT_PROFILES_DIR: .
+          DATABRICKS_HOST: localhost
+          DATABRICKS_HTTP_PATH: /sql/1.0/warehouses/mock
+          DATABRICKS_TOKEN: mock
+        run: |
+          cp profiles.yml.example profiles.yml
+          dbt parse --target ci
+          rm -f profiles.yml

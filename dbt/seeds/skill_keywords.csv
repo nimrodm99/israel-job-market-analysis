@@ -1,0 +1,37 @@
+skill_name,skill_group,keyword_pattern
+Python,Programming,\bpython\b
+SQL,Programming,\bsql\b
+Scala,Programming,\bscala\b
+Java,Programming,\bjava\b
+Go,Programming,\b(golang|\bgo\b)\b
+Spark,Data Engineering,\b(apache spark|pyspark|\bspark\b)\b
+Databricks,Data Platform,\bdatabricks\b
+Snowflake,Data Platform,\bsnowflake\b
+BigQuery,Data Platform,\bbigquery\b
+Redshift,Data Platform,\bredshift\b
+dbt,Data Engineering,\bdbt\b
+Airflow,Data Engineering,\bairflow\b
+Kafka,Data Engineering,\bkafka\b
+Flink,Data Engineering,\bflink\b
+Iceberg/Delta,Data Engineering,\b(delta lake|apache iceberg|iceberg|hudi)\b
+AWS,Cloud,\b(aws|amazon web services)\b
+GCP,Cloud,\b(gcp|google cloud)\b
+Azure,Cloud,\bazure\b
+Kubernetes,Infrastructure,\b(kubernetes|k8s)\b
+Docker,Infrastructure,\bdocker\b
+Terraform,Infrastructure,\bterraform\b
+Tableau,BI & Analytics,\btableau\b
+Power BI,BI & Analytics,\bpower ?bi\b
+Looker,BI & Analytics,\blooker\b
+PyTorch,AI/ML,\bpytorch\b
+TensorFlow,AI/ML,\btensorflow\b
+Scikit-learn,AI/ML,\bscikit[- ]?learn\b
+LLM / GenAI,AI/ML,\b(llm|llms|large language model|generative ai|gen ?ai|foundation model)\b
+RAG,AI/ML,\b(retrieval[- ]augmented|\brag\b)\b
+LangChain / LangGraph,AI/ML,\b(langchain|langgraph)\b
+MLflow,AI/ML,\bmlflow\b
+Hugging Face,AI/ML,\bhugging ?face\b
+Vector DB,AI/ML,\b(pinecone|weaviate|qdrant|milvus|pgvector|vector database)\b
+OpenAI / Anthropic,AI/ML,\b(openai|anthropic|claude|gpt-4)\b
+Pandas / NumPy,Data Science,\b(pandas|numpy)\b
+Statistics / A/B Testing,Data Science,\b(a/b test|experimentation|hypothesis test|causal inference|bayesian)\b

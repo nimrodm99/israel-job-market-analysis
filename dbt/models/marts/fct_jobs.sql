@@ -1,0 +1,38 @@
+select
+    job_key,
+    md5(company_slug) as company_key,
+    md5(category) as category_key,
+    md5(concat_ws('||', role_name, category, seniority, cast(is_manager as string))) as role_key,
+    cast(date_format(first_seen_date, 'yyyyMMdd') as int) as first_seen_date_key,
+    case
+        when closed_date is not null then cast(date_format(closed_date, 'yyyyMMdd') as int)
+        else cast(null as int)
+    end as closed_date_key,
+    source_ats,
+    external_job_id,
+    company_name,
+    raw_title,
+    role_name,
+    category,
+    seniority,
+    is_manager,
+    is_classified,
+    department_raw,
+    city_normalized,
+    workplace_type,
+    published_at,
+    updated_at,
+    first_seen_date,
+    last_seen_date,
+    closed_date,
+    snapshots_observed,
+    is_open,
+    days_open,
+    is_baseline_load,
+    is_ai_mentioned,
+    ever_ai_mentioned,
+    duplicate_record_count,
+    distinct_source_count,
+    job_url,
+    warehouse_as_of_date
+from {{ ref('int_job_lifecycle') }}

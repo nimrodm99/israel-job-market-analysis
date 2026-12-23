@@ -1,0 +1,41 @@
+slug,company_name,ats,onboarding_date,sector
+catonetworks,Cato Networks,greenhouse,2026-12-23,Cybersecurity
+nebius,Nebius,greenhouse,2026-12-23,AI Cloud
+wizinc,Wiz,greenhouse,2026-12-23,Cybersecurity
+payoneer,Payoneer,greenhouse,2026-12-23,Fintech
+via,Via,greenhouse,2026-12-23,Mobility & Logistics
+jfrog,JFrog,greenhouse,2026-12-23,DevOps & Infra
+appsflyer,AppsFlyer,greenhouse,2026-12-23,AdTech & Analytics
+riskified,Riskified,greenhouse,2026-12-23,Fintech & Fraud
+nice,NICE,greenhouse,2026-12-23,Enterprise Software
+similarweb,Similarweb,greenhouse,2026-12-23,Data & Analytics
+tripactions,Navan,greenhouse,2026-12-23,Fintech & Travel
+axonius,Axonius,greenhouse,2026-12-23,Cybersecurity
+gitlab,GitLab,greenhouse,2026-12-23,DevOps & Infra
+gongio,Gong,greenhouse,2026-12-23,Revenue AI
+fireblocks,Fireblocks,greenhouse,2026-12-23,Crypto & Fintech
+mongodb,MongoDB,greenhouse,2026-12-23,Data & Infra
+taboola,Taboola,greenhouse,2026-12-23,AdTech
+forter,Forter,greenhouse,2026-12-23,Fintech & Fraud
+figma,Figma,greenhouse,2026-12-23,Design & Collaboration
+databricks,Databricks,greenhouse,2026-12-23,Data & AI
+datadog,Datadog,greenhouse,2026-12-23,Observability & Cloud
+torq,Torq,greenhouse,2026-12-23,Cybersecurity
+bigid,BigID,greenhouse,2026-12-23,Data Security
+elastic,Elastic,greenhouse,2026-12-23,Search & Observability
+saltsecurity,Salt Security,greenhouse,2026-12-23,Cybersecurity
+yotpo,Yotpo,greenhouse,2026-12-23,E-Commerce SaaS
+doitintl,DoiT,greenhouse,2026-12-23,Cloud Ops
+orcasecurity,Orca Security,greenhouse,2026-12-23,Cybersecurity
+okta,Okta,greenhouse,2026-12-23,Cybersecurity
+island,Island,greenhouse,2026-12-23,Cybersecurity
+veracyte,Veracyte,greenhouse,2026-12-23,Biotech & Diagnostics
+optimove,Optimove,greenhouse,2026-12-23,MarTech
+zscaler,Zscaler,greenhouse,2026-12-23,Cybersecurity
+lemonade,Lemonade,ashby,2026-12-23,InsurTech
+clickhouse,ClickHouse,ashby,2026-12-23,Data & Infra
+redis,Redis,ashby,2026-12-23,Data & Infra
+unit,Unit,ashby,2026-12-23,Fintech
+openai,OpenAI,ashby,2026-12-23,AI Research
+walkme,WalkMe,lever,2026-12-23,Enterprise SaaS
+cloudinary,Cloudinary,lever,2026-12-23,Developer Media

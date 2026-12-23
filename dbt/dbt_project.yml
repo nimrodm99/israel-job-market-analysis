@@ -1,0 +1,36 @@
+name: israel_job_market_warehouse
+version: "1.0.0"
+config-version: 2
+
+profile: israel_job_market_warehouse
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  israel_job_market_warehouse:
+    staging:
+      +materialized: view
+      +schema: silver_staging
+    intermediate:
+      +materialized: table
+      +schema: silver_int
+    marts:
+      +materialized: table
+      +schema: gold
+
+seeds:
+  israel_job_market_warehouse:
+    +schema: ref_seeds
+
+snapshots:
+  israel_job_market_warehouse:
+    +target_schema: silver_snapshots

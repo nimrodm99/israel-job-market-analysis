@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Israel Job Market Warehouse</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #a78bfa;
+      --good: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    h1 { margin: 0; font-size: 1.65rem; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .badge {
+      background: #0c4a6e;
+      color: #bae6fd;
+      border: 1px solid #0284c7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .kpi .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 1.85rem; font-weight: 700; margin-top: 6px; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .note { color: var(--muted); font-size: 0.82rem; margin-top: 20px; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Israel Job Market Warehouse</h1>
+        <div class="subtitle">Israeli Tech · Public keyless ATS APIs (Greenhouse, Ashby, Lever) · Deterministic taxonomy · dbt + Databricks</div>
+      </div>
+      <div class="badge" id="last-updated">Last updated: loading…</div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi"><div class="label">Active Open Jobs</div><div class="value" id="kpi-jobs">—</div></div>
+      <div class="kpi"><div class="label">Companies Tracked</div><div class="value" id="kpi-companies">—</div></div>
+      <div class="kpi"><div class="label">Taxonomy Coverage</div><div class="value" id="kpi-cov" style="color:var(--good)">—</div></div>
+      <div class="kpi"><div class="label">Data + AI/ML Roles</div><div class="value" id="kpi-data-ai" style="color:var(--accent2)">—</div></div>
+      <div class="kpi"><div class="label">AI/ML Mention Share</div><div class="value" id="kpi-ai-share" style="color:var(--warn)">—</div></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Open Jobs by Category</h2>
+        <canvas id="catChart" height="240"></canvas>
+      </div>
+      <div class="card">
+        <h2>Data &amp; AI/ML Deep Dive — Top Skills</h2>
+        <canvas id="skillsChart" height="240"></canvas>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Seniority Distribution</h2>
+        <canvas id="senChart" height="220"></canvas>
+      </div>
+      <div class="card">
+        <h2>Top Hiring Companies (Israel)</h2>
+        <canvas id="compChart" height="220"></canvas>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Data &amp; AI/ML Specific Roles</h2>
+        <table>
+          <thead><tr><th>Role Name</th><th>Category</th><th>Open</th></tr></thead>
+          <tbody id="data-ai-roles"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Top Unclassified Raw Titles (Audit)</h2>
+        <table>
+          <thead><tr><th>Raw Title</th><th>Count</th></tr></thead>
+          <tbody id="unclass-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="note">
+      All data collected from official public ATS APIs (no LinkedIn, no scraping). Bronze stores all posted roles verbatim.
+      Deterministic classification uses versioned <code>dbt/seeds/role_taxonomy.csv</code> with explicit separation of Data Engineer, Analytics Engineer, BI Developer, ETL Developer, DBA, and Data Scientist.
+      Time-series charts (opened/closed flow and median days open) populate automatically as daily snapshots accumulate.
+    </p>
+  </div>
+
+  <script>
+    fetch('data/latest_metrics.json')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('last-updated').textContent = `Last updated: ${d.last_updated} (UTC)`;
+        document.getElementById('kpi-jobs').textContent = d.total_open_jobs;
+        document.getElementById('kpi-companies').textContent = d.companies_tracked;
+        document.getElementById('kpi-cov').textContent = `${d.coverage_pct}%`;
+        document.getElementById('kpi-data-ai').textContent = d.data_ai_deep_dive.total_jobs;
+        document.getElementById('kpi-ai-share').textContent = `${d.ai_mention_share_pct}%`;
+
+        new Chart(document.getElementById('catChart'), {
+          type: 'bar',
+          data: {
+            labels: d.by_category.map(x => x.category),
+            datasets: [
+              { label: 'Total Open', data: d.by_category.map(x => x.open_jobs), backgroundColor: '#38bdf8' },
+              { label: 'AI/ML Mentioned', data: d.by_category.map(x => x.ai_jobs), backgroundColor: '#a78bfa' }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: '#cbd5e1' } } },
+            scales: {
+              x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+              y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }
+            }
+          }
+        });
+
+        new Chart(document.getElementById('skillsChart'), {
+          type: 'bar',
+          data: {
+            labels: d.data_ai_deep_dive.top_skills.slice(0, 12).map(x => x.skill),
+            datasets: [{ label: '% of Data & AI/ML Jobs', data: d.data_ai_deep_dive.top_skills.slice(0, 12).map(x => x.share_pct), backgroundColor: '#34d399' }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: { legend: { labels: { color: '#cbd5e1' } } },
+            scales: {
+              x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+              y: { ticks: { color: '#cbd5e1' }, grid: { display: false } }
+            }
+          }
+        });
+
+        new Chart(document.getElementById('senChart'), {
+          type: 'bar',
+          data: {
+            labels: d.by_seniority.map(x => x.seniority),
+            datasets: [{ label: 'Open Jobs', data: d.by_seniority.map(x => x.open_jobs), backgroundColor: '#fbbf24' }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: '#cbd5e1' } } },
+            scales: {
+              x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+              y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }
+            }
+          }
+        });
+
+        const top10 = d.top_companies.slice(0, 10);
+        new Chart(document.getElementById('compChart'), {
+          type: 'bar',
+          data: {
+            labels: top10.map(x => x.company),
+            datasets: [{ label: 'Open Jobs', data: top10.map(x => x.open_jobs), backgroundColor: '#38bdf8' }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: { legend: { labels: { color: '#cbd5e1' } } },
+            scales: {
+              x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+              y: { ticks: { color: '#cbd5e1' }, grid: { display: false } }
+            }
+          }
+        });
+
+        document.getElementById('data-ai-roles').innerHTML = d.by_role
+          .filter(x => x.category === 'Data' || x.category === 'AI/ML')
+          .map(x => `<tr><td>${x.role_name}</td><td>${x.category}</td><td>${x.open_jobs}</td></tr>`).join('');
+
+        document.getElementById('unclass-body').innerHTML = d.top_unclassified_titles.slice(0, 10)
+          .map(x => `<tr><td>${x.raw_title}</td><td>${x.count}</td></tr>`).join('');
+      });
+  </script>
+</body>
+</html>

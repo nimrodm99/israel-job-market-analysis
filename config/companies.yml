@@ -1,0 +1,211 @@
+# Verified public ATS boards with open positions in Israel (verified 2026-12-23).
+# Zero scraping, zero authentication, official keyless public JSON APIs only.
+# Add new companies here with today's date as `onboarding_date` so initial roles
+# are tagged as baseline load rather than spurious "newly opened" spikes.
+
+companies:
+  # --- Greenhouse (33 boards) ---
+  - slug: catonetworks
+    company_name: Cato Networks
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: nebius
+    company_name: Nebius
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: wizinc
+    company_name: Wiz
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: payoneer
+    company_name: Payoneer
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: via
+    company_name: Via
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: jfrog
+    company_name: JFrog
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: appsflyer
+    company_name: AppsFlyer
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: riskified
+    company_name: Riskified
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: nice
+    company_name: NICE
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: similarweb
+    company_name: Similarweb
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: tripactions
+    company_name: Navan
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: axonius
+    company_name: Axonius
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: gitlab
+    company_name: GitLab
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: gongio
+    company_name: Gong
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: fireblocks
+    company_name: Fireblocks
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: mongodb
+    company_name: MongoDB
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: taboola
+    company_name: Taboola
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: forter
+    company_name: Forter
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: figma
+    company_name: Figma
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: databricks
+    company_name: Databricks
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: datadog
+    company_name: Datadog
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: torq
+    company_name: Torq
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: bigid
+    company_name: BigID
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: elastic
+    company_name: Elastic
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: saltsecurity
+    company_name: Salt Security
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: yotpo
+    company_name: Yotpo
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: doitintl
+    company_name: DoiT
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: orcasecurity
+    company_name: Orca Security
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: okta
+    company_name: Okta
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: island
+    company_name: Island
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: veracyte
+    company_name: Veracyte
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: optimove
+    company_name: Optimove
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: zscaler
+    company_name: Zscaler
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+
+  # --- Ashby (5 boards) ---
+  - slug: lemonade
+    company_name: Lemonade
+    ats: ashby
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: clickhouse
+    company_name: ClickHouse
+    ats: ashby
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: redis
+    company_name: Redis
+    ats: ashby
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: unit
+    company_name: Unit
+    ats: ashby
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: openai
+    company_name: OpenAI
+    ats: ashby
+    onboarding_date: "2026-12-23"
+    enabled: true
+
+  # --- Lever (2 boards) ---
+  - slug: walkme
+    company_name: WalkMe
+    ats: lever
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: cloudinary
+    company_name: Cloudinary
+    ats: lever
+    onboarding_date: "2026-12-23"
+    enabled: true

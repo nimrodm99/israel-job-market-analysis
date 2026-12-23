@@ -1,0 +1,147 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "Daily calendar dimension with Israel weekend indicators (Friday/Saturday)."
+    columns:
+      - name: date_key
+        tests: [not_null, unique]
+      - name: date_day
+        tests: [not_null, unique]
+
+  - name: dim_company
+    description: "Company dimension joined with ATS source, sector, onboarding date, and active counts."
+    columns:
+      - name: company_key
+        tests: [not_null, unique]
+      - name: company_slug
+        tests: [not_null, unique]
+      - name: source_ats
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["greenhouse", "ashby", "lever"]
+
+  - name: dim_category
+    description: "Normalized top-level job category dimension."
+    columns:
+      - name: category_key
+        tests: [not_null, unique]
+      - name: category
+        tests: [not_null, unique]
+
+  - name: dim_role
+    description: "Normalized role dimension separating role_name, category, seniority, and is_manager."
+    columns:
+      - name: role_key
+        tests: [not_null, unique]
+      - name: role_name
+        tests: [not_null]
+      - name: category
+        tests: [not_null]
+      - name: seniority
+        tests: [not_null]
+      - name: is_manager
+        tests: [not_null]
+
+  - name: fct_jobs
+    description: "Star schema fact table at unique job grain with raw_title, normalized taxonomy, lifecycle dates, and AI/ML flag."
+    columns:
+      - name: job_key
+        tests: [not_null, unique]
+      - name: company_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_company')
+              field: company_key
+      - name: category_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_category')
+              field: category_key
+      - name: role_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_role')
+              field: role_key
+      - name: first_seen_date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: raw_title
+        tests: [not_null]
+      - name: is_open
+        tests: [not_null]
+      - name: days_open
+        tests: [not_null]
+
+  - name: mart_daily_job_flow
+    description: "Daily count of active, opened (excluding onboarding baseline), and closed postings."
+    columns:
+      - name: date_day
+        tests: [not_null, unique]
+
+  - name: mart_role_duration_stats
+    description: "Duration open percentiles (p25, median, p75) and average days by role_name, category, seniority, and is_manager."
+    columns:
+      - name: role_name
+        tests: [not_null]
+      - name: category
+        tests: [not_null]
+      - name: seniority
+        tests: [not_null]
+
+  - name: mart_role_demand_daily
+    description: "Granular daily demand sliceable by role_name, category, seniority, is_manager, company, and location."
+    columns:
+      - name: date_day
+        tests: [not_null]
+      - name: role_name
+        tests: [not_null]
+      - name: category
+        tests: [not_null]
+
+  - name: mart_category_demand_daily
+    description: "Daily open job count and AI mention share by category."
+    columns:
+      - name: date_day
+        tests: [not_null]
+      - name: category
+        tests: [not_null]
+
+  - name: mart_top_hiring_companies
+    description: "Leaderboard of hiring companies by active open roles, AI share, and turnover."
+    columns:
+      - name: company_name
+        tests: [not_null, unique]
+
+  - name: mart_ai_impact_daily
+    description: "Daily share of open jobs explicitly mentioning AI/ML/GenAI by category."
+    columns:
+      - name: date_day
+        tests: [not_null]
+      - name: category
+        tests: [not_null]
+
+  - name: mart_unclassified_titles
+    description: "Unmapped raw job titles and frequencies for deterministic taxonomy auditing."
+    columns:
+      - name: raw_title
+        tests: [not_null]
+      - name: job_count
+        tests: [not_null]
+
+  - name: mart_data_ai_skills_demand
+    description: "Deep-dive skill demand extracted deterministically from Data and AI/ML job descriptions."
+    columns:
+      - name: date_day
+        tests: [not_null]
+      - name: role_name
+        tests: [not_null]
+      - name: skill_name
+        tests: [not_null]
