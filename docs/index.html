@@ -389,6 +389,7 @@
   <nav class="tabs-bar" aria-label="Dashboard sections">
     <div class="tabs-inner">
       <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn" data-tab="open-jobs">Open Jobs</button>
       <button class="tab-btn" data-tab="data-ai">Data &amp; AI/ML Deep Dive</button>
       <button class="tab-btn" data-tab="companies">Companies &amp; Roles</button>
       <button class="tab-btn" data-tab="audit">Taxonomy Audit</button>
@@ -450,6 +451,23 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
+            <h2 class="card-title">Open Jobs by Role (Top 15)</h2>
+            <span class="card-subtitle">Specific normalized role_name (excl. Unclassified)</span>
+          </div>
+          <div class="chart-wrap-tall"><canvas id="rolesOverviewChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Open Jobs by Category — Monthly Trend</h2>
+            <span class="card-subtitle" id="monthly-subtitle">Accumulating monthly snapshots (real data only)</span>
+          </div>
+          <div class="chart-wrap-tall"><canvas id="monthlyCatChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
             <h2 class="card-title">Top 12 Hiring Companies</h2>
             <span class="card-subtitle">Active roles in Israel</span>
           </div>
@@ -471,7 +489,51 @@
 
       <div class="callout">
         <strong>Data Provenance &amp; Scope:</strong> All data is collected daily (batch, 05:00 UTC) from official, keyless public ATS APIs (Greenhouse, Comeet, Ashby, Lever).
-        Zero LinkedIn scraping and zero fabrication. Time-series flow metrics (opened/closed per day and median days open) populate automatically as daily snapshots accumulate.
+        Zero LinkedIn scraping and zero fabrication. Time-series flow metrics (opened/closed per day and monthly category trend) accumulate automatically over time.
+      </div>
+    </section>
+
+    <!-- TAB: Open Jobs Browser -->
+    <section class="tab-panel" id="tab-open-jobs">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Open Jobs Explorer</h2>
+          <span class="card-subtitle mono" id="jobs-count-label">Loading open jobs…</span>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="job-search" class="search-input" placeholder="Search title, company, or role…" />
+          <select id="job-role-filter" class="select-input"><option value="all">All Roles</option></select>
+          <select id="job-company-filter" class="select-input"><option value="all">All Companies</option></select>
+          <select id="job-city-filter" class="select-input"><option value="all">All Cities</option></select>
+          <select id="job-cat-filter" class="select-input"><option value="all">All Categories</option></select>
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--ink-secondary);cursor:pointer;white-space:nowrap;">
+            <input type="checkbox" id="job-ai-only" /> AI/ML only
+          </label>
+          <button type="button" id="job-reset-btn" class="repo-link" style="cursor:pointer;background:var(--surface);">Reset</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Role</th>
+                <th>Company</th>
+                <th>City</th>
+                <th>Seniority</th>
+                <th>AI</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody id="open-jobs-body"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap;">
+          <span class="card-subtitle mono" id="jobs-page-info">—</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="jobs-prev" class="repo-link" style="cursor:pointer;background:var(--surface);">← Prev</button>
+            <button type="button" id="jobs-next" class="repo-link" style="cursor:pointer;background:var(--surface);">Next →</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -821,6 +883,168 @@
         document.getElementById('unclass-body').innerHTML = d.top_unclassified_titles
           .map(x => `<tr><td>${x.raw_title}</td><td class="num-col">${x.count}</td></tr>`)
           .join('');
+
+        // Top 15 Normalized Roles Chart (Overview)
+        const topRoles = d.by_role.filter(r => r.role_name !== 'Other/Unclassified').slice(0, 15);
+        new Chart(document.getElementById('rolesOverviewChart'), {
+          type: 'bar',
+          data: {
+            labels: topRoles.map(x => x.role_name),
+            datasets: [{ label: 'Open Jobs', data: topRoles.map(x => x.open_jobs), backgroundColor: '#1d4ed8', borderRadius: 4 }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { color: '#f1f5f9' }, border: { display: false }, ticks: { color: '#64748b', font: CHART_FONT } },
+              y: { grid: { display: false }, ticks: { color: '#0f172a', font: CHART_FONT } }
+            }
+          }
+        });
+      });
+
+    // Monthly Category Trend Chart (real accumulating data)
+    fetch('data/monthly_category_history.json')
+      .then(r => r.json())
+      .then(h => {
+        const months = Object.keys(h.months || {}).sort();
+        const cats = [...new Set(months.flatMap(m => Object.keys(h.months[m] || {})))];
+        cats.sort((a, b) => (h.months[months[months.length - 1]][b] || 0) - (h.months[months[months.length - 1]][a] || 0));
+        const palette = ['#1d4ed8', '#0f766e', '#b45309', '#334155', '#0284c7', '#4f46e5', '#0d9488', '#d97706', '#64748b', '#475569', '#94a3b8'];
+
+        document.getElementById('monthly-subtitle').textContent =
+          months.length === 1
+            ? `1 month collected (${months[0]}) — future months append automatically`
+            : `${months.length} months collected (${months[0]} → ${months[months.length - 1]})`;
+
+        const isSingleMonth = months.length === 1;
+        new Chart(document.getElementById('monthlyCatChart'), {
+          type: isSingleMonth ? 'bar' : 'line',
+          data: isSingleMonth
+            ? {
+                labels: cats,
+                datasets: [{
+                  label: months[0],
+                  data: cats.map(c => h.months[months[0]][c] || 0),
+                  backgroundColor: cats.map((_, i) => palette[i % palette.length]),
+                  borderRadius: 4
+                }]
+              }
+            : {
+                labels: months,
+                datasets: cats.slice(0, 8).map((c, i) => ({
+                  label: c,
+                  data: months.map(m => h.months[m][c] || 0),
+                  borderColor: palette[i % palette.length],
+                  backgroundColor: palette[i % palette.length],
+                  tension: 0.25,
+                  fill: false
+                }))
+              },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: !isSingleMonth,
+                position: 'bottom',
+                labels: { boxWidth: 10, usePointStyle: true, color: '#475569', font: CHART_FONT }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: '#475569', font: CHART_FONT, maxRotation: 35, minRotation: 0 } },
+              y: { grid: { color: '#f1f5f9' }, border: { display: false }, ticks: { color: '#64748b', font: CHART_FONT } }
+            }
+          }
+        });
+      });
+
+    // Open Jobs Explorer (all live postings with Role, Company, City, Category, AI & search filters)
+    fetch('data/open_jobs.json')
+      .then(r => r.json())
+      .then(data => {
+        const allJobs = data.jobs || [];
+        const PAGE_SIZE = 50;
+        let currentPage = 1;
+
+        const searchEl = document.getElementById('job-search');
+        const roleEl = document.getElementById('job-role-filter');
+        const compEl = document.getElementById('job-company-filter');
+        const cityEl = document.getElementById('job-city-filter');
+        const catEl = document.getElementById('job-cat-filter');
+        const aiEl = document.getElementById('job-ai-only');
+
+        const populate = (el, values) => {
+          [...new Set(values)].sort((a, b) => a.localeCompare(b)).forEach(v => {
+            const o = document.createElement('option');
+            o.value = v;
+            o.textContent = v;
+            el.appendChild(o);
+          });
+        };
+        populate(roleEl, allJobs.map(j => j.role));
+        populate(compEl, allJobs.map(j => j.company));
+        populate(cityEl, allJobs.map(j => j.city));
+        populate(catEl, allJobs.map(j => j.category));
+
+        const getFiltered = () => {
+          const q = searchEl.value.trim().toLowerCase();
+          return allJobs.filter(j =>
+            (!q || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q) || j.role.toLowerCase().includes(q)) &&
+            (roleEl.value === 'all' || j.role === roleEl.value) &&
+            (compEl.value === 'all' || j.company === compEl.value) &&
+            (cityEl.value === 'all' || j.city === cityEl.value) &&
+            (catEl.value === 'all' || j.category === catEl.value) &&
+            (!aiEl.checked || j.is_ai)
+          );
+        };
+
+        const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+        const render = () => {
+          const filtered = getFiltered();
+          const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+          if (currentPage > totalPages) currentPage = totalPages;
+          const start = (currentPage - 1) * PAGE_SIZE;
+          const pageRows = filtered.slice(start, start + PAGE_SIZE);
+
+          document.getElementById('jobs-count-label').textContent = `${filtered.length} matching of ${allJobs.length} open jobs`;
+          document.getElementById('jobs-page-info').textContent = `Page ${currentPage} of ${totalPages}`;
+          document.getElementById('jobs-prev').disabled = currentPage <= 1;
+          document.getElementById('jobs-next').disabled = currentPage >= totalPages;
+
+          document.getElementById('open-jobs-body').innerHTML = pageRows.map(j => `
+            <tr>
+              <td style="font-weight:500;">${esc(j.title)}</td>
+              <td><span class="pill ${j.category === 'Other/Unclassified' ? 'pill-amber' : j.category === 'Data' ? 'pill-teal' : ''}">${esc(j.role)}</span></td>
+              <td>${esc(j.company)}</td>
+              <td style="white-space:nowrap;">${esc(j.city)}</td>
+              <td style="white-space:nowrap;color:var(--ink-secondary);">${esc(j.seniority)}</td>
+              <td>${j.is_ai ? '<span class="pill pill-amber">AI</span>' : ''}</td>
+              <td style="white-space:nowrap;">${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;font-weight:500;">View →</a>` : '—'}</td>
+            </tr>
+          `).join('');
+        };
+
+        [searchEl, roleEl, compEl, cityEl, catEl, aiEl].forEach(el => {
+          el.addEventListener(el === searchEl ? 'input' : 'change', () => { currentPage = 1; render(); });
+        });
+        document.getElementById('job-reset-btn').addEventListener('click', () => {
+          searchEl.value = '';
+          roleEl.value = 'all';
+          compEl.value = 'all';
+          cityEl.value = 'all';
+          catEl.value = 'all';
+          aiEl.checked = false;
+          currentPage = 1;
+          render();
+        });
+        document.getElementById('jobs-prev').addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); } });
+        document.getElementById('jobs-next').addEventListener('click', () => { currentPage++; render(); });
+
+        render();
       });
   </script>
 </body>

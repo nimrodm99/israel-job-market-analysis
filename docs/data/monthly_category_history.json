@@ -1,0 +1,18 @@
+{
+  "months": {
+    "2026-12": {
+      "Other/Unclassified": 269,
+      "Software": 115,
+      "Product": 71,
+      "GTM": 65,
+      "Business Operations": 41,
+      "Platform/Infrastructure": 32,
+      "Cybersecurity": 29,
+      "AI/ML": 29,
+      "Data": 14,
+      "Design": 12,
+      "QA": 8
+    }
+  },
+  "last_updated": "2026-12-23"
+}
