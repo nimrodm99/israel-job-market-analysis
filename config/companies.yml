@@ -302,3 +302,60 @@ companies:
     public_token: "A0F46691E2D324B324B324B3C5A5078141E141E"
     onboarding_date: "2026-12-23"
     enabled: true
+
+  # --- Wave 2 discovery: NASDAQ / TA-Tech / R&D hubs (2026-12-23) ---
+  - slug: transmitsecurity
+    company_name: Transmit Security
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: sweetsecurity
+    company_name: Sweet Security
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: pingidentity
+    company_name: Ping Identity
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: rubrik
+    company_name: Rubrik
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: braze
+    company_name: Braze
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: coinbase
+    company_name: Coinbase
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: cymulate
+    company_name: Cymulate
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: lightrun
+    company_name: Lightrun
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: nexxen
+    company_name: Nexxen
+    ats: ashby
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: snowflake
+    company_name: Snowflake
+    ats: ashby
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: finout
+    company_name: Finout
+    ats: ashby
+    onboarding_date: "2026-12-23"
+    enabled: true
