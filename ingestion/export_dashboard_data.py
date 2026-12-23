@@ -288,6 +288,7 @@ def main() -> int:
             "first_seen_date": first_seen,
             "last_seen_date": snapshot_date,
             "url": url,
+            "_desc": desc,
         }
 
         by_cat[cat] += 1
@@ -345,6 +346,38 @@ def main() -> int:
         current_jobs_by_key.values(),
         key=lambda x: (x["company"].lower(), x["title"].lower()),
     )
+
+    # Recompute every dashboard aggregate from the deduplicated job list.
+    # Counting raw snapshot rows here would inflate totals whenever the same
+    # canonical job_key appears more than once in a snapshot.
+    by_cat = Counter(j["category"] for j in open_list)
+    by_cat_ai = Counter(j["category"] for j in open_list if j["is_ai"])
+    by_role = Counter(j["role"] for j in open_list)
+    by_role_cat = {j["role"]: j["category"] for j in open_list}
+    by_sen = Counter(j["seniority"] for j in open_list)
+    by_company = Counter(j["company"] for j in open_list)
+    by_company_ai = Counter(j["company"] for j in open_list if j["is_ai"])
+    company_ats = {j["company"]: j["ats"] for j in open_list}
+    by_ats = Counter(j["ats"] for j in open_list)
+    by_city = Counter(j["city"] for j in open_list)
+    unclassified = Counter(
+        j["title"] for j in open_list if j["category"] == "Other/Unclassified"
+    )
+    classified = sum(
+        1 for j in open_list if j["category"] != "Other/Unclassified"
+    )
+    total_ai = sum(1 for j in open_list if j["is_ai"])
+    mgr_count = sum(1 for j in open_list if j["is_manager"])
+    data_ai_jobs = [j for j in open_list if j["category"] in ("Data", "AI/ML")]
+    data_ai_total = len(data_ai_jobs)
+    data_ai_skills = Counter()
+    for j in data_ai_jobs:
+        dlow = (j.get("_desc") or "").lower()
+        for sname, spat in skills:
+            if spat.search(dlow):
+                data_ai_skills[sname] += 1
+    for j in open_list:
+        j.pop("_desc", None)
     open_jobs_path.write_text(
         json.dumps({"last_updated": snapshot_date, "jobs": open_list}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",

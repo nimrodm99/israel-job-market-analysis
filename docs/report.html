@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<title>תיעוד מלא — Israel Job Market Warehouse</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Heebo', 'Noto Sans Hebrew', 'Inter', Arial, sans-serif;
+    color: #0f172a; margin: 0; font-size: 10.2pt; line-height: 1.55;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  code, .mono { font-family: 'IBM Plex Mono', 'DejaVu Sans Mono', monospace; font-size: 0.86em; direction: ltr; unicode-bidi: embed; }
+  .hero {
+    background: linear-gradient(135deg, #0b1120 0%, #1e3a8a 100%);
+    color: #f8fafc; border-radius: 14px; padding: 26px 28px 22px; margin-bottom: 16px;
+  }
+  .hero .badge {
+    display: inline-block; border: 1px solid rgba(125,211,252,.55); color: #bae6fd;
+    border-radius: 999px; padding: 3px 12px; font-size: 8.6pt; font-weight: 600; margin-bottom: 12px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 24pt; line-height: 1.2; }
+  .hero p { margin: 0; color: #cbd5e1; font-size: 10.5pt; }
+  .hero .meta { margin-top: 12px; color: #93c5fd; font-size: 9pt; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+  .kpi {
+    background: #f1f5f9; border: 1px solid #dbeafe; border-right: 4px solid #2563eb;
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .kpi .v { font-size: 19pt; font-weight: 800; color: #1e3a8a; line-height: 1.1; }
+  .kpi .l { font-size: 8.8pt; color: #475569; margin-top: 3px; }
+  h2 {
+    font-size: 14.5pt; color: #1e3a8a; margin: 22px 0 8px; padding-bottom: 5px;
+    border-bottom: 2px solid #bfdbfe; page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; color: #1d4ed8; margin: 16px 0 6px; page-break-after: avoid; }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0; padding-right: 20px; }
+  li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 9.3pt; }
+  th { background: #1e3a8a; color: #fff; text-align: right; padding: 7px 9px; font-weight: 700; }
+  td { border: 1px solid #dbeafe; padding: 6px 9px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .num { text-align: left; font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 86px; gap: 10px; align-items: center; margin: 4px 0; font-size: 9.3pt; }
+  .bar-track { background: #e2e8f0; border-radius: 99px; height: 11px; overflow: hidden; direction: ltr; }
+  .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2563eb, #0ea5e9); }
+  .bar-fill.teal { background: linear-gradient(90deg, #0f766e, #2dd4bf); }
+  .bar-fill.amber { background: linear-gradient(90deg, #b45309, #f59e0b); }
+  .callout {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-right: 4px solid #2563eb;
+    border-radius: 10px; padding: 12px 16px; margin: 12px 0;
+  }
+  .warn { background: #fffbeb; border-color: #fde68a; border-right-color: #d97706; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
+  .step { background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px 14px; }
+  .step .n { color: #38bdf8; font-weight: 800; font-size: 9pt; }
+  .step .t { font-weight: 700; color: #fff; margin: 3px 0; }
+  .step .d { font-size: 8.8pt; color: #cbd5e1; }
+  footer { margin-top: 26px; padding-top: 10px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 8.8pt; }
+  a { color: #1d4ed8; text-decoration: none; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="badge">Technical Architecture &amp; KPI Reference · dbt Core + Databricks Delta Lake</span>
+  <h1>מחסן נתוני שוק המשרות בישראל — תיעוד מלא</h1>
+  <p>צילום מצב יומי (Batch) של משרות הייטק פתוחות בישראל ממקורות ATS ציבוריים נקיים בלבד,
+     מידול Medallion + Kimball Star Schema, טקסונומיית תפקידים דטרמיניסטית ודשבורד ציבורי חי.</p>
+  <div class="meta">Snapshot baseline: 2026-12-23 (UTC) · Python · GitHub Actions · Databricks Free Edition · dbt Core ·
+    <span class="mono">github.com/nimrodm99/israel-job-market-analysis</span></div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">647</div><div class="l">משרות פתוחות ייחודיות בישראל (אחרי dedup)</div></div>
+  <div class="kpi"><div class="v">64</div><div class="l">חברות במעקב · 4 ממשקי ATS ציבוריים</div></div>
+  <div class="kpi"><div class="v">86.2%</div><div class="l">כיסוי טקסונומיה דטרמיניסטית (558/647)</div></div>
+  <div class="kpi"><div class="v">36.0%</div><div class="l">מהמשרות מזכירות AI/ML/GenAI (233)</div></div>
+</div>
+
+<h2>1. מפת ארכיטקטורת הקוד — סקירת רכיבי המערכת לפי זרימת הנתונים</h2>
+<p>המערכת בנויה בארכיטקטורת <strong>Medallion + Kimball Star Schema</strong>. הטבלה הבאה ממפה את רכיבי הקוד המרכזיים לפי
+סדר הזרימה ב־DAG ‏(<code>Config → Bronze → Silver → Gold → Tests → Serving</code>):</p>
+
+<table>
+  <tr><th style="width:15%">שכבה</th><th style="width:28%">קבצים מרכזיים בריפו</th><th style="width:29%">תפקיד המודול בפועל</th><th>שיקולי תכנון וארכיטקטורה</th></tr>
+  <tr>
+    <td><strong>שכבה 1</strong><br/>מקורות וקונפיג</td>
+    <td><code>config/companies.yml</code><br/><code>ingestion/fetch_jobs.py</code></td>
+    <td>64 לוחות ATS מאומתים: Greenhouse ‏(41), Comeet ‏(13), Ashby ‏(8), Lever ‏(2). שליפה מנומסת (1 req/sec + backoff) ללא מפתח וללא scraping.</td>
+    <td>רק API ציבורי רשמי ומתועד. לכל חברה <code>onboarding_date</code> כדי שטעינה ראשונית לא תיראה כגל פתיחות מזויף.</td>
+  </tr>
+  <tr>
+    <td><strong>שכבה 2</strong><br/>Bronze</td>
+    <td><code>ingestion/load_to_databricks.py</code><br/><code>bronze.bronze_job_snapshots</code></td>
+    <td>snapshot יומי אידמפוטנטי ב־Delta עם <code>raw_payload</code> JSON מלא, <code>payload_sha256</code>, ‏<code>run_id</code> ו־<code>ingested_at_utc</code>.</td>
+    <td>שמירת ה־raw מאפשרת reprocessing עתידי. ריצה כפולה באותו יום מחליפה partition ולא מכפילה שורות.</td>
+  </tr>
+  <tr>
+    <td><strong>שכבה 3</strong><br/>Silver</td>
+    <td><code>models/staging/stg_*.sql</code><br/><code>models/intermediate/int_*.sql</code><br/><code>seeds/role_taxonomy.csv</code></td>
+    <td>פריסת JSON לכל ATS, איחוד, dedup בין מקורות, מחזור חיי משרה (first/last seen, closed, days_open) וסיווג תפקיד/בכירות/AI.</td>
+    <td>סיווג דטרמיניסטי מ־seed מגורסן (76 כללים), לא LLM. כותרת גולמית נשמרת verbatim לצד תרגום HE→EN מגורסן.</td>
+  </tr>
+  <tr>
+    <td><strong>שכבה 4</strong><br/>Gold</td>
+    <td><code>models/marts/fct_jobs.sql</code><br/><code>models/marts/dim_*.sql</code><br/><code>snapshots/snap_job_attributes_scd2.sql</code></td>
+    <td>Star Schema ‏(fact + ‏4 ממדים), ‏SCD Type 2 לשינויי תכונות, ו־8 מרטים אנליטיים יומיים.</td>
+    <td>הפרדה מפורשת בין Data Engineer / Analytics Engineer / BI Developer / ETL Developer / DBA / Data Scientist — בלי קריסה לקטגוריית "Data" גנרית.</td>
+  </tr>
+  <tr>
+    <td><strong>שכבה 5</strong><br/>Tests &amp; Serving</td>
+    <td><code>tests/assert_*.sql</code><br/><code>docs/index.html</code><br/><code>sql/dashboard_queries.sql</code></td>
+    <td>בדיקות dbt (generic + singular + unit), source freshness, דשבורד GitHub Pages ‏(EN/HE, Light/Dark, PWA) ושאילתות Databricks SQL.</td>
+    <td>הגשה כפולה בעלות אפס: דשבורד סטטי ציבורי + SQL ל־BI. כשל pipeline פותח GitHub Issue אוטומטית.</td>
+  </tr>
+</table>
+
+<div class="flow">
+  <div class="step"><div class="n">01 · INGEST</div><div class="t">Public ATS APIs</div><div class="d">Greenhouse / Comeet / Ashby / Lever — בלי LinkedIn, בלי scraping</div></div>
+  <div class="step"><div class="n">02 · BRONZE</div><div class="t">Delta Snapshots</div><div class="d">raw JSON + hash, idempotent partition replace</div></div>
+  <div class="step"><div class="n">03 · SILVER/GOLD</div><div class="t">dbt Medallion</div><div class="d">dedup, lifecycle, SCD2, Star Schema + 8 marts</div></div>
+  <div class="step"><div class="n">04 · SERVE</div><div class="t">Dashboard + PDF</div><div class="d">GitHub Pages PWA, EN/HE, Light/Dark, דוח PDF</div></div>
+</div>
+
+<h2>2. מקורות נתונים ו־Provenance</h2>
+<table>
+  <tr><th>מקור</th><th>לוחות</th><th>משרות IL ייחודיות (23.12.2026)</th><th>מזהה יציב</th></tr>
+  <tr><td>Greenhouse Job Board API</td><td class="num">41</td><td class="num">354</td><td><code>id</code></td></tr>
+  <tr><td>Comeet Careers API (public token)</td><td class="num">13</td><td class="num">231</td><td><code>uid</code></td></tr>
+  <tr><td>Ashby Public Job Postings API</td><td class="num">8</td><td class="num">46</td><td><code>id</code> (UUID)</td></tr>
+  <tr><td>Lever Postings API (v0)</td><td class="num">2</td><td class="num">16</td><td><code>id</code> (UUID)</td></tr>
+  <tr><td><strong>סה"כ</strong></td><td class="num"><strong>64</strong></td><td class="num"><strong>647</strong></td><td></td></tr>
+</table>
+<div class="callout warn"><strong>מה הוצא בכוונה ולמה:</strong> LinkedIn (תנאי שימוש חוסמים איסוף), לוחות דרושים ישראליים
+(AllJobs / Drushim / JobMaster — אין API ציבורי מתועד), ומדד "מספר מועמדים למשרה" שקיים רק ב־LinkedIn.
+במקומו נמדדים מדדים אמיתיים עקיפים: זמן חציוני שמשרה פתוחה, פתיחות/סגירות יומיות ותחלופה.
+הפאנל הוא חתך מייצג של שוק ההייטק הישראלי — לא כלל המשק — והטיית הכיסוי מתועדת בשקיפות.</div>
+
+<h2>3. ממצאי Baseline אמיתיים (23 בדצמבר 2026)</h2>
+<p>כל המספרים מחושבים מהרשימה הייחודית אחרי dedup לפי <code>job_key</code>, כך שכל חלוקה מסתכמת ל־647.</p>
+
+<h3>משרות פתוחות לפי קטגוריה</h3>
+<div class="bar-row"><span>Software</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="num">123</span></div>
+<div class="bar-row"><span>Other/Unclassified</span><div class="bar-track"><div class="bar-fill amber" style="width:72%"></div></div><span class="num">89</span></div>
+<div class="bar-row"><span>Product</span><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><span class="num">76</span></div>
+<div class="bar-row"><span>GTM</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><span class="num">74</span></div>
+<div class="bar-row"><span>Platform/Infrastructure</span><div class="bar-track"><div class="bar-fill" style="width:44%"></div></div><span class="num">54</span></div>
+<div class="bar-row"><span>Finance</span><div class="bar-track"><div class="bar-fill" style="width:37%"></div></div><span class="num">45</span></div>
+<div class="bar-row"><span>AI/ML</span><div class="bar-track"><div class="bar-fill teal" style="width:36%"></div></div><span class="num">44</span></div>
+<div class="bar-row"><span>Business Operations</span><div class="bar-track"><div class="bar-fill" style="width:33%"></div></div><span class="num">41</span></div>
+<div class="bar-row"><span>Cybersecurity</span><div class="bar-track"><div class="bar-fill" style="width:31%"></div></div><span class="num">38</span></div>
+<div class="bar-row"><span>Banking</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><span class="num">25</span></div>
+<div class="bar-row"><span>Data</span><div class="bar-track"><div class="bar-fill teal" style="width:11%"></div></div><span class="num">14</span></div>
+<div class="bar-row"><span>QA / Design</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><span class="num">12 + 12</span></div>
+
+<ul>
+  <li><strong>AI/ML:</strong> ‏233 משרות (36.0%) מזכירות AI/ML/GenAI; בקטגוריית AI/ML עצמה 43/44 (97.7%), ב־Data ‏7/14 (50.0%).</li>
+  <li><strong>Data + AI/ML:</strong> ‏58 משרות — AI/GenAI Engineer ‏(17), Data Scientist ‏(12), Research Scientist ‏(10),
+      Data Engineer ‏(8), Machine Learning Engineer ‏(5), ועוד תפקידי Data ספציפיים מופרדים (Analytics/BI/Data Analyst/Product Analyst/Data Platform).</li>
+  <li><strong>גאוגרפיה:</strong> תל אביב 412 (63.7%), Other Israel ‏76, ישראל לא מפורט 45, Remote-Israel ‏24, הרצליה 23, חיפה 23.</li>
+  <li><strong>בכירות:</strong> Unknown ‏293, Senior ‏136, Manager ‏121, Lead ‏39, Director ‏26; ‏91 תפקידי ניהול אנשים (<code>is_manager</code>).</li>
+  <li><strong>חברות מגייסות מובילות:</strong> CommIT ‏(50), Cato Networks ‏(40), Nebius ‏(40), VAST Data ‏(39),
+      KPMG Israel ‏(38), Wiz ‏(28), Lemonade ‏(22), Payoneer ‏(22), JFrog ‏(21), Via ‏(21).</li>
+</ul>
+
+<h3>הכישורים המבוקשים ביותר ב־Data ו־AI/ML (58 משרות)</h3>
+<div class="bar-row"><span>Python</span><div class="bar-track"><div class="bar-fill teal" style="width:62%"></div></div><span class="num">62.1%</span></div>
+<div class="bar-row"><span>LLM / GenAI</span><div class="bar-track"><div class="bar-fill teal" style="width:53%"></div></div><span class="num">53.4%</span></div>
+<div class="bar-row"><span>AWS</span><div class="bar-track"><div class="bar-fill teal" style="width:47%"></div></div><span class="num">46.6%</span></div>
+<div class="bar-row"><span>RAG · OpenAI/Anthropic · SQL · GCP</span><div class="bar-track"><div class="bar-fill teal" style="width:29%"></div></div><span class="num">29.3%</span></div>
+<div class="bar-row"><span>Azure</span><div class="bar-track"><div class="bar-fill teal" style="width:26%"></div></div><span class="num">25.9%</span></div>
+<div class="bar-row"><span>Go</span><div class="bar-track"><div class="bar-fill teal" style="width:24%"></div></div><span class="num">24.1%</span></div>
+<div class="bar-row"><span>LangChain / LangGraph</span><div class="bar-track"><div class="bar-fill teal" style="width:22%"></div></div><span class="num">22.4%</span></div>
+<div class="bar-row"><span>Spark</span><div class="bar-track"><div class="bar-fill teal" style="width:21%"></div></div><span class="num">20.7%</span></div>
+<div class="bar-row"><span>Databricks</span><div class="bar-track"><div class="bar-fill teal" style="width:16%"></div></div><span class="num">15.5%</span></div>
+
+<div class="page-break"></div>
+<h2>4. קטלוג מדדי KPI</h2>
+<table>
+  <tr><th>KPI</th><th>הגדרה</th><th>מקור (Gold)</th><th>זמינות</th></tr>
+  <tr><td><strong>Active Open Jobs</strong></td><td><code>COUNT(DISTINCT job_key)</code> ב־snapshot האחרון</td><td><code>mart_daily_job_flow</code></td><td>זמין (647)</td></tr>
+  <tr><td><strong>Jobs Opened / Closed (Daily)</strong></td><td>first_seen חדש (לא baseline) / היעלמות מה־snapshot האחרון</td><td><code>mart_daily_job_flow</code></td><td>מיום 2+</td></tr>
+  <tr><td><strong>Median Days Open (p50, IQR)</strong></td><td><code>PERCENTILE_APPROX(days_open)</code> לפי תפקיד</td><td><code>mart_role_duration_stats</code></td><td>מדויק אחרי 14–30 יום</td></tr>
+  <tr><td><strong>AI/ML Mention Share</strong></td><td>אזכורי AI/ML/GenAI/LLM/RAG לפי קטגוריה ולאורך זמן</td><td><code>mart_ai_impact_daily</code></td><td>זמין (36.0%)</td></tr>
+  <tr><td><strong>Data &amp; AI/ML Role Mix</strong></td><td>ספירה לפי <code>role_name</code> ספציפי, לא קטגוריה גנרית</td><td><code>mart_role_demand_daily</code></td><td>זמין (58)</td></tr>
+  <tr><td><strong>Top Skill Demand</strong></td><td>36 מילות מפתח ב־<code>skill_keywords.csv</code></td><td><code>mart_data_ai_skills_demand</code></td><td>זמין</td></tr>
+  <tr><td><strong>Taxonomy Coverage</strong></td><td>מסווגות / סה"כ, עם דוח ביקורת לכותרות לא־מסווגות</td><td><code>fct_jobs</code> / <code>mart_unclassified_titles</code></td><td>86.2% (558/647)</td></tr>
+  <tr><td><strong>Source Freshness</strong></td><td>שעות מאז <code>MAX(ingested_at_utc)</code>; warn ‏26h, error ‏50h</td><td><code>dbt source freshness</code></td><td>מוגדר</td></tr>
+  <tr><td><strong>Turnover Rate</strong></td><td>סגירות / פתוחות לפי חברה — חלופה עקיפה ל"מספר מועמדים"</td><td><code>mart_top_hiring_companies</code></td><td>מיום 14+</td></tr>
+</table>
+
+<h2>5. טקסונומיית תפקידים דטרמיניסטית</h2>
+<ul>
+  <li>מנוהלת כ־seed מגורסן בגיט: <code>dbt/seeds/role_taxonomy.csv</code> ‏(76 כללים עם <code>priority</code>); הוספת כלל היא PR של שורה אחת.</li>
+  <li>12 קטגוריות + Other/Unclassified; ‏<code>role_name</code> ספציפי, <code>category</code> רחבה, <code>seniority</code> נפרדת ודגל <code>is_manager</code>.</li>
+  <li>הפרדות מפורשות: Data Engineer ≠ Analytics Engineer ≠ BI Developer ≠ ETL Developer ≠ DBA ≠ Data Scientist.
+      Product Manager → Product, אבל Product Analyst → Data; Business/Systems Analyst → Product;
+      Marketing Analyst → GTM; FP&amp;A/Operations/Fraud-Risk → Business Operations; SOC Analyst → Cybersecurity.</li>
+  <li>אין סיווג כפוי ואין LLM: 89 כותרות נשארות Other/Unclassified ומוצגות בדוח ביקורת בדשבורד.</li>
+</ul>
+
+<h2>6. החלטות הנדסיות מרכזיות ופשרות</h2>
+<table>
+  <tr><th style="width:32%">החלטה</th><th>רציונל ופשרה</th></tr>
+  <tr><td><strong>Daily Batch, לא Streaming</strong></td><td>המקורות מתעדכנים בקצב יומי; snapshot יומי ב־GitHub Actions ‏(05:00 UTC) מספיק וזול. ימים שמתפספסים אי אפשר לשחזר — לכן התראת Issue אוטומטית ו־freshness checks.</td></tr>
+  <tr><td><strong>Baseline protection</strong></td><td><code>is_baseline_load</code> מפריד טעינה ראשונית של חברה מפתיחות אמיתיות, כדי שהרחבת הפאנל לא תייצר קפיצות גיוס מזויפות.</td></tr>
+  <tr><td><strong>Dedup לפני אגרגציה</strong></td><td>כל מדדי הדשבורד מחושבים מהרשימה הייחודית (<code>job_key</code>). ספירת שורות גולמיות ניפחה בעבר סכומים — התיקון מוודא שכל חלוקה מסתכמת למספר הכותרת, ו־CI בודק זאת.</td></tr>
+  <tr><td><strong>הסקת סגירה מהיעלמות</strong></td><td>משרה שנעדרת מה־snapshot האחרון נסגרת עם <code>closed_date</code> ו־<code>days_open</code> ועוברת לארכיון. פשרה ידועה: תקלת API נקודתית של חברה עלולה להיראות כסגירה; שיפור עתידי — בדיקה פר־חברה מול <code>stg_ingestion_runs</code>.</td></tr>
+  <tr><td><strong>SCD Type 2</strong></td><td><code>snap_job_attributes_scd2</code> עוקב אחרי שינויי כותרת/קטגוריה/עיר/דגל AI לאורך זמן (<code>strategy='check'</code>).</td></tr>
+  <tr><td><strong>הגשה סטטית + PWA</strong></td><td>דשבורד GitHub Pages בלי שרת ובלי עלות compute: EN/HE + RTL, Light/Dark עם שמירת העדפה, התקנה כאפליקציה במובייל (manifest + service worker, network-first לנתונים היומיים).</td></tr>
+  <tr><td><strong>בינארי נוצר ב־CI</strong></td><td>ה־PDF והאייקונים נוצרים ב־GitHub Actions ממקורות טקסט (<code>docs/report.html</code>, <code>scripts/generate_pwa_icons.py</code>) — הריפו נשאר ניתן לשחזור מלא מהקוד.</td></tr>
+</table>
+
+<h2>7. מה הייתי עושה אחרת בקנה מידה גדול</h2>
+<ul>
+  <li><strong>Object Storage + Auto Loader:</strong> Parquet ל־S3/ADLS/GCS עם Databricks Auto Loader / <code>MERGE</code> במקום batched INSERT דרך SQL connector.</li>
+  <li><strong>Per-company closed inference:</strong> השוואה מול ה־snapshot המוצלח האחרון של אותה חברה, לא הגלובלי.</li>
+  <li><strong>עוצמת אות AI:</strong> שדה <code>ai_signal_strength</code> (כותרת / דרישת ליבה / boilerplate של החברה) במקום regex בינארי.</li>
+  <li><strong>הרחבת פאנל:</strong> סקירת 150–250 חברות נוספות ו־ATS נוספים עם API ציבורי מתועד, באותה מדיניות provenance קשיחה.</li>
+  <li><strong>Orchestration:</strong> Dagster/Airflow, data contracts, anomaly detection על נפח יומי פר־חברה והתראות Slack/PagerDuty.</li>
+</ul>
+
+<footer>
+  Israel Job Market Warehouse · Senior Data Engineering Portfolio ·
+  דשבורד: <a href="https://nimrodm99.github.io/israel-job-market-analysis/">nimrodm99.github.io/israel-job-market-analysis</a> ·
+  קוד: <a href="https://github.com/nimrodm99/israel-job-market-analysis">github.com/nimrodm99/israel-job-market-analysis</a><br/>
+  המספרים בדוח הם baseline של 23.12.2026 מתוך <code>docs/data/latest_metrics.json</code> ו־<code>docs/data/open_jobs.json</code> (647 משרות ייחודיות, 64 חברות).
+  הדוח נוצר אוטומטית מ־<code>docs/report.html</code> ב־CI.
+</footer>
+
+</body>
+</html>

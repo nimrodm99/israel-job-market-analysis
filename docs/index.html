@@ -5,6 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Israel Job Market Intelligence — Daily Tech Hiring Warehouse</title>
   <meta name="description" content="Daily batch analytics warehouse tracking open tech jobs across Israel from verified public ATS APIs (Greenhouse, Comeet, Ashby, Lever)." />
+  <meta name="theme-color" id="meta-theme-color" content="#f5f7fa" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="משרות ישראל" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <script>
+    // Apply the saved theme (or the OS preference) before first paint.
+    (function () {
+      try {
+        var saved = localStorage.getItem('ijmw_theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -29,6 +52,48 @@
       --radius: 12px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --teal-border: #99f6e4;
+      --gray-soft: #f1f5f9;
+      --meter-track: #e2e8f0;
+      --chart-grid: #f1f5f9;
+      --chart-tick: #64748b;
+      --chart-label: #475569;
+      --chart-strong: #0f172a;
+      --chart-total: #cbd5e1;
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --border: #263248;
+      --border-strong: #3b4c68;
+      --ink: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --blue: #60a5fa;
+      --blue-soft: #172554;
+      --teal: #2dd4bf;
+      --teal-soft: #042f2e;
+      --amber: #fbbf24;
+      --amber-soft: #451a03;
+      --slate: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+      --teal-border: #115e59;
+      --gray-soft: #1e293b;
+      --meter-track: #334155;
+      --chart-grid: #263248;
+      --chart-tick: #94a3b8;
+      --chart-label: #cbd5e1;
+      --chart-strong: #f1f5f9;
+      --chart-total: #475569;
+      color-scheme: dark;
+    }
+
+    body, .topbar, .tabs-bar, .card, .kpi-card, .ats-chip, th, td {
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     * { box-sizing: border-box; }
@@ -67,6 +132,61 @@
     .lang-btn.active {
       background: var(--blue);
       color: #ffffff;
+    }
+
+    .theme-btn, .install-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .theme-btn {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+    .theme-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+    .install-btn {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #f8fafc;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+    }
+    .install-btn:active { transform: scale(0.97); }
+    .install-btn.hidden { display: none; }
+    .install-hint {
+      display: none;
+      max-width: 1200px;
+      margin: 14px auto 0;
+      background: var(--blue-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      border-radius: 10px;
+      padding: 10px 14px;
+      line-height: 1.45;
+    }
+    .install-hint.visible { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .install-hint button {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .install-hint { margin-left: 16px; margin-right: 16px; }
+      .install-btn { justify-content: center; }
     }
 
     .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
@@ -112,7 +232,7 @@
       font-weight: 500;
       color: var(--teal);
       background: var(--teal-soft);
-      border: 1px solid #99f6e4;
+      border: 1px solid var(--teal-border);
       padding: 5px 11px;
       border-radius: 6px;
     }
@@ -354,11 +474,11 @@
     }
     .pill-teal { background: var(--teal-soft); color: var(--teal); }
     .pill-amber { background: var(--amber-soft); color: var(--amber); }
-    .pill-gray { background: #f1f5f9; color: var(--slate); }
+    .pill-gray { background: var(--gray-soft); color: var(--slate); }
 
     /* Horizontal Inline Meter */
     .meter-cell { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
-    .meter { width: 80px; height: 6px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .meter { width: 80px; height: 6px; background: var(--meter-track); border-radius: 99px; overflow: hidden; }
     .meter-fill { height: 100%; background: var(--blue); border-radius: 99px; }
 
     /* Callout */
@@ -411,12 +531,23 @@
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="he">עב</button>
         </div>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+          <span id="theme-icon" aria-hidden="true">🌙</span><span id="theme-label">Dark</span>
+        </button>
+        <button type="button" class="install-btn hidden" id="install-app-btn">
+          <span aria-hidden="true">📲</span><span id="install-label">Install app</span>
+        </button>
         <span class="updated-tag mono" id="last-updated">Last updated: —</span>
         <a class="repo-link" href="https://github.com/nimrodm99/israel-job-market-analysis" target="_blank" rel="noopener">GitHub Repo</a>
         <a class="repo-link" href="israel-job-market-warehouse-report.pdf" target="_blank" rel="noopener">PDF Report</a>
       </div>
     </div>
   </header>
+
+  <div id="install-hint" class="install-hint" role="status">
+    <span id="install-hint-text">To install on iPhone/iPad: tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</span>
+    <button type="button" id="dismiss-install-hint">Close</button>
+  </div>
 
   <nav class="tabs-bar" aria-label="Dashboard sections">
     <div class="tabs-inner">
@@ -528,7 +659,7 @@
       <div class="callout" id="overview-callout">
         <strong>How Companies Are Selected &amp; Data Provenance:</strong> The 64 tracked companies come from a defined universe of
         <strong>Israeli NASDAQ-listed tech firms, TA-125 Tech companies, global R&amp;D centers in Israel, Israeli unicorns, and finance firms with open ATS feeds</strong>
-        (e.g., Discount Bank on Comeet, Lemonade on Ashby). Only employers exposing an <strong>official, keyless public ATS API</strong> (Greenhouse, Comeet, Ashby, Lever) with active Israel roles are included — zero scraping, zero LinkedIn.
+        (e.g., Lemonade on Ashby). Only employers exposing an <strong>official, keyless public ATS API</strong> (Greenhouse, Comeet, Ashby, Lever) with active Israel roles are included — zero scraping, zero LinkedIn.
         Job boards that block APIs in <code>robots.txt</code> (AllJobs, Drushim, JobMaster) and banks/insurers behind WAF or closed forms (Leumi, Hapoalim, Harel, Phoenix, Mizrahi, Menora) are intentionally excluded.
       </div>
     </section>
@@ -767,6 +898,15 @@
     };
 
     const CHART_FONT = { family: 'Inter, sans-serif', size: 11 };
+    const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const chartColors = () => ({
+      grid: cssVar('--chart-grid'),
+      tick: cssVar('--chart-tick'),
+      label: cssVar('--chart-label'),
+      strong: cssVar('--chart-strong'),
+      total: cssVar('--chart-total')
+    });
+    let CC = chartColors();
 
     // Tabs logic
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -819,17 +959,17 @@
           data: {
             labels: d.by_category.map(x => x.category),
             datasets: [
-              { label: 'Total Open', data: d.by_category.map(x => x.open_jobs), backgroundColor: '#cbd5e1', borderRadius: 4, barPercentage: 0.72 },
+              { label: 'Total Open', data: d.by_category.map(x => x.open_jobs), backgroundColor: CC.total, borderRadius: 4, barPercentage: 0.72 },
               { label: 'AI/ML Mentioned', data: d.by_category.map(x => x.ai_jobs), backgroundColor: '#1d4ed8', borderRadius: 4, barPercentage: 0.72 }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'top', align: 'end', labels: { boxWidth: 10, usePointStyle: true, color: '#475569', font: CHART_FONT } } },
+            plugins: { legend: { position: 'top', align: 'end', labels: { boxWidth: 10, usePointStyle: true, color: CC.label, font: CHART_FONT } } },
             scales: {
-              x: { grid: { display: false }, ticks: { color: '#475569', font: CHART_FONT, maxRotation: 35, minRotation: 0 } },
-              y: { grid: { color: '#f1f5f9' }, border: { display: false }, ticks: { color: '#64748b', font: CHART_FONT } }
+              x: { grid: { display: false }, ticks: { color: CC.label, font: CHART_FONT, maxRotation: 35, minRotation: 0 } },
+              y: { grid: { color: CC.grid }, border: { display: false }, ticks: { color: CC.tick, font: CHART_FONT } }
             }
           }
         });
@@ -847,8 +987,8 @@
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-              x: { grid: { color: '#f1f5f9' }, border: { display: false }, ticks: { color: '#64748b', font: CHART_FONT } },
-              y: { grid: { display: false }, ticks: { color: '#334155', font: CHART_FONT } }
+              x: { grid: { color: CC.grid }, border: { display: false }, ticks: { color: CC.tick, font: CHART_FONT } },
+              y: { grid: { display: false }, ticks: { color: CC.label, font: CHART_FONT } }
             }
           }
         });
@@ -867,8 +1007,8 @@
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-              x: { grid: { color: '#f1f5f9' }, border: { display: false }, ticks: { color: '#64748b', font: CHART_FONT } },
-              y: { grid: { display: false }, ticks: { color: '#0f172a', font: { ...CHART_FONT, weight: 500 } } }
+              x: { grid: { color: CC.grid }, border: { display: false }, ticks: { color: CC.tick, font: CHART_FONT } },
+              y: { grid: { display: false }, ticks: { color: CC.strong, font: { ...CHART_FONT, weight: 500 } } }
             }
           }
         });
@@ -896,8 +1036,8 @@
               tooltip: { callbacks: { label: ctx => `${ctx.raw}% (${topSkills[ctx.dataIndex].jobs} jobs)` } }
             },
             scales: {
-              x: { max: 100, grid: { color: '#f1f5f9' }, border: { display: false }, ticks: { color: '#64748b', callback: v => `${v}%`, font: CHART_FONT } },
-              y: { grid: { display: false }, ticks: { color: '#0f172a', font: { ...CHART_FONT, weight: 500 } } }
+              x: { max: 100, grid: { color: CC.grid }, border: { display: false }, ticks: { color: CC.tick, callback: v => `${v}%`, font: CHART_FONT } },
+              y: { grid: { display: false }, ticks: { color: CC.strong, font: { ...CHART_FONT, weight: 500 } } }
             }
           }
         });
@@ -1000,8 +1140,8 @@
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-              x: { grid: { color: '#f1f5f9' }, border: { display: false }, ticks: { color: '#64748b', font: CHART_FONT } },
-              y: { grid: { display: false }, ticks: { color: '#0f172a', font: CHART_FONT } }
+              x: { grid: { color: CC.grid }, border: { display: false }, ticks: { color: CC.tick, font: CHART_FONT } },
+              y: { grid: { display: false }, ticks: { color: CC.strong, font: CHART_FONT } }
             }
           }
         });
@@ -1016,7 +1156,7 @@
         const cats = [...new Set(months.flatMap(m => Object.keys(h.months[m] || {})))];
         cats.sort((a, b) => (h.months[months[months.length - 1]][b] || 0) - (h.months[months[months.length - 1]][a] || 0));
         const palette = {
-          '__all__': '#0f172a',
+          '__all__': CC.strong,
           'Software': '#1d4ed8',
           'Product': '#0f766e',
           'GTM': '#b45309',
@@ -1094,17 +1234,17 @@
               },
               scales: {
                 x: {
-                  title: { display: true, text: isHeNow ? 'חודש' : 'Month', color: '#64748b', font: CHART_FONT },
+                  title: { display: true, text: isHeNow ? 'חודש' : 'Month', color: CC.tick, font: CHART_FONT },
                   grid: { display: false },
-                  ticks: { color: '#334155', font: { ...CHART_FONT, weight: 600 } }
+                  ticks: { color: CC.label, font: { ...CHART_FONT, weight: 600 } }
                 },
                 y: {
                   beginAtZero: true,
                   suggestedMax: Math.max(...values, 10) + 2,
-                  title: { display: true, text: isHeNow ? 'משרות פתוחות' : 'Open Jobs', color: '#64748b', font: CHART_FONT },
-                  grid: { color: '#f1f5f9' },
+                  title: { display: true, text: isHeNow ? 'משרות פתוחות' : 'Open Jobs', color: CC.tick, font: CHART_FONT },
+                  grid: { color: CC.grid },
                   border: { display: false },
-                  ticks: { color: '#64748b', font: CHART_FONT, precision: 0 }
+                  ticks: { color: CC.tick, font: CHART_FONT, precision: 0 }
                 }
               }
             }
@@ -1276,6 +1416,10 @@
       'Daily hiring snapshots across verified Israeli tech companies & R&D hubs · Databricks + dbt': 'צילומי מצב יומיים מחברות הייטק ומרכזי פיתוח בישראל · Databricks + dbt',
       'GitHub Repo': 'ריפו GitHub',
       'PDF Report': 'דוח PDF',
+      'Dark': 'כהה',
+      'Light': 'בהיר',
+      'Install app': 'התקן כאפליקציה',
+      'Close': 'סגור',
       // Tabs
       'Overview': 'סקירה כללית',
       'Open Jobs': 'משרות פתוחות',
@@ -1324,10 +1468,10 @@
 
     // Hebrew HTML blocks for explanatory cards
     const HTML_BLOCKS_HE = {
-      'overview-callout': `<strong>איך נבחרות החברות ומאיפה הנתונים:</strong> 64 החברות במעקב נבחרו מתוך יקום מוגדר של <strong>חברות הייטק ישראליות ב־NASDAQ, מדד ת״א־125 טק, מרכזי פיתוח גלובליים בישראל, יוניקורנים ישראליים וגופים פיננסיים עם ATS פתוח</strong> (לדוגמה בנק דיסקונט ב־Comeet ו־Lemonade ב־Ashby). נכללות רק חברות שחושפות <strong>API ציבורי רשמי ללא מפתח</strong> (Greenhouse, Comeet, Ashby, Lever) עם משרות פעילות בישראל — ללא scraping וללא LinkedIn. לוחות דרושים שחוסמים <code>/api/</code> ב־<code>robots.txt</code> (AllJobs, Drushim, JobMaster) ובנקים/חברות ביטוח מאחורי WAF או טפסים סגורים (לאומי, הפועלים, הראל, הפניקס, מזרחי, מנורה) הוצאו מהפאנל בכוונה.`,
+      'overview-callout': `<strong>איך נבחרות החברות ומאיפה הנתונים:</strong> 64 החברות במעקב נבחרו מתוך יקום מוגדר של <strong>חברות הייטק ישראליות ב־NASDAQ, מדד ת״א־125 טק, מרכזי פיתוח גלובליים בישראל, יוניקורנים ישראליים וגופים פיננסיים עם ATS פתוח</strong> (לדוגמה Lemonade ב־Ashby). נכללות רק חברות שחושפות <strong>API ציבורי רשמי ללא מפתח</strong> (Greenhouse, Comeet, Ashby, Lever) עם משרות פעילות בישראל — ללא scraping וללא LinkedIn. לוחות דרושים שחוסמים <code>/api/</code> ב־<code>robots.txt</code> (AllJobs, Drushim, JobMaster) ובנקים/חברות ביטוח מאחורי WAF או טפסים סגורים (לאומי, הפועלים, הראל, הפניקס, מזרחי, מנורה) הוצאו מהפאנל בכוונה.`,
       'methodology-subtitle': `מתודולוגיית בחירת פאנל שקופה וניתנת לשחזור`,
       'methodology-grid': `
-        <div><strong style="color:var(--ink);">1. יקום מוגדר (Defined Universe)</strong><br/>חברות הייטק ישראליות ב־NASDAQ, חברות ת״א־125 טק, מרכזי פיתוח גלובליים בישראל, יוניקורנים וגופים פיננסיים עם API פתוח (כמו בנק דיסקונט ו־Lemonade).</div>
+        <div><strong style="color:var(--ink);">1. יקום מוגדר (Defined Universe)</strong><br/>חברות הייטק ישראליות ב־NASDAQ, חברות ת״א־125 טק, מרכזי פיתוח גלובליים בישראל, יוניקורנים וגופים פיננסיים עם API פתוח (כמו Lemonade).</div>
         <div><strong style="color:var(--ink);">2. מדיניות API קשיחה</strong><br/>נכללת רק חברה שמציגה API ציבורי רשמי ללא מפתח (<strong>Greenhouse, Comeet, Ashby, Lever</strong>) עם לפחות משרה אחת פעילה בישראל. בלי LinkedIn ובלי scraping.</div>
         <div><strong style="color:var(--ink);">3. הרחבת הפאנל</strong><br/>מועמדות חדשות נבדקות תקופתית ומתווספות לפאנל המעקב.</div>
       `,
@@ -1351,7 +1495,7 @@
       });
 
       const targets = document.querySelectorAll(
-        '.brand h1, .brand p, .repo-link, .tab-btn, .kpi-label, .kpi-sub, .card-title, #closed-empty-state strong, option[value="all"]'
+        '.brand h1, .brand p, .repo-link, .tab-btn, .kpi-label, .kpi-sub, .card-title, #closed-empty-state strong, #theme-label, #install-label, #dismiss-install-hint, option[value="all"]'
       );
       targets.forEach(el => {
         if (!origTextMap.has(el)) {
@@ -1367,6 +1511,13 @@
         el.innerHTML = isHe ? HTML_BLOCKS_HE[id] : (origHtmlMap[id] || el.innerHTML);
       });
 
+      const hintText = document.getElementById('install-hint-text');
+      if (hintText) {
+        hintText.innerHTML = isHe
+          ? 'להתקנה כאפליקציה במכשיר iPhone/iPad: לחץ על כפתור <strong>שתף (Share)</strong> ואז על <strong>הוסף למסך הבית (Add to Home Screen)</strong>.'
+          : 'To install on iPhone/iPad: tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.';
+      }
+      if (window._syncThemeButton) window._syncThemeButton();
       const lu = document.getElementById('last-updated');
       if (lu) {
         const m = lu.textContent.match(/\d{4}-\d{2}-\d{2}/);
@@ -1385,6 +1536,88 @@
       // Wait briefly for fetched KPI text then translate
       setTimeout(() => applyLanguage('he'), 250);
     }
+
+    // Light / Dark mode (persisted; default = OS preference)
+    const themeToggle = document.getElementById('theme-toggle');
+    const syncThemeButton = () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const isHe = document.documentElement.lang === 'he';
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = isDark
+        ? (isHe ? 'בהיר' : 'Light')
+        : (isHe ? 'כהה' : 'Dark');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', isDark ? '#0b1120' : '#f5f7fa');
+    };
+    window._syncThemeButton = syncThemeButton;
+    const refreshChartTheme = () => {
+      CC = chartColors();
+      if (typeof Chart === 'undefined' || !Chart.instances) return;
+      Object.values(Chart.instances).forEach(chart => {
+        const scales = chart.options.scales || {};
+        Object.values(scales).forEach(scale => {
+          if (scale.grid && scale.grid.color) scale.grid.color = CC.grid;
+          if (scale.ticks) scale.ticks.color = CC.tick;
+          if (scale.title) scale.title.color = CC.tick;
+        });
+        const legend = chart.options.plugins && chart.options.plugins.legend;
+        if (legend && legend.labels) legend.labels.color = CC.label;
+        (chart.data.datasets || []).forEach(ds => {
+          if (ds.backgroundColor === '#cbd5e1' || ds.backgroundColor === '#475569') {
+            ds.backgroundColor = CC.total;
+          }
+          if (ds.borderColor === '#0f172a' || ds.borderColor === '#f1f5f9') {
+            ds.borderColor = CC.strong;
+            ds.pointBackgroundColor = CC.strong;
+          }
+        });
+        chart.update();
+      });
+      if (window._renderMonthly) window._renderMonthly();
+    };
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('ijmw_theme', next); } catch (e) {}
+      syncThemeButton();
+      refreshChartTheme();
+    });
+    syncThemeButton();
+
+    // PWA: service worker + install prompt (Android/Chrome) + iOS fallback
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    const installBtn = document.getElementById('install-app-btn');
+    const installHint = document.getElementById('install-hint');
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandalone) installBtn.classList.remove('hidden');
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      installBtn.classList.add('hidden');
+      installHint.classList.remove('visible');
+    });
+    if (!isStandalone && isIos) installBtn.classList.remove('hidden');
+    installBtn.addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installBtn.classList.add('hidden');
+      } else if (isIos) {
+        installHint.classList.add('visible');
+      }
+    });
+    document.getElementById('dismiss-install-hint').addEventListener('click', () => {
+      installHint.classList.remove('visible');
+    });
   </script>
 </body>
 </html>

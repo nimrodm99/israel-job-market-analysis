@@ -1,0 +1,32 @@
+{
+  "name": "שוק המשרות בישראל — Israel Job Market Warehouse",
+  "short_name": "משרות ישראל",
+  "description": "Daily batch warehouse tracking open tech jobs in Israel from verified public ATS APIs (Greenhouse, Comeet, Ashby, Lever), modeled with dbt + Databricks.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

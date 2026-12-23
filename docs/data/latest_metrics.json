@@ -3,24 +3,24 @@
   "total_open_jobs": 647,
   "total_closed_jobs": 0,
   "companies_tracked": 64,
-  "classified_jobs": 596,
-  "coverage_pct": 92.1,
-  "unclassified_jobs": 51,
-  "manager_jobs": 92,
-  "ai_mentioned_jobs": 244,
-  "ai_mention_share_pct": 37.7,
+  "classified_jobs": 558,
+  "coverage_pct": 86.2,
+  "unclassified_jobs": 89,
+  "manager_jobs": 91,
+  "ai_mentioned_jobs": 233,
+  "ai_mention_share_pct": 36.0,
   "by_ats": {
+    "greenhouse": 354,
+    "comeet": 231,
     "ashby": 46,
-    "comeet": 252,
-    "greenhouse": 371,
     "lever": 16
   },
   "by_category": [
     {
       "category": "Software",
-      "open_jobs": 129,
-      "ai_jobs": 50,
-      "ai_share_pct": 38.8
+      "open_jobs": 123,
+      "ai_jobs": 49,
+      "ai_share_pct": 39.8
     },
     {
       "category": "Other/Unclassified",
@@ -29,40 +29,34 @@
       "ai_share_pct": 28.1
     },
     {
-      "category": "GTM",
-      "open_jobs": 80,
-      "ai_jobs": 26,
-      "ai_share_pct": 32.5
+      "category": "Product",
+      "open_jobs": 76,
+      "ai_jobs": 34,
+      "ai_share_pct": 44.7
     },
     {
-      "category": "Product",
-      "open_jobs": 80,
-      "ai_jobs": 37,
-      "ai_share_pct": 46.2
+      "category": "GTM",
+      "open_jobs": 74,
+      "ai_jobs": 21,
+      "ai_share_pct": 28.4
     },
     {
       "category": "Platform/Infrastructure",
-      "open_jobs": 56,
-      "ai_jobs": 19,
-      "ai_share_pct": 33.9
+      "open_jobs": 54,
+      "ai_jobs": 18,
+      "ai_share_pct": 33.3
     },
     {
       "category": "Finance",
-      "open_jobs": 46,
+      "open_jobs": 45,
       "ai_jobs": 5,
-      "ai_share_pct": 10.9
+      "ai_share_pct": 11.1
     },
     {
       "category": "AI/ML",
       "open_jobs": 44,
       "ai_jobs": 43,
       "ai_share_pct": 97.7
-    },
-    {
-      "category": "Banking",
-      "open_jobs": 43,
-      "ai_jobs": 0,
-      "ai_share_pct": 0.0
     },
     {
       "category": "Business Operations",
@@ -72,9 +66,15 @@
     },
     {
       "category": "Cybersecurity",
-      "open_jobs": 39,
-      "ai_jobs": 15,
-      "ai_share_pct": 38.5
+      "open_jobs": 38,
+      "ai_jobs": 14,
+      "ai_share_pct": 36.8
+    },
+    {
+      "category": "Banking",
+      "open_jobs": 25,
+      "ai_jobs": 0,
+      "ai_share_pct": 0.0
     },
     {
       "category": "Data",
@@ -83,23 +83,23 @@
       "ai_share_pct": 50.0
     },
     {
-      "category": "Design",
-      "open_jobs": 12,
-      "ai_jobs": 3,
-      "ai_share_pct": 25.0
-    },
-    {
       "category": "QA",
       "open_jobs": 12,
       "ai_jobs": 8,
       "ai_share_pct": 66.7
+    },
+    {
+      "category": "Design",
+      "open_jobs": 12,
+      "ai_jobs": 3,
+      "ai_share_pct": 25.0
     }
   ],
   "by_role": [
     {
       "role_name": "Backend Engineer",
       "category": "Software",
-      "open_jobs": 97
+      "open_jobs": 91
     },
     {
       "role_name": "Other/Unclassified",
@@ -109,17 +109,17 @@
     {
       "role_name": "Product Manager",
       "category": "Product",
-      "open_jobs": 54
+      "open_jobs": 50
     },
     {
       "role_name": "Banker",
       "category": "Banking",
-      "open_jobs": 42
+      "open_jobs": 24
     },
     {
       "role_name": "Security Engineer",
       "category": "Cybersecurity",
-      "open_jobs": 23
+      "open_jobs": 22
     },
     {
       "role_name": "Account Executive",
@@ -142,39 +142,24 @@
       "open_jobs": 15
     },
     {
-      "role_name": "DevOps Engineer",
-      "category": "Platform/Infrastructure",
-      "open_jobs": 14
-    },
-    {
-      "role_name": "Accountant",
-      "category": "Finance",
-      "open_jobs": 14
-    },
-    {
-      "role_name": "Marketing Manager",
-      "category": "GTM",
-      "open_jobs": 13
-    },
-    {
       "role_name": "FP&A Analyst",
       "category": "Finance",
       "open_jobs": 13
     },
     {
-      "role_name": "Infrastructure Engineer",
+      "role_name": "DevOps Engineer",
       "category": "Platform/Infrastructure",
+      "open_jobs": 13
+    },
+    {
+      "role_name": "Accountant",
+      "category": "Finance",
       "open_jobs": 13
     },
     {
       "role_name": "Legal Counsel",
       "category": "Business Operations",
       "open_jobs": 13
-    },
-    {
-      "role_name": "Software Architect",
-      "category": "Software",
-      "open_jobs": 12
     },
     {
       "role_name": "QA Automation Engineer",
@@ -187,9 +172,19 @@
       "open_jobs": 12
     },
     {
-      "role_name": "Controller",
-      "category": "Finance",
-      "open_jobs": 11
+      "role_name": "Marketing Manager",
+      "category": "GTM",
+      "open_jobs": 12
+    },
+    {
+      "role_name": "Software Architect",
+      "category": "Software",
+      "open_jobs": 12
+    },
+    {
+      "role_name": "Infrastructure Engineer",
+      "category": "Platform/Infrastructure",
+      "open_jobs": 12
     },
     {
       "role_name": "Network Engineer",
@@ -197,8 +192,8 @@
       "open_jobs": 11
     },
     {
-      "role_name": "Customer Success Manager",
-      "category": "GTM",
+      "role_name": "Controller",
+      "category": "Finance",
       "open_jobs": 11
     },
     {
@@ -212,19 +207,14 @@
       "open_jobs": 9
     },
     {
-      "role_name": "Product Designer",
-      "category": "Design",
-      "open_jobs": 9
-    },
-    {
       "role_name": "System Administrator",
       "category": "Platform/Infrastructure",
       "open_jobs": 9
     },
     {
-      "role_name": "Account Manager",
-      "category": "GTM",
-      "open_jobs": 8
+      "role_name": "Product Designer",
+      "category": "Design",
+      "open_jobs": 9
     },
     {
       "role_name": "Data Engineer",
@@ -232,8 +222,13 @@
       "open_jobs": 8
     },
     {
-      "role_name": "Solutions Engineer",
+      "role_name": "Account Manager",
       "category": "GTM",
+      "open_jobs": 8
+    },
+    {
+      "role_name": "Security Researcher",
+      "category": "Cybersecurity",
       "open_jobs": 7
     },
     {
@@ -242,8 +237,8 @@
       "open_jobs": 7
     },
     {
-      "role_name": "Security Researcher",
-      "category": "Cybersecurity",
+      "role_name": "Solutions Engineer",
+      "category": "GTM",
       "open_jobs": 7
     },
     {
@@ -257,6 +252,16 @@
       "open_jobs": 6
     },
     {
+      "role_name": "Customer Success Manager",
+      "category": "GTM",
+      "open_jobs": 6
+    },
+    {
+      "role_name": "Machine Learning Engineer",
+      "category": "AI/ML",
+      "open_jobs": 5
+    },
+    {
       "role_name": "Investment Advisor",
       "category": "Finance",
       "open_jobs": 5
@@ -267,18 +272,8 @@
       "open_jobs": 5
     },
     {
-      "role_name": "Machine Learning Engineer",
-      "category": "AI/ML",
-      "open_jobs": 5
-    },
-    {
       "role_name": "Systems Analyst",
       "category": "Product",
-      "open_jobs": 4
-    },
-    {
-      "role_name": "SOC Analyst",
-      "category": "Cybersecurity",
       "open_jobs": 4
     },
     {
@@ -287,18 +282,28 @@
       "open_jobs": 4
     },
     {
+      "role_name": "SOC Analyst",
+      "category": "Cybersecurity",
+      "open_jobs": 4
+    },
+    {
       "role_name": "SRE",
       "category": "Platform/Infrastructure",
       "open_jobs": 4
     },
     {
-      "role_name": "Recruiter",
-      "category": "Business Operations",
+      "role_name": "Application Security Engineer",
+      "category": "Cybersecurity",
       "open_jobs": 3
     },
     {
       "role_name": "Cloud Engineer",
       "category": "Platform/Infrastructure",
+      "open_jobs": 3
+    },
+    {
+      "role_name": "Recruiter",
+      "category": "Business Operations",
       "open_jobs": 3
     },
     {
@@ -317,9 +322,24 @@
       "open_jobs": 3
     },
     {
-      "role_name": "Application Security Engineer",
-      "category": "Cybersecurity",
-      "open_jobs": 3
+      "role_name": "Technical Program Manager",
+      "category": "Product",
+      "open_jobs": 2
+    },
+    {
+      "role_name": "Data Platform Engineer",
+      "category": "Data",
+      "open_jobs": 2
+    },
+    {
+      "role_name": "iOS Engineer",
+      "category": "Software",
+      "open_jobs": 2
+    },
+    {
+      "role_name": "Platform Engineer",
+      "category": "Platform/Infrastructure",
+      "open_jobs": 2
     },
     {
       "role_name": "Brand Designer",
@@ -337,24 +357,14 @@
       "open_jobs": 2
     },
     {
-      "role_name": "Data Platform Engineer",
-      "category": "Data",
-      "open_jobs": 2
-    },
-    {
-      "role_name": "Technical Program Manager",
+      "role_name": "Technical Product Manager",
       "category": "Product",
-      "open_jobs": 2
+      "open_jobs": 1
     },
     {
-      "role_name": "iOS Engineer",
-      "category": "Software",
-      "open_jobs": 2
-    },
-    {
-      "role_name": "Platform Engineer",
-      "category": "Platform/Infrastructure",
-      "open_jobs": 2
+      "role_name": "Operations Analyst",
+      "category": "Business Operations",
+      "open_jobs": 1
     },
     {
       "role_name": "GRC Analyst",
@@ -367,27 +377,22 @@
       "open_jobs": 1
     },
     {
-      "role_name": "Fraud/Risk Analyst",
-      "category": "Business Operations",
-      "open_jobs": 1
-    },
-    {
-      "role_name": "UX Designer",
-      "category": "Design",
-      "open_jobs": 1
-    },
-    {
-      "role_name": "Technical Product Manager",
-      "category": "Product",
-      "open_jobs": 1
-    },
-    {
       "role_name": "Penetration Tester",
       "category": "Cybersecurity",
       "open_jobs": 1
     },
     {
+      "role_name": "Fraud/Risk Analyst",
+      "category": "Business Operations",
+      "open_jobs": 1
+    },
+    {
       "role_name": "Data Analyst",
+      "category": "Data",
+      "open_jobs": 1
+    },
+    {
+      "role_name": "BI Developer",
       "category": "Data",
       "open_jobs": 1
     },
@@ -397,8 +402,8 @@
       "open_jobs": 1
     },
     {
-      "role_name": "BI Developer",
-      "category": "Data",
+      "role_name": "UX Designer",
+      "category": "Design",
       "open_jobs": 1
     },
     {
@@ -410,25 +415,20 @@
       "role_name": "Android Engineer",
       "category": "Software",
       "open_jobs": 1
-    },
-    {
-      "role_name": "Operations Analyst",
-      "category": "Business Operations",
-      "open_jobs": 1
     }
   ],
   "by_seniority": [
     {
       "seniority": "Unknown",
-      "open_jobs": 317
+      "open_jobs": 293
     },
     {
       "seniority": "Senior",
-      "open_jobs": 140
+      "open_jobs": 136
     },
     {
       "seniority": "Manager",
-      "open_jobs": 130
+      "open_jobs": 121
     },
     {
       "seniority": "Lead",
@@ -448,7 +448,7 @@
     },
     {
       "seniority": "VP",
-      "open_jobs": 6
+      "open_jobs": 5
     },
     {
       "seniority": "Principal",
@@ -461,13 +461,6 @@
   ],
   "top_companies": [
     {
-      "company": "Discount Bank",
-      "ats": "comeet",
-      "open_jobs": 69,
-      "ai_jobs": 1,
-      "ai_share_pct": 1.4
-    },
-    {
       "company": "CommIT",
       "ats": "comeet",
       "open_jobs": 50,
@@ -475,25 +468,32 @@
       "ai_share_pct": 34.0
     },
     {
+      "company": "Discount Bank",
+      "ats": "comeet",
+      "open_jobs": 50,
+      "ai_jobs": 1,
+      "ai_share_pct": 2.0
+    },
+    {
       "company": "Cato Networks",
       "ats": "greenhouse",
-      "open_jobs": 45,
-      "ai_jobs": 12,
-      "ai_share_pct": 26.7
+      "open_jobs": 40,
+      "ai_jobs": 11,
+      "ai_share_pct": 27.5
     },
     {
       "company": "Nebius",
       "ats": "greenhouse",
-      "open_jobs": 42,
-      "ai_jobs": 20,
-      "ai_share_pct": 47.6
+      "open_jobs": 40,
+      "ai_jobs": 18,
+      "ai_share_pct": 45.0
     },
     {
       "company": "VAST Data",
       "ats": "comeet",
-      "open_jobs": 40,
-      "ai_jobs": 15,
-      "ai_share_pct": 37.5
+      "open_jobs": 39,
+      "ai_jobs": 14,
+      "ai_share_pct": 35.9
     },
     {
       "company": "KPMG Israel",
@@ -524,13 +524,6 @@
       "ai_share_pct": 40.9
     },
     {
-      "company": "Via",
-      "ats": "greenhouse",
-      "open_jobs": 22,
-      "ai_jobs": 8,
-      "ai_share_pct": 36.4
-    },
-    {
       "company": "JFrog",
       "ats": "greenhouse",
       "open_jobs": 21,
@@ -538,11 +531,11 @@
       "ai_share_pct": 38.1
     },
     {
-      "company": "AppsFlyer",
+      "company": "Via",
       "ats": "greenhouse",
-      "open_jobs": 19,
-      "ai_jobs": 7,
-      "ai_share_pct": 36.8
+      "open_jobs": 21,
+      "ai_jobs": 8,
+      "ai_share_pct": 38.1
     },
     {
       "company": "Riskified",
@@ -550,6 +543,13 @@
       "open_jobs": 19,
       "ai_jobs": 7,
       "ai_share_pct": 36.8
+    },
+    {
+      "company": "AppsFlyer",
+      "ats": "greenhouse",
+      "open_jobs": 18,
+      "ai_jobs": 7,
+      "ai_share_pct": 38.9
     },
     {
       "company": "NICE",
@@ -568,13 +568,6 @@
   ],
   "all_companies": [
     {
-      "company": "Discount Bank",
-      "ats": "comeet",
-      "open_jobs": 69,
-      "ai_jobs": 1,
-      "ai_share_pct": 1.4
-    },
-    {
       "company": "CommIT",
       "ats": "comeet",
       "open_jobs": 50,
@@ -582,25 +575,32 @@
       "ai_share_pct": 34.0
     },
     {
+      "company": "Discount Bank",
+      "ats": "comeet",
+      "open_jobs": 50,
+      "ai_jobs": 1,
+      "ai_share_pct": 2.0
+    },
+    {
       "company": "Cato Networks",
       "ats": "greenhouse",
-      "open_jobs": 45,
-      "ai_jobs": 12,
-      "ai_share_pct": 26.7
+      "open_jobs": 40,
+      "ai_jobs": 11,
+      "ai_share_pct": 27.5
     },
     {
       "company": "Nebius",
       "ats": "greenhouse",
-      "open_jobs": 42,
-      "ai_jobs": 20,
-      "ai_share_pct": 47.6
+      "open_jobs": 40,
+      "ai_jobs": 18,
+      "ai_share_pct": 45.0
     },
     {
       "company": "VAST Data",
       "ats": "comeet",
-      "open_jobs": 40,
-      "ai_jobs": 15,
-      "ai_share_pct": 37.5
+      "open_jobs": 39,
+      "ai_jobs": 14,
+      "ai_share_pct": 35.9
     },
     {
       "company": "KPMG Israel",
@@ -631,13 +631,6 @@
       "ai_share_pct": 40.9
     },
     {
-      "company": "Via",
-      "ats": "greenhouse",
-      "open_jobs": 22,
-      "ai_jobs": 8,
-      "ai_share_pct": 36.4
-    },
-    {
       "company": "JFrog",
       "ats": "greenhouse",
       "open_jobs": 21,
@@ -645,11 +638,11 @@
       "ai_share_pct": 38.1
     },
     {
-      "company": "AppsFlyer",
+      "company": "Via",
       "ats": "greenhouse",
-      "open_jobs": 19,
-      "ai_jobs": 7,
-      "ai_share_pct": 36.8
+      "open_jobs": 21,
+      "ai_jobs": 8,
+      "ai_share_pct": 38.1
     },
     {
       "company": "Riskified",
@@ -657,6 +650,13 @@
       "open_jobs": 19,
       "ai_jobs": 7,
       "ai_share_pct": 36.8
+    },
+    {
+      "company": "AppsFlyer",
+      "ats": "greenhouse",
+      "open_jobs": 18,
+      "ai_jobs": 7,
+      "ai_share_pct": 38.9
     },
     {
       "company": "NICE",
@@ -703,13 +703,20 @@
     {
       "company": "Axonius",
       "ats": "greenhouse",
-      "open_jobs": 9,
-      "ai_jobs": 7,
-      "ai_share_pct": 77.8
+      "open_jobs": 8,
+      "ai_jobs": 6,
+      "ai_share_pct": 75.0
     },
     {
       "company": "ClickHouse",
       "ats": "ashby",
+      "open_jobs": 8,
+      "ai_jobs": 2,
+      "ai_share_pct": 25.0
+    },
+    {
+      "company": "Datadog",
+      "ats": "greenhouse",
       "open_jobs": 8,
       "ai_jobs": 2,
       "ai_share_pct": 25.0
@@ -722,18 +729,18 @@
       "ai_share_pct": 37.5
     },
     {
-      "company": "Datadog",
-      "ats": "greenhouse",
-      "open_jobs": 8,
-      "ai_jobs": 2,
-      "ai_share_pct": 25.0
-    },
-    {
       "company": "Fireblocks",
       "ats": "greenhouse",
-      "open_jobs": 8,
+      "open_jobs": 7,
       "ai_jobs": 2,
-      "ai_share_pct": 25.0
+      "ai_share_pct": 28.6
+    },
+    {
+      "company": "GitLab",
+      "ats": "greenhouse",
+      "open_jobs": 7,
+      "ai_jobs": 5,
+      "ai_share_pct": 71.4
     },
     {
       "company": "Rapyd",
@@ -750,18 +757,11 @@
       "ai_share_pct": 14.3
     },
     {
-      "company": "DoiT",
-      "ats": "greenhouse",
-      "open_jobs": 7,
-      "ai_jobs": 7,
-      "ai_share_pct": 100.0
-    },
-    {
-      "company": "GitLab",
-      "ats": "greenhouse",
-      "open_jobs": 7,
-      "ai_jobs": 5,
-      "ai_share_pct": 71.4
+      "company": "Cloudinary",
+      "ats": "lever",
+      "open_jobs": 6,
+      "ai_jobs": 2,
+      "ai_share_pct": 33.3
     },
     {
       "company": "Gong",
@@ -785,39 +785,11 @@
       "ai_share_pct": 83.3
     },
     {
-      "company": "Cloudinary",
-      "ats": "lever",
-      "open_jobs": 6,
-      "ai_jobs": 2,
-      "ai_share_pct": 33.3
-    },
-    {
       "company": "Forter",
       "ats": "greenhouse",
       "open_jobs": 5,
       "ai_jobs": 4,
       "ai_share_pct": 80.0
-    },
-    {
-      "company": "Taboola",
-      "ats": "greenhouse",
-      "open_jobs": 5,
-      "ai_jobs": 3,
-      "ai_share_pct": 60.0
-    },
-    {
-      "company": "DualBird",
-      "ats": "comeet",
-      "open_jobs": 4,
-      "ai_jobs": 0,
-      "ai_share_pct": 0.0
-    },
-    {
-      "company": "Papaya Global",
-      "ats": "comeet",
-      "open_jobs": 4,
-      "ai_jobs": 0,
-      "ai_share_pct": 0.0
     },
     {
       "company": "BigID",
@@ -841,15 +813,43 @@
       "ai_share_pct": 50.0
     },
     {
-      "company": "Snowflake",
-      "ats": "ashby",
+      "company": "Papaya Global",
+      "ats": "comeet",
+      "open_jobs": 4,
+      "ai_jobs": 0,
+      "ai_share_pct": 0.0
+    },
+    {
+      "company": "Taboola",
+      "ats": "greenhouse",
+      "open_jobs": 4,
+      "ai_jobs": 2,
+      "ai_share_pct": 50.0
+    },
+    {
+      "company": "DualBird",
+      "ats": "comeet",
+      "open_jobs": 3,
+      "ai_jobs": 0,
+      "ai_share_pct": 0.0
+    },
+    {
+      "company": "Elastic",
+      "ats": "greenhouse",
+      "open_jobs": 3,
+      "ai_jobs": 2,
+      "ai_share_pct": 66.7
+    },
+    {
+      "company": "Qodo",
+      "ats": "comeet",
       "open_jobs": 3,
       "ai_jobs": 3,
       "ai_share_pct": 100.0
     },
     {
-      "company": "Qodo",
-      "ats": "comeet",
+      "company": "Salt Security",
+      "ats": "greenhouse",
       "open_jobs": 3,
       "ai_jobs": 3,
       "ai_share_pct": 100.0
@@ -862,15 +862,8 @@
       "ai_share_pct": 33.3
     },
     {
-      "company": "Elastic",
-      "ats": "greenhouse",
-      "open_jobs": 3,
-      "ai_jobs": 2,
-      "ai_share_pct": 66.7
-    },
-    {
-      "company": "Salt Security",
-      "ats": "greenhouse",
+      "company": "Snowflake",
+      "ats": "ashby",
       "open_jobs": 3,
       "ai_jobs": 3,
       "ai_share_pct": 100.0
@@ -897,18 +890,18 @@
       "ai_share_pct": 66.7
     },
     {
+      "company": "DoiT",
+      "ats": "greenhouse",
+      "open_jobs": 2,
+      "ai_jobs": 2,
+      "ai_share_pct": 100.0
+    },
+    {
       "company": "Finout",
       "ats": "ashby",
       "open_jobs": 2,
       "ai_jobs": 0,
       "ai_share_pct": 0.0
-    },
-    {
-      "company": "Sedric.ai",
-      "ats": "comeet",
-      "open_jobs": 2,
-      "ai_jobs": 2,
-      "ai_share_pct": 100.0
     },
     {
       "company": "Okta",
@@ -939,25 +932,11 @@
       "ai_share_pct": 100.0
     },
     {
-      "company": "OpenAI",
-      "ats": "ashby",
-      "open_jobs": 1,
-      "ai_jobs": 1,
+      "company": "Sedric.ai",
+      "ats": "comeet",
+      "open_jobs": 2,
+      "ai_jobs": 2,
       "ai_share_pct": 100.0
-    },
-    {
-      "company": "Redis",
-      "ats": "ashby",
-      "open_jobs": 1,
-      "ai_jobs": 0,
-      "ai_share_pct": 0.0
-    },
-    {
-      "company": "Unit",
-      "ats": "ashby",
-      "open_jobs": 1,
-      "ai_jobs": 0,
-      "ai_share_pct": 0.0
     },
     {
       "company": "Braze",
@@ -995,8 +974,29 @@
       "ai_share_pct": 0.0
     },
     {
+      "company": "OpenAI",
+      "ats": "ashby",
+      "open_jobs": 1,
+      "ai_jobs": 1,
+      "ai_share_pct": 100.0
+    },
+    {
       "company": "Optimove",
       "ats": "greenhouse",
+      "open_jobs": 1,
+      "ai_jobs": 0,
+      "ai_share_pct": 0.0
+    },
+    {
+      "company": "Redis",
+      "ats": "ashby",
+      "open_jobs": 1,
+      "ai_jobs": 0,
+      "ai_share_pct": 0.0
+    },
+    {
+      "company": "Unit",
+      "ats": "ashby",
       "open_jobs": 1,
       "ai_jobs": 0,
       "ai_share_pct": 0.0
@@ -1019,11 +1019,11 @@
   "by_city": [
     {
       "city": "Tel Aviv",
-      "open_jobs": 421
+      "open_jobs": 412
     },
     {
       "city": "Other Israel",
-      "open_jobs": 99
+      "open_jobs": 76
     },
     {
       "city": "Israel (Unspecified)",
@@ -1031,11 +1031,11 @@
     },
     {
       "city": "Remote - Israel",
-      "open_jobs": 29
+      "open_jobs": 24
     },
     {
       "city": "Herzliya",
-      "open_jobs": 24
+      "open_jobs": 23
     },
     {
       "city": "Haifa",
@@ -1050,11 +1050,11 @@
       "open_jobs": 16
     },
     {
-      "city": "Rehovot",
+      "city": "Jerusalem",
       "open_jobs": 4
     },
     {
-      "city": "Jerusalem",
+      "city": "Rehovot",
       "open_jobs": 4
     },
     {
@@ -1153,98 +1153,18 @@
   },
   "top_unclassified_titles": [
     {
-      "raw_title": "Sustainability Consultant",
-      "title_en": "Sustainability Consultant",
-      "count": 1
-    },
-    {
-      "raw_title": "מתמחים עתידיים",
-      "title_en": "Future Interns / Articled Clerks",
-      "count": 1
-    },
-    {
-      "raw_title": "מתמחים עתידיים- ירושלים",
-      "title_en": "Future Interns / Articled Clerks - Jerusalem",
-      "count": 1
-    },
-    {
-      "raw_title": "Risk & Control Advisory Manager",
-      "title_en": "Risk & Control Advisory Manager",
-      "count": 1
-    },
-    {
-      "raw_title": "Director – Operational Excellence, Banking Sector",
-      "title_en": "Director – Operational Excellence, Banking Sector",
-      "count": 1
-    },
-    {
-      "raw_title": "Capital Markets Compliance & Risk Lead | Senior Manager / Director",
-      "title_en": "Capital Markets Compliance & Risk Lead | Senior Manager / Director",
-      "count": 1
-    },
-    {
-      "raw_title": "Engineer-Data Path Performance",
-      "title_en": "Engineer-Data Path Performance",
-      "count": 1
-    },
-    {
-      "raw_title": "Senior Architect",
-      "title_en": "Senior Architect",
-      "count": 1
-    },
-    {
-      "raw_title": "Hardware System Engineer",
-      "title_en": "Hardware System Engineer",
-      "count": 1
-    },
-    {
-      "raw_title": "Release Manager",
-      "title_en": "Release Manager",
-      "count": 1
-    },
-    {
-      "raw_title": "Python Expert developer",
-      "title_en": "Python Expert developer",
-      "count": 1
-    },
-    {
-      "raw_title": "Treasury Manager",
-      "title_en": "Treasury Manager",
-      "count": 1
-    },
-    {
-      "raw_title": "Office & Welfare Admin (Student / Temp)",
-      "title_en": "Office & Welfare Admin (Student / Temp)",
-      "count": 1
-    },
-    {
-      "raw_title": "Analog Designer",
-      "title_en": "Analog Designer",
-      "count": 1
-    },
-    {
-      "raw_title": "Logic Digital Verification Engineer",
-      "title_en": "Logic Digital Verification Engineer",
-      "count": 1
-    },
-    {
-      "raw_title": "RF System Integration Engineer",
-      "title_en": "RF System Integration Engineer",
-      "count": 1
-    },
-    {
-      "raw_title": "Hardware Test and Product Engineer",
-      "title_en": "Hardware Test and Product Engineer",
-      "count": 1
-    },
-    {
       "raw_title": "Talent Network - Didn't See the Role You Were Looking for? Apply Here!",
       "title_en": "Talent Network - Didn't See the Role You Were Looking for? Apply Here!",
       "count": 1
     },
     {
-      "raw_title": "Manager I, Engineering - Husky",
-      "title_en": "Manager I, Engineering - Husky",
+      "raw_title": "Head of MIS",
+      "title_en": "Head of MIS",
+      "count": 1
+    },
+    {
+      "raw_title": "Partnerships Operations",
+      "title_en": "Partnerships Operations",
       "count": 1
     },
     {
@@ -1253,13 +1173,18 @@
       "count": 1
     },
     {
-      "raw_title": "Manager I, Engineering - Sensitive Data Scanner",
-      "title_en": "Manager I, Engineering - Sensitive Data Scanner",
+      "raw_title": "Manager I, Engineering - Error Tracking",
+      "title_en": "Manager I, Engineering - Error Tracking",
       "count": 1
     },
     {
-      "raw_title": "Manager I, Engineering - Error Tracking",
-      "title_en": "Manager I, Engineering - Error Tracking",
+      "raw_title": "Manager I, Engineering - Husky",
+      "title_en": "Manager I, Engineering - Husky",
+      "count": 1
+    },
+    {
+      "raw_title": "Manager I, Engineering - Sensitive Data Scanner",
+      "title_en": "Manager I, Engineering - Sensitive Data Scanner",
       "count": 1
     },
     {
@@ -1268,13 +1193,88 @@
       "count": 1
     },
     {
+      "raw_title": "Director, Security Engineering",
+      "title_en": "Director, Security Engineering",
+      "count": 1
+    },
+    {
       "raw_title": "Security Operations Team Lead",
       "title_en": "Security Operations Team Lead",
       "count": 1
     },
     {
-      "raw_title": "Director, Security Engineering",
-      "title_en": "Director, Security Engineering",
+      "raw_title": "Decision Analyst",
+      "title_en": "Decision Analyst",
+      "count": 1
+    },
+    {
+      "raw_title": "General Application (Israel)",
+      "title_en": "General Application (Israel)",
+      "count": 1
+    },
+    {
+      "raw_title": "Senior Cyber Defense Engineer",
+      "title_en": "Senior Cyber Defense Engineer",
+      "count": 1
+    },
+    {
+      "raw_title": "Senior Detection & Response Engineer",
+      "title_en": "Senior Detection & Response Engineer",
+      "count": 1
+    },
+    {
+      "raw_title": "Collection Analyst",
+      "title_en": "Collection Analyst",
+      "count": 1
+    },
+    {
+      "raw_title": "Director of Product Management - Business Applications",
+      "title_en": "Director of Product Management - Business Applications",
+      "count": 1
+    },
+    {
+      "raw_title": "Director of Product Management, AI Security",
+      "title_en": "Director of Product Management, AI Security",
+      "count": 1
+    },
+    {
+      "raw_title": "Director of Solution Engineering, EMEA",
+      "title_en": "Director of Solution Engineering, EMEA",
+      "count": 1
+    },
+    {
+      "raw_title": "Revenue Enablement Manager",
+      "title_en": "Revenue Enablement Manager",
+      "count": 1
+    },
+    {
+      "raw_title": "Technical Success Manager",
+      "title_en": "Technical Success Manager",
+      "count": 1
+    },
+    {
+      "raw_title": "VP of Professional Services",
+      "title_en": "VP of Professional Services",
+      "count": 1
+    },
+    {
+      "raw_title": "Capital Markets Compliance & Risk Lead | Senior Manager / Director",
+      "title_en": "Capital Markets Compliance & Risk Lead | Senior Manager / Director",
+      "count": 1
+    },
+    {
+      "raw_title": "Director – Operational Excellence, Banking Sector",
+      "title_en": "Director – Operational Excellence, Banking Sector",
+      "count": 1
+    },
+    {
+      "raw_title": "Risk & Control Advisory Manager",
+      "title_en": "Risk & Control Advisory Manager",
+      "count": 1
+    },
+    {
+      "raw_title": "Sustainability Consultant",
+      "title_en": "Sustainability Consultant",
       "count": 1
     }
   ]
