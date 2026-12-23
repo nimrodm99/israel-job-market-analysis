@@ -26,6 +26,8 @@ models:
                 - "Product"
                 - "Design"
                 - "GTM"
+                - "Banking"
+                - "Finance"
                 - "Business Operations"
                 - "Other/Unclassified"
       - name: seniority

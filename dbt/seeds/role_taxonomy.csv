@@ -15,59 +15,63 @@ priority,keyword_pattern,role_name,category,alias_notes
 24,\b(algorithm engineer|algorithms engineer|algo engineer|signal processing engineer)\b,Algorithm Engineer,AI/ML,Algorithm Engineer
 25,\b(data scientist|data science|decision scientist)\b,Data Scientist,AI/ML,Data Scientist and Data Science alias
 26,\b(machine learning engineer|ml engineer|applied ml engineer|deep learning engineer)\b,Machine Learning Engineer,AI/ML,ML Engineer and Deep Learning Engineer
-27,\b(ai engineer|genai engineer|gen ai engineer|generative ai engineer|llm engineer|agentic ai engineer|ai transformation engineer|forward deployed ai engineer)\b,AI/GenAI Engineer,AI/ML,AI/GenAI/LLM/Agentic AI Engineer
+27,\b(ai engineer|genai engineer|gen ai engineer|generative ai engineer|llm engineer|agentic ai engineer|ai transformation (engineer|consultant)|forward deploy(ed|ment) (ai )?engineer|ai r&d forward deployment)\b,AI/GenAI Engineer,AI/ML,AI/GenAI/LLM/Agentic/Forward Deployment AI Engineer
 30,\b(application security engineer|appsec engineer|appsec|product security engineer)\b,Application Security Engineer,Cybersecurity,AppSec / Product Security Engineer
 31,\b(penetration tester|pentester|red team|offensive security|ethical hacker)\b,Penetration Tester,Cybersecurity,Penetration Tester / Red Team
-32,\b(security researcher|vulnerability researcher|malware researcher|threat researcher|reverse engineer)\b,Security Researcher,Cybersecurity,Security / Threat / Vulnerability Researcher
-33,\b(soc analyst|mdr security analyst|security operations analyst|cyber defense analyst|threat intelligence analyst|incident response analyst|threat hunter)\b,SOC Analyst,Cybersecurity,SOC and MDR Security Analyst belong to Cybersecurity
-34,\b(grc analyst|grc engineer|governance risk compliance|security compliance analyst|cyber compliance)\b,GRC Analyst,Cybersecurity,GRC Analyst
-35,\b(security engineer|cybersecurity engineer|cyber security engineer|infosec engineer|cloud security engineer|detection engineer|iam engineer|security architect|network security engineer)\b,Security Engineer,Cybersecurity,Security / Cloud Security / Detection Engineer
+32,\b(security researcher|vulnerability researcher|malware researcher|threat researcher|reverse engineer|research engineer.*cyber)\b,Security Researcher,Cybersecurity,Security / Threat / Vulnerability Researcher
+33,\b(soc analyst|mdr security analyst|noc analyst|security operations analyst|cyber defense analyst|threat intelligence analyst|incident response analyst|threat hunter)\b,SOC Analyst,Cybersecurity,SOC / MDR / NOC Analysts belong to Cybersecurity
+34,\b(grc analyst|grc engineer|governance risk compliance|security compliance analyst|cyber compliance|cloud & ai risk)\b,GRC Analyst,Cybersecurity,GRC Analyst
+35,\b(security engineer|cybersecurity engineer|cyber security engineer|infosec engineer|cloud security engineer|detection engineer|iam engineer|security architect|network security engineer|system security expert|ciso|cyber security operations)\b,Security Engineer,Cybersecurity,Security / Cloud Security / Detection / CISO
 40,\b(\bsdet\b|software development engineer in test)\b,SDET,QA,SDET
-41,\b(qa automation|automation engineer|test automation|automation developer|automation tester)\b,QA Automation Engineer,QA,QA Automation Engineer
+41,\b(qa automation|automation engineer|automation team lead|qa performance engineer|test automation|automation developer|automation tester|ate engineer)\b,QA Automation Engineer,QA,QA Automation / Performance / ATE Engineer
 42,\b(manual qa|qa engineer|quality assurance engineer|software tester|qa analyst|qa specialist)\b,Manual QA Engineer,QA,Manual QA / QA Engineer
 50,\b(site reliability engineer|\bsre\b|reliability engineer)\b,SRE,Platform/Infrastructure,SRE
 51,\b(devops engineer|dev ops engineer|devops|devsecops|release engineer|build engineer)\b,DevOps Engineer,Platform/Infrastructure,DevOps / DevSecOps Engineer
 52,\b(cloud engineer|cloud architect|cloud infrastructure engineer|aws engineer|gcp engineer|azure engineer|finops engineer)\b,Cloud Engineer,Platform/Infrastructure,Cloud / FinOps Engineer
 53,\b(platform engineer|developer experience engineer|devex engineer|internal developer platform)\b,Platform Engineer,Platform/Infrastructure,Platform / DevEx Engineer
-54,\b(network engineer|netops|network architect|telecom engineer)\b,Network Engineer,Platform/Infrastructure,Network Engineer
-55,\b(system administrator|sysadmin|systems administrator|it administrator|it engineer|linux administrator|it system (team )?lead)\b,System Administrator,Platform/Infrastructure,SysAdmin / IT Engineer
-56,\b(infrastructure engineer|infra engineer|production engineer|storage engineer|compute engineer|gpu cluster engineer)\b,Infrastructure Engineer,Platform/Infrastructure,Infrastructure / Production Engineer
+54,\b(network engineer|netops|network architect|telecom engineer|network (team lead|specialist|integration)|network & linux integrator|unified communications|it & telecom infrastructure)\b,Network Engineer,Platform/Infrastructure,Network / Telecom / Integration Engineer
+55,\b(system administrator|sysadmin|systems administrator|it administrator|it engineer|linux administrator|it system (team )?lead|help desk|it infrastructure|system expert|citrix infrastructure)\b,System Administrator,Platform/Infrastructure,SysAdmin / IT / Help Desk / Citrix
+56,\b(infrastructure (engineer|developer|team lead)|infra engineer|linux & infrastructure|production engineer|storage engineer|compute engineer|gpu cluster engineer|system integrator|integration lab team lead|systems engineer|rf integrator)\b,Infrastructure Engineer,Platform/Infrastructure,Infrastructure / Systems / Integration Engineer
 60,\b(ios engineer|ios developer|ios sw engineer|swift developer)\b,iOS Engineer,Software,iOS Engineer and macOS/iOS SW Engineer alias
 61,\b(android engineer|android developer|kotlin mobile developer)\b,Android Engineer,Software,Android Engineer
-62,\b(embedded software engineer|embedded engineer|embedded developer|embedded linux|rtos engineer)\b,Embedded Software Engineer,Software,Embedded Software Engineer
+62,\b(embedded software engineer|embedded engineer|embedded developer|embedded linux|rtos engineer|linux kernel developer)\b,Embedded Software Engineer,Software,Embedded / Linux Kernel Engineer
 63,\b(firmware engineer|firmware developer|fpga engineer|asic|rtl engineer|chip design)\b,Firmware Engineer,Software,Firmware / RTL / Silicon Engineer
 64,\b(software architect|solutions architect|system architect|technical architect|principal architect)\b,Software Architect,Software,Software / Solutions / Technical Architect
 65,\b(full[ -]?stack engineer|full[ -]?stack developer|fullstack)\b,Full Stack Engineer,Software,Full Stack Engineer
 66,\b(front[ -]?end engineer|front[ -]?end developer|frontend|react developer|angular developer|vue developer|web developer|ui engineer)\b,Frontend Engineer,Software,Frontend / Web / UI Engineer
-67,\b(back[ -]?end engineer|back[ -]?end developer|backend|java developer|python developer|go engineer|golang engineer|node\.?js developer|\.net developer|c\+\+ engineer|rust engineer|software engineer|software developer|\bsw engineer\b|software team lead(er)?|api engineer|core engineer)\b,Backend Engineer,Software,Backend / General Software / SW Engineer alias
+67,\b(back[ -]?end engineer|back[ -]?end developer|backend|java developer|python developer|go engineer|golang engineer|node\.?js developer|\.net developer|c\+\+ (engineer|developer|core developer)|rust engineer|software engineer|software developer|\bsw (engineer|development team leader)\b|software team lead(er)?|api engineer|core engineer|r&d director|director ?engineering|manager [iv]+ ?engineering)\b,Backend Engineer,Software,Backend / General Software / SW / Engineering Mgmt alias
 70,\b(technical product manager|platform product manager|api product manager|ai product manager)\b,Technical Product Manager,Product,Technical / AI / Platform PM
 71,\b(product owner)\b,Product Owner,Product,Product Owner
 72,\b(technical program manager|\btpm\b|program manager)\b,Technical Program Manager,Product,TPM / Program Manager
 73,\b(business analyst)\b,Business Analyst,Product,Business Analyst belongs to Product per taxonomy rules
 74,\b(systems analyst|system analyst)\b,Systems Analyst,Product,Systems Analyst belongs to Product per taxonomy rules
-75,\b(project manager|delivery manager|scrum master)\b,Project Manager,Product,Project / Delivery Manager
+75,\b(project manager|delivery manager|scrum master|\bpmo\b)\b,Project Manager,Product,Project / Delivery Manager / PMO
 76,\b(product manager|group product manager|product lead|product director|head of product)\b,Product Manager,Product,Product Manager belongs to Product
 80,\b(ux researcher|user researcher|design researcher)\b,UX Researcher,Design,UX / User Researcher
 81,\b(brand designer|brand director|graphic designer|visual designer|creative designer|motion designer|marketing designer)\b,Brand Designer,Design,Brand / Visual / Graphic Designer
 82,\b(ui designer|user interface designer)\b,UI Designer,Design,UI Designer
 83,\b(ux designer|user experience designer|interaction designer)\b,UX Designer,Design,UX Designer
 84,\b(product designer)\b,Product Designer,Design,Product Designer
-90,\b(growth marketing manager|growth marketer|growth manager|performance marketing|demand generation|demand gen|user acquisition|paid acquisition)\b,Growth Marketing Manager,GTM,Growth / Performance / Demand Generation Marketing
+90,\b(growth marketing manager|growth marketer|growth manager|performance marketing|demand generation|demand gen|user acquisition|paid acquisition|plg lifecycle)\b,Growth Marketing Manager,GTM,Growth / Performance / Demand Gen / PLG
 91,\b(marketing analyst|growth analyst|digital analyst|campaign analyst)\b,Marketing Analyst,GTM,Marketing Analyst belongs to GTM
 92,\b(marketing manager|product marketing|pmm|content manager|brand manager|communications manager|field marketing|partner marketing|social media|seo manager|copywriter)\b,Marketing Manager,GTM,Marketing / PMM / Content / Comms
-93,\b(solutions engineer|solution engineer|pre-?sales|sales engineer|field engineer|forward deployed engineer)\b,Solutions Engineer,GTM,Solutions / Pre-Sales / Forward Deployed Engineer
+93,\b(solutions engineer|solution engineer|pre-?sales?|sales engineer|field engineer|forward deployed engineer)\b,Solutions Engineer,GTM,Solutions / Pre-Sales / Forward Deployed Engineer
 94,\b(customer success manager|\bcsm\b|customer success|onboarding manager|implementation manager)\b,Customer Success Manager,GTM,Customer Success Manager
-95,\b(technical support engineer|support engineer|customer support engineer|application support|tier [23] support|escalations engineer)\b,Technical Support Engineer,GTM,Technical Support Engineer
-96,\b(business development manager|\bbdm\b|partnerships? (manager|lead)|channel manager|alliances manager|strategic partnerships)\b,Business Development Manager,GTM,BDM / Partnerships / Alliances
+95,\b(technical support (engineer|& control)|support engineer|customer support engineer|application support|tier [23] support|escalations engineer)\b,Technical Support Engineer,GTM,Technical Support Engineer
+96,\b(business development manager|\bbdm\b|partnerships? (manager|lead)|channel manager|alliances manager|strategic partnerships|client partner)\b,Business Development Manager,GTM,BDM / Partnerships / Alliances / Client Partner
 97,\b(sales development representative|\bsdr\b|business development representative|\bbdr\b)\b,SDR,GTM,SDR / BDR
 98,\b(account manager|customer account manager|renewal manager|renewals manager|relationship manager)\b,Account Manager,GTM,Account Manager / Renewals
-99,\b(account executive|\bae\b|enterprise sales|regional sales|sales manager|sales director|inside sales|commercial sales)\b,Account Executive,GTM,Account Executive / Sales
-100,\b(fp&a|financial analyst|finance analyst|revenue analyst|pricing analyst|treasury analyst)\b,FP&A Analyst,Business Operations,FP&A / Financial Analyst
-101,\b(fraud analyst|risk analyst|fraud & risk|trust & safety|aml analyst|chargeback analyst|underwriting analyst)\b,Fraud/Risk Analyst,Business Operations,Fraud/Risk Analyst belongs to Business Operations
-102,\b(operations analyst|ops analyst|revops analyst|sales ops analyst|revenue operations|sales operations|bizops analyst|deal desk)\b,Operations Analyst,Business Operations,Operations / RevOps / BizOps Analyst
-103,\b(controller|assistant controller|corporate controller|financial controller)\b,Controller,Business Operations,Controller
-104,\b(accountant|accounting|bookkeeper|payroll|tax specialist|tax manager|audit manager|auditor|ar specialist|ap specialist|billing specialist)\b,Accountant,Business Operations,Accountant / Payroll / Tax / Billing
-105,\b(legal counsel|general counsel|corporate counsel|privacy counsel|commercial counsel|attorney|lawyer|paralegal|legal operations|dpo|data protection officer)\b,Legal Counsel,Business Operations,Legal Counsel / Attorney / Privacy
-106,\b(hr business partner|\bhrbp\b|people partner|people operations|hr operations|hr manager|hr generalist|compensation|total rewards|people & culture)\b,HR Business Partner,Business Operations,HRBP / People Partner / HR & People Ops
-107,\b(recruiter|talent acquisition|sourcer|recruiting coordinator|talent partner)\b,Recruiter,Business Operations,Recruiter / Talent Acquisition / Sourcer
-108,\b(operations manager|business operations|office manager|workplace manager|facilities manager|it operations|chief of staff|procurement|supply chain|logistics manager|executive assistant)\b,Operations Manager,Business Operations,Operations / Office / Workplace / Procurement Manager
+99,\b(account executive|\bae\b|enterprise sales|regional sales|sales (manager|director|enablement|specialist)|inside sales|commercial sales)\b,Account Executive,GTM,Account Executive / Sales
+100,\b(fp&a|financial analyst|finance analyst|revenue analyst|pricing analyst|treasury analyst|commission analyst)\b,FP&A Analyst,Finance,FP&A / Financial / Commission Analyst
+101,\b(credit analyst|credit analysis|underwriting)\b,Credit Analyst,Finance,Credit Analyst & Underwriting (Banking/Finance)
+102,\b(investment advisor|capital markets risk)\b,Investment Advisor,Finance,Investment Advisor & Capital Markets Risk
+103,\b(controller|assistant controller|corporate controller|financial controller|sox manager)\b,Controller,Finance,Controller & SOX Manager
+104,\b(accountant|accounting|bookkeeper|payroll|tax (specialist|manager|advisor|attorney)|indirect tax|audit manager|auditor|ar specialist|ap specialist|billing specialist|collection specialist|financial monitoring|debt restructuring|risk management specialist)\b,Accountant,Finance,Accountant / Tax / Audit / Collections / Risk
+105,\b(service banker|phone service banker|branch banker|back-office banker|bank teller|private banking|business banking coordinator|operations specialist center banker)\b,Banker,Banking,Service / Branch / Back-Office Banker & Teller
+106,\b(mortgage advisor)\b,Mortgage Advisor,Banking,Mortgage Advisor
+107,\b(fraud analyst|risk analyst|fraud & risk|trust & safety|aml analyst|chargeback analyst)\b,Fraud/Risk Analyst,Business Operations,Fraud/Risk Analyst belongs to Business Operations
+108,\b(operations analyst|ops analyst|revops analyst|sales ops analyst|revenue operations|sales operations|bizops analyst|deal desk)\b,Operations Analyst,Business Operations,Operations / RevOps / BizOps Analyst
+109,\b(legal counsel|general counsel|corporate counsel|privacy counsel|commercial counsel|attorney|lawyer|paralegal|legal operations|dpo|data protection officer|securities internal enforcement)\b,Legal Counsel,Business Operations,Legal Counsel / Attorney / Privacy / Enforcement
+110,\b(hr business partner|\bhrbp\b|people partner|people operations|hr operations|hr manager|hr generalist|compensation|total rewards|people & culture)\b,HR Business Partner,Business Operations,HRBP / People Partner / HR & People Ops
+111,\b(recruiter|talent acquisition|sourcer|recruiting coordinator|talent partner)\b,Recruiter,Business Operations,Recruiter / Talent Acquisition / Sourcer
+112,\b(operations manager|business operations|office manager|workplace manager|facilities manager|it operations|chief of staff|procurement|supply chain|logistics manager|executive assistant|travel operations|maintenance & operations|projects? & control coordinator|engagement operations)\b,Operations Manager,Business Operations,Operations / Office / Procurement / Coordinator
