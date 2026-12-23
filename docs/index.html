@@ -992,57 +992,84 @@
         });
       });
 
-    // Monthly Category Trend Chart (real accumulating data)
+    // Monthly Category Trend Chart (X = time/months, Y = open jobs, colors = categories)
+    let monthlyChartInstance = null;
     fetch(`data/monthly_category_history.json${CACHE_BUST}`, { cache: 'no-store' })
       .then(r => r.json())
       .then(h => {
         const months = Object.keys(h.months || {}).sort();
         const cats = [...new Set(months.flatMap(m => Object.keys(h.months[m] || {})))];
         cats.sort((a, b) => (h.months[months[months.length - 1]][b] || 0) - (h.months[months[months.length - 1]][a] || 0));
-        const palette = ['#1d4ed8', '#0f766e', '#b45309', '#334155', '#0284c7', '#4f46e5', '#0d9488', '#d97706', '#64748b', '#475569', '#94a3b8'];
+        const palette = {
+          'Software': '#1d4ed8',
+          'Product': '#0f766e',
+          'GTM': '#b45309',
+          'Business Operations': '#0284c7',
+          'Platform/Infrastructure': '#4f46e5',
+          'Cybersecurity': '#dc2626',
+          'AI/ML': '#7c3aed',
+          'Data': '#0d9488',
+          'Design': '#db2777',
+          'QA': '#64748b',
+          'Other/Unclassified': '#cbd5e1'
+        };
 
-        document.getElementById('monthly-subtitle').textContent =
+        const subEl = document.getElementById('monthly-subtitle');
+        const isHeNow = document.documentElement.lang === 'he';
+        subEl.dir = isHeNow ? 'rtl' : 'ltr';
+        subEl.textContent =
           months.length === 1
-            ? `1 month collected (${months[0]}) — future months append automatically`
-            : `${months.length} months collected (${months[0]} → ${months[months.length - 1]})`;
+            ? (isHeNow ? `חודש ראשון (${months[0]}) — חודשים נוספים יצטברו בציר X` : `1 month (${months[0]}) — future months append on X-axis`)
+            : (isHeNow ? `${months.length} חודשים (${months[0]} ← ${months[months.length - 1]})` : `${months.length} months (${months[0]} → ${months[months.length - 1]})`);
 
-        const isSingleMonth = months.length === 1;
-        new Chart(document.getElementById('monthlyCatChart'), {
-          type: isSingleMonth ? 'bar' : 'line',
-          data: isSingleMonth
-            ? {
-                labels: cats,
-                datasets: [{
-                  label: months[0],
-                  data: cats.map(c => h.months[months[0]][c] || 0),
-                  backgroundColor: cats.map((_, i) => palette[i % palette.length]),
-                  borderRadius: 4
-                }]
-              }
-            : {
-                labels: months,
-                datasets: cats.slice(0, 8).map((c, i) => ({
-                  label: c,
-                  data: months.map(m => h.months[m][c] || 0),
-                  borderColor: palette[i % palette.length],
-                  backgroundColor: palette[i % palette.length],
-                  tension: 0.25,
-                  fill: false
-                }))
-              },
+        const useLine = months.length >= 2;
+        const datasets = cats.map(c => ({
+          label: c,
+          data: months.map(m => h.months[m][c] || 0),
+          backgroundColor: palette[c] || '#94a3b8',
+          borderColor: palette[c] || '#94a3b8',
+          borderWidth: useLine ? 2 : 0,
+          borderRadius: useLine ? 0 : 2,
+          tension: 0.25,
+          fill: false,
+          pointRadius: useLine ? 4 : 0
+        }));
+
+        if (monthlyChartInstance) monthlyChartInstance.destroy();
+        monthlyChartInstance = new Chart(document.getElementById('monthlyCatChart'), {
+          type: useLine ? 'line' : 'bar',
+          data: { labels: months, datasets },
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
             plugins: {
               legend: {
-                display: !isSingleMonth,
+                display: true,
                 position: 'bottom',
-                labels: { boxWidth: 10, usePointStyle: true, color: '#475569', font: CHART_FONT }
+                labels: { boxWidth: 10, usePointStyle: true, color: '#334155', font: { ...CHART_FONT, size: 10.5 }, padding: 10 }
+              },
+              tooltip: {
+                callbacks: {
+                  title: items => `Month: ${items[0].label}`
+                }
               }
             },
             scales: {
-              x: { grid: { display: false }, ticks: { color: '#475569', font: CHART_FONT, maxRotation: 35, minRotation: 0 } },
-              y: { grid: { color: '#f1f5f9' }, border: { display: false }, ticks: { color: '#64748b', font: CHART_FONT } }
+              x: {
+                stacked: !useLine,
+                title: { display: true, text: isHeNow ? 'חודש' : 'Month', color: '#64748b', font: CHART_FONT },
+                grid: { display: false },
+                ticks: { color: '#334155', font: { ...CHART_FONT, weight: 600 } }
+              },
+              y: {
+                stacked: !useLine,
+                beginAtZero: true,
+                title: { display: true, text: isHeNow ? 'משרות פתוחות' : 'Open Jobs', color: '#64748b', font: CHART_FONT },
+                grid: { color: '#f1f5f9' },
+                border: { display: false },
+                ticks: { color: '#64748b', font: CHART_FONT }
+              }
             }
           }
         });
