@@ -490,9 +490,14 @@
           <div class="chart-wrap-tall"><canvas id="rolesOverviewChart"></canvas></div>
         </div>
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Open Jobs by Category — Monthly Trend</h2>
-            <span class="card-subtitle" id="monthly-subtitle">Accumulating monthly snapshots (real data only)</span>
+          <div class="card-header" style="align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h2 class="card-title">Open Jobs by Category — Monthly Trend</h2>
+              <span class="card-subtitle" id="monthly-subtitle">1 month (2026-12)</span>
+            </div>
+            <select id="monthly-cat-select" class="select-input" aria-label="Select category for monthly trend" style="font-size:0.8rem;padding:5px 10px;">
+              <option value="__all__">All Categories (Total)</option>
+            </select>
           </div>
           <div class="chart-wrap-tall"><canvas id="monthlyCatChart"></canvas></div>
         </div>
@@ -1001,7 +1006,7 @@
         });
       });
 
-    // Monthly Category Trend Chart (X = time/months, Y = open jobs, colors = categories)
+    // Monthly Category Trend Chart (X = time/months, Y = open jobs, dropdown selects one category or total)
     let monthlyChartInstance = null;
     fetch(`data/monthly_category_history.json${CACHE_BUST}`, { cache: 'no-store' })
       .then(r => r.json())
@@ -1010,6 +1015,7 @@
         const cats = [...new Set(months.flatMap(m => Object.keys(h.months[m] || {})))];
         cats.sort((a, b) => (h.months[months[months.length - 1]][b] || 0) - (h.months[months[months.length - 1]][a] || 0));
         const palette = {
+          '__all__': '#0f172a',
           'Software': '#1d4ed8',
           'Product': '#0f766e',
           'GTM': '#b45309',
@@ -1022,68 +1028,91 @@
           'Data': '#0d9488',
           'Design': '#db2777',
           'QA': '#64748b',
-          'Other/Unclassified': '#cbd5e1'
+          'Other/Unclassified': '#94a3b8'
         };
 
-        const subEl = document.getElementById('monthly-subtitle');
-        const isHeNow = document.documentElement.lang === 'he';
-        subEl.dir = isHeNow ? 'rtl' : 'ltr';
-        subEl.textContent =
-          months.length === 1
-            ? (isHeNow ? `חודש ראשון (${months[0]}) — חודשים נוספים יצטברו בציר X` : `1 month (${months[0]}) — future months append on X-axis`)
-            : (isHeNow ? `${months.length} חודשים (${months[0]} ← ${months[months.length - 1]})` : `${months.length} months (${months[0]} → ${months[months.length - 1]})`);
+        const selectEl = document.getElementById('monthly-cat-select');
+        cats.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          selectEl.appendChild(opt);
+        });
 
-        const useLine = months.length >= 2;
-        const datasets = cats.map(c => ({
-          label: c,
-          data: months.map(m => h.months[m][c] || 0),
-          backgroundColor: palette[c] || '#94a3b8',
-          borderColor: palette[c] || '#94a3b8',
-          borderWidth: useLine ? 2 : 0,
-          borderRadius: useLine ? 0 : 2,
-          tension: 0.25,
-          fill: false,
-          pointRadius: useLine ? 4 : 0
-        }));
+        const renderMonthly = () => {
+          const selected = selectEl.value;
+          const isHeNow = document.documentElement.lang === 'he';
+          const color = palette[selected] || '#1d4ed8';
+          const values = months.map(m =>
+            selected === '__all__'
+              ? Object.values(h.months[m] || {}).reduce((s, v) => s + v, 0)
+              : (h.months[m][selected] || 0)
+          );
+          const seriesLabel = selected === '__all__'
+            ? (isHeNow ? 'סה״כ משרות פתוחות' : 'Total Open Jobs')
+            : selected;
 
-        if (monthlyChartInstance) monthlyChartInstance.destroy();
-        monthlyChartInstance = new Chart(document.getElementById('monthlyCatChart'), {
-          type: useLine ? 'line' : 'bar',
-          data: { labels: months, datasets },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-              legend: {
-                display: true,
-                position: 'bottom',
-                labels: { boxWidth: 10, usePointStyle: true, color: '#334155', font: { ...CHART_FONT, size: 10.5 }, padding: 10 }
+          const subEl = document.getElementById('monthly-subtitle');
+          subEl.dir = isHeNow ? 'rtl' : 'ltr';
+          subEl.textContent =
+            months.length === 1
+              ? (isHeNow ? `${seriesLabel} · ${months[0]} (${values[0]} משרות)` : `${seriesLabel} · ${months[0]} (${values[0]} jobs)`)
+              : (isHeNow ? `${seriesLabel} · ${months.length} חודשים (${months[0]} ← ${months[months.length - 1]})` : `${seriesLabel} · ${months.length} months (${months[0]} → ${months[months.length - 1]})`);
+
+          const useLine = months.length >= 2;
+          if (monthlyChartInstance) monthlyChartInstance.destroy();
+          monthlyChartInstance = new Chart(document.getElementById('monthlyCatChart'), {
+            type: useLine ? 'line' : 'bar',
+            data: {
+              labels: months,
+              datasets: [{
+                label: seriesLabel,
+                data: values,
+                backgroundColor: useLine ? 'rgba(29,78,216,0.08)' : color,
+                borderColor: color,
+                borderWidth: useLine ? 2.5 : 0,
+                borderRadius: useLine ? 0 : 6,
+                maxBarThickness: 72,
+                tension: 0.25,
+                fill: useLine,
+                pointRadius: useLine ? 5 : 0,
+                pointBackgroundColor: color
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    title: items => `${isHeNow ? 'חודש' : 'Month'}: ${items[0].label}`,
+                    label: item => `${seriesLabel}: ${item.raw}`
+                  }
+                }
               },
-              tooltip: {
-                callbacks: {
-                  title: items => `Month: ${items[0].label}`
+              scales: {
+                x: {
+                  title: { display: true, text: isHeNow ? 'חודש' : 'Month', color: '#64748b', font: CHART_FONT },
+                  grid: { display: false },
+                  ticks: { color: '#334155', font: { ...CHART_FONT, weight: 600 } }
+                },
+                y: {
+                  beginAtZero: true,
+                  suggestedMax: Math.max(...values, 10) + 2,
+                  title: { display: true, text: isHeNow ? 'משרות פתוחות' : 'Open Jobs', color: '#64748b', font: CHART_FONT },
+                  grid: { color: '#f1f5f9' },
+                  border: { display: false },
+                  ticks: { color: '#64748b', font: CHART_FONT, precision: 0 }
                 }
               }
-            },
-            scales: {
-              x: {
-                stacked: !useLine,
-                title: { display: true, text: isHeNow ? 'חודש' : 'Month', color: '#64748b', font: CHART_FONT },
-                grid: { display: false },
-                ticks: { color: '#334155', font: { ...CHART_FONT, weight: 600 } }
-              },
-              y: {
-                stacked: !useLine,
-                beginAtZero: true,
-                title: { display: true, text: isHeNow ? 'משרות פתוחות' : 'Open Jobs', color: '#64748b', font: CHART_FONT },
-                grid: { color: '#f1f5f9' },
-                border: { display: false },
-                ticks: { color: '#64748b', font: CHART_FONT }
-              }
             }
-          }
-        });
+          });
+        };
+
+        selectEl.addEventListener('change', renderMonthly);
+        window._renderMonthly = renderMonthly;
+        renderMonthly();
       });
 
     // Open Jobs Explorer (all live postings with Role, Company, City, Category, AI & search filters)
@@ -1288,6 +1317,7 @@
       'All Companies': 'כל החברות',
       'All Cities': 'כל הערים',
       'All Categories': 'כל התחומים',
+      'All Categories (Total)': 'כל התחומים (סה״כ)',
       'All ATS Sources': 'כל מקורות ה־ATS'
     };
 
@@ -1320,6 +1350,7 @@
       }
       if (window._renderOpenJobs) window._renderOpenJobs();
       if (window._renderUnclass) window._renderUnclass();
+      if (window._renderMonthly) window._renderMonthly();
     }
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
