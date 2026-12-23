@@ -47,7 +47,8 @@ jobs:
           m = json.loads(Path("docs/data/latest_metrics.json").read_text(encoding="utf-8"))
           total = m["total_open_jobs"]
           for key in ["by_category", "by_ats", "all_companies", "by_role", "by_seniority", "by_city"]:
-              ssum = sum(m[key].values())
+              v = m[key]
+              ssum = sum(v.values()) if isinstance(v, dict) else sum(row["open_jobs"] for row in v)
               assert ssum == total, f"{key} sums to {ssum}, expected {total}"
           assert m["classified_jobs"] + m["unclassified_jobs"] == total
           assert abs(m["coverage_pct"] - round(100 * m["classified_jobs"] / total, 1)) < 0.11
