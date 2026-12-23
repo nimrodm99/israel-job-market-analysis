@@ -7,7 +7,7 @@
   <meta name="description" content="Daily batch analytics warehouse tracking open tech jobs across Israel from verified public ATS APIs (Greenhouse, Comeet, Ashby, Lever)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -34,11 +34,39 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+    }
+    html[dir="rtl"] body { font-family: 'Heebo', 'Inter', Arial, sans-serif; }
+    html[dir="rtl"] th { text-align: right; }
+    html[dir="rtl"] .num-col { text-align: left; }
+    html[dir="rtl"] .callout { border-left: 1px solid var(--border); border-right: 3px solid var(--blue); }
+    html[dir="rtl"] .meter-cell { justify-content: flex-start; }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+    }
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--blue);
+      color: #ffffff;
     }
 
     .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
@@ -379,6 +407,10 @@
         <p>Daily hiring snapshots across verified Israeli tech companies &amp; R&amp;D hubs · Databricks + dbt</p>
       </div>
       <div class="header-meta">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="he">עב</button>
+        </div>
         <span class="updated-tag mono" id="last-updated">Last updated: —</span>
         <a class="repo-link" href="https://github.com/nimrodm99/israel-job-market-analysis" target="_blank" rel="noopener">GitHub Repo</a>
         <a class="repo-link" href="israel-job-market-warehouse-report.pdf" target="_blank" rel="noopener">PDF Report</a>
@@ -1162,6 +1194,96 @@
         });
         renderClosed();
       });
+
+    // EN / HE Language Switcher (with RTL flip & localStorage persistence)
+    const I18N_HE = {
+      // Brand & header
+      'Israel Job Market Warehouse': 'מחסן נתוני שוק המשרות בישראל',
+      'Daily hiring snapshots across verified Israeli tech companies & R&D hubs · Databricks + dbt': 'צילומי מצב יומיים מחברות הייטק ומרכזי פיתוח בישראל · Databricks + dbt',
+      'GitHub Repo': 'ריפו GitHub',
+      'PDF Report': 'דוח PDF',
+      // Tabs
+      'Overview': 'סקירה כללית',
+      'Open Jobs': 'משרות פתוחות',
+      'Closed Archive': 'ארכיון סגורות',
+      'Data & AI/ML Deep Dive': 'ניתוח עומק Data & AI/ML',
+      'Companies & Roles': 'חברות ותפקידים',
+      'Taxonomy Audit': 'ביקורת טקסונומיה',
+      // KPIs
+      'Active Open Jobs': 'משרות פתוחות פעילות',
+      'Israel locations only': 'מיקומים בישראל בלבד',
+      'Companies Tracked': 'חברות במעקב',
+      '4 public ATS APIs': '4 ממשקי ATS ציבוריים',
+      'Taxonomy Coverage': 'כיסוי סיווג תפקידים',
+      'Data + AI/ML Roles': 'משרות Data + AI/ML',
+      'Explicit role separation': 'הפרדה מפורשת בין תפקידים',
+      'AI/ML Mention Share': 'שיעור אזכורי AI/ML',
+      // Card titles
+      'Open Positions & AI Mentions by Category': 'משרות פתוחות ואזכורי AI לפי תחום',
+      'Seniority Distribution': 'התפלגות לפי רמת בכירות',
+      'Open Jobs by Role (Top 15)': 'משרות פתוחות לפי מקצוע (Top 15)',
+      'Open Jobs by Category — Monthly Trend': 'משרות פתוחות בכל תחום לפי חודשים',
+      'Top 12 Hiring Companies': '12 החברות המגייסות ביותר',
+      'Geographic Distribution': 'התפלגות לפי ערים',
+      'Open Jobs Explorer': 'רשימת כל המשרות הפתוחות',
+      'Closed Jobs Archive': 'ארכיון משרות שנסגרו',
+      'No closed jobs archived yet': 'עדיין אין משרות בארכיון הסגורות',
+      'Most Requested Skills in Data & AI/ML': 'הכישורים המבוקשים ביותר ב־Data ו־AI/ML',
+      'Specific Data & AI/ML Roles': 'תפקידי Data ו־AI/ML ספציפיים',
+      'AI/ML Mention Rate by Category': 'שיעור אזכורי AI/ML לפי תחום',
+      'How Companies Are Selected': 'איך נבחרות החברות למעקב',
+      'Hiring Companies Directory': 'רשימת החברות המגייסות',
+      'Normalized Role Breakdown': 'התפלגות לפי תפקיד מנורמל',
+      'Top Unclassified Raw Titles': 'כותרות לא־מסווגות נפוצות',
+      'Classification Rules Summary': 'סיכום כללי הסיווג',
+      // Buttons
+      'Reset': 'איפוס',
+      '← Prev': '→ הקודם',
+      'Next →': 'הבא ←',
+      'All Roles': 'כל התפקידים',
+      'All Companies': 'כל החברות',
+      'All Cities': 'כל הערים',
+      'All Categories': 'כל התחומים',
+      'All ATS Sources': 'כל מקורות ה־ATS'
+    };
+
+    const origTextMap = new WeakMap();
+    function applyLanguage(lang) {
+      const isHe = lang === 'he';
+      document.documentElement.lang = isHe ? 'he' : 'en';
+      document.documentElement.dir = isHe ? 'rtl' : 'ltr';
+      localStorage.setItem('ijmw_lang', lang);
+
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
+      });
+
+      const targets = document.querySelectorAll(
+        '.brand h1, .brand p, .repo-link, .tab-btn, .kpi-label, .kpi-sub, .card-title, #closed-empty-state strong, option[value="all"]'
+      );
+      targets.forEach(el => {
+        if (!origTextMap.has(el)) {
+          origTextMap.set(el, el.textContent.trim());
+        }
+        const en = origTextMap.get(el);
+        el.textContent = isHe && I18N_HE[en] ? I18N_HE[en] : en;
+      });
+
+      const lu = document.getElementById('last-updated');
+      if (lu) {
+        const m = lu.textContent.match(/\d{4}-\d{2}-\d{2}/);
+        if (m) lu.textContent = isHe ? `עודכן לאחרונה: ${m[0]} UTC` : `Last updated: ${m[0]} UTC`;
+      }
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+    const savedLang = localStorage.getItem('ijmw_lang') || 'en';
+    if (savedLang === 'he') {
+      // Wait briefly for fetched KPI text then translate
+      setTimeout(() => applyLanguage('he'), 250);
+    }
   </script>
 </body>
 </html>
