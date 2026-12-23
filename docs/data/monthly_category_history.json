@@ -1,16 +1,16 @@
 {
   "months": {
     "2026-12": {
-      "Other/Unclassified": 147,
-      "Software": 124,
-      "Product": 74,
-      "GTM": 71,
-      "Platform/Infrastructure": 52,
-      "Banking": 39,
-      "Finance": 36,
+      "Software": 125,
+      "Other/Unclassified": 115,
+      "GTM": 80,
+      "Product": 75,
+      "Platform/Infrastructure": 55,
+      "Banking": 43,
+      "AI/ML": 42,
+      "Finance": 41,
+      "Business Operations": 36,
       "Cybersecurity": 35,
-      "AI/ML": 35,
-      "Business Operations": 34,
       "Data": 14,
       "Design": 12,
       "QA": 12

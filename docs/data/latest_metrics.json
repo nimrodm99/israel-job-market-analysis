@@ -3,9 +3,9 @@
   "total_open_jobs": 647,
   "total_closed_jobs": 0,
   "companies_tracked": 64,
-  "classified_jobs": 538,
-  "coverage_pct": 83.2,
-  "unclassified_jobs": 109,
+  "classified_jobs": 570,
+  "coverage_pct": 88.1,
+  "unclassified_jobs": 77,
   "manager_jobs": 92,
   "ai_mentioned_jobs": 244,
   "ai_mention_share_pct": 37.7,
@@ -17,64 +17,64 @@
   },
   "by_category": [
     {
-      "category": "Other/Unclassified",
-      "open_jobs": 147,
-      "ai_jobs": 44,
-      "ai_share_pct": 29.9
-    },
-    {
       "category": "Software",
-      "open_jobs": 124,
+      "open_jobs": 125,
       "ai_jobs": 49,
-      "ai_share_pct": 39.5
+      "ai_share_pct": 39.2
     },
     {
-      "category": "Product",
-      "open_jobs": 74,
-      "ai_jobs": 36,
-      "ai_share_pct": 48.6
+      "category": "Other/Unclassified",
+      "open_jobs": 115,
+      "ai_jobs": 30,
+      "ai_share_pct": 26.1
     },
     {
       "category": "GTM",
-      "open_jobs": 71,
-      "ai_jobs": 25,
-      "ai_share_pct": 35.2
+      "open_jobs": 80,
+      "ai_jobs": 26,
+      "ai_share_pct": 32.5
+    },
+    {
+      "category": "Product",
+      "open_jobs": 75,
+      "ai_jobs": 36,
+      "ai_share_pct": 48.0
     },
     {
       "category": "Platform/Infrastructure",
-      "open_jobs": 52,
-      "ai_jobs": 17,
-      "ai_share_pct": 32.7
+      "open_jobs": 55,
+      "ai_jobs": 19,
+      "ai_share_pct": 34.5
     },
     {
       "category": "Banking",
-      "open_jobs": 39,
+      "open_jobs": 43,
       "ai_jobs": 0,
       "ai_share_pct": 0.0
     },
     {
+      "category": "AI/ML",
+      "open_jobs": 42,
+      "ai_jobs": 41,
+      "ai_share_pct": 97.6
+    },
+    {
       "category": "Finance",
+      "open_jobs": 41,
+      "ai_jobs": 5,
+      "ai_share_pct": 12.2
+    },
+    {
+      "category": "Business Operations",
       "open_jobs": 36,
-      "ai_jobs": 2,
-      "ai_share_pct": 5.6
+      "ai_jobs": 6,
+      "ai_share_pct": 16.7
     },
     {
       "category": "Cybersecurity",
       "open_jobs": 35,
-      "ai_jobs": 13,
-      "ai_share_pct": 37.1
-    },
-    {
-      "category": "AI/ML",
-      "open_jobs": 35,
-      "ai_jobs": 35,
-      "ai_share_pct": 100.0
-    },
-    {
-      "category": "Business Operations",
-      "open_jobs": 34,
-      "ai_jobs": 5,
-      "ai_share_pct": 14.7
+      "ai_jobs": 14,
+      "ai_share_pct": 40.0
     },
     {
       "category": "Data",
@@ -99,7 +99,7 @@
     {
       "role_name": "Other/Unclassified",
       "category": "Other/Unclassified",
-      "open_jobs": 147
+      "open_jobs": 115
     },
     {
       "role_name": "Backend Engineer",
@@ -109,12 +109,12 @@
     {
       "role_name": "Product Manager",
       "category": "Product",
-      "open_jobs": 53
+      "open_jobs": 54
     },
     {
       "role_name": "Banker",
       "category": "Banking",
-      "open_jobs": 38
+      "open_jobs": 42
     },
     {
       "role_name": "Account Executive",
@@ -124,16 +124,16 @@
     {
       "role_name": "Security Engineer",
       "category": "Cybersecurity",
-      "open_jobs": 19
-    },
-    {
-      "role_name": "AI/GenAI Engineer",
-      "category": "AI/ML",
-      "open_jobs": 15
+      "open_jobs": 20
     },
     {
       "role_name": "Operations Manager",
       "category": "Business Operations",
+      "open_jobs": 16
+    },
+    {
+      "role_name": "AI/GenAI Engineer",
+      "category": "AI/ML",
       "open_jobs": 15
     },
     {
@@ -145,6 +145,11 @@
       "role_name": "Project Manager",
       "category": "Product",
       "open_jobs": 14
+    },
+    {
+      "role_name": "Marketing Manager",
+      "category": "GTM",
+      "open_jobs": 13
     },
     {
       "role_name": "Infrastructure Engineer",
@@ -167,8 +172,8 @@
       "open_jobs": 12
     },
     {
-      "role_name": "Marketing Manager",
-      "category": "GTM",
+      "role_name": "Controller",
+      "category": "Finance",
       "open_jobs": 11
     },
     {
@@ -177,18 +182,28 @@
       "open_jobs": 11
     },
     {
+      "role_name": "Customer Success Manager",
+      "category": "GTM",
+      "open_jobs": 11
+    },
+    {
       "role_name": "Software Architect",
       "category": "Software",
       "open_jobs": 10
     },
     {
-      "role_name": "Controller",
+      "role_name": "FP&A Analyst",
       "category": "Finance",
       "open_jobs": 10
     },
     {
       "role_name": "Legal Counsel",
       "category": "Business Operations",
+      "open_jobs": 10
+    },
+    {
+      "role_name": "Research Scientist",
+      "category": "AI/ML",
       "open_jobs": 10
     },
     {
@@ -202,9 +217,9 @@
       "open_jobs": 9
     },
     {
-      "role_name": "Customer Success Manager",
+      "role_name": "Account Manager",
       "category": "GTM",
-      "open_jobs": 9
+      "open_jobs": 8
     },
     {
       "role_name": "Data Engineer",
@@ -212,14 +227,9 @@
       "open_jobs": 8
     },
     {
-      "role_name": "Security Researcher",
-      "category": "Cybersecurity",
+      "role_name": "System Administrator",
+      "category": "Platform/Infrastructure",
       "open_jobs": 8
-    },
-    {
-      "role_name": "Account Manager",
-      "category": "GTM",
-      "open_jobs": 7
     },
     {
       "role_name": "Solutions Engineer",
@@ -227,24 +237,24 @@
       "open_jobs": 7
     },
     {
-      "role_name": "FP&A Analyst",
-      "category": "Finance",
-      "open_jobs": 6
-    },
-    {
       "role_name": "Technical Support Engineer",
       "category": "GTM",
-      "open_jobs": 6
+      "open_jobs": 7
+    },
+    {
+      "role_name": "Security Researcher",
+      "category": "Cybersecurity",
+      "open_jobs": 7
     },
     {
       "role_name": "Business Development Manager",
       "category": "GTM",
-      "open_jobs": 5
+      "open_jobs": 6
     },
     {
-      "role_name": "System Administrator",
-      "category": "Platform/Infrastructure",
-      "open_jobs": 5
+      "role_name": "HR Business Partner",
+      "category": "Business Operations",
+      "open_jobs": 6
     },
     {
       "role_name": "Investment Advisor",
@@ -257,14 +267,14 @@
       "open_jobs": 5
     },
     {
-      "role_name": "HR Business Partner",
-      "category": "Business Operations",
-      "open_jobs": 5
-    },
-    {
       "role_name": "Machine Learning Engineer",
       "category": "AI/ML",
       "open_jobs": 5
+    },
+    {
+      "role_name": "Growth Marketing Manager",
+      "category": "GTM",
+      "open_jobs": 4
     },
     {
       "role_name": "SRE",
@@ -292,6 +302,11 @@
       "open_jobs": 3
     },
     {
+      "role_name": "Embedded Software Engineer",
+      "category": "Software",
+      "open_jobs": 3
+    },
+    {
       "role_name": "SDR",
       "category": "GTM",
       "open_jobs": 3
@@ -299,11 +314,6 @@
     {
       "role_name": "Application Security Engineer",
       "category": "Cybersecurity",
-      "open_jobs": 3
-    },
-    {
-      "role_name": "Research Scientist",
-      "category": "AI/ML",
       "open_jobs": 3
     },
     {
@@ -327,18 +337,8 @@
       "open_jobs": 2
     },
     {
-      "role_name": "Embedded Software Engineer",
-      "category": "Software",
-      "open_jobs": 2
-    },
-    {
       "role_name": "Technical Program Manager",
       "category": "Product",
-      "open_jobs": 2
-    },
-    {
-      "role_name": "Growth Marketing Manager",
-      "category": "GTM",
       "open_jobs": 2
     },
     {
@@ -1057,214 +1057,214 @@
     }
   ],
   "data_ai_deep_dive": {
-    "total_jobs": 49,
+    "total_jobs": 56,
     "top_skills": [
       {
         "skill": "Python",
-        "jobs": 30,
-        "share_pct": 61.2
+        "jobs": 35,
+        "share_pct": 62.5
+      },
+      {
+        "skill": "LLM / GenAI",
+        "jobs": 29,
+        "share_pct": 51.8
       },
       {
         "skill": "AWS",
         "jobs": 26,
-        "share_pct": 53.1
-      },
-      {
-        "skill": "LLM / GenAI",
-        "jobs": 25,
-        "share_pct": 51.0
+        "share_pct": 46.4
       },
       {
         "skill": "OpenAI / Anthropic",
         "jobs": 17,
-        "share_pct": 34.7
+        "share_pct": 30.4
       },
       {
         "skill": "SQL",
         "jobs": 17,
-        "share_pct": 34.7
+        "share_pct": 30.4
       },
       {
         "skill": "RAG",
         "jobs": 16,
-        "share_pct": 32.7
+        "share_pct": 28.6
       },
       {
         "skill": "GCP",
-        "jobs": 14,
+        "jobs": 16,
         "share_pct": 28.6
       },
       {
         "skill": "Azure",
         "jobs": 14,
-        "share_pct": 28.6
+        "share_pct": 25.0
+      },
+      {
+        "skill": "Go",
+        "jobs": 13,
+        "share_pct": 23.2
+      },
+      {
+        "skill": "LangChain / LangGraph",
+        "jobs": 12,
+        "share_pct": 21.4
       },
       {
         "skill": "Spark",
         "jobs": 12,
-        "share_pct": 24.5
+        "share_pct": 21.4
       },
       {
         "skill": "Docker",
         "jobs": 11,
-        "share_pct": 22.4
+        "share_pct": 19.6
       },
       {
         "skill": "Kubernetes",
         "jobs": 10,
-        "share_pct": 20.4
-      },
-      {
-        "skill": "LangChain / LangGraph",
-        "jobs": 10,
-        "share_pct": 20.4
+        "share_pct": 17.9
       },
       {
         "skill": "Airflow",
         "jobs": 10,
-        "share_pct": 20.4
+        "share_pct": 17.9
       },
       {
         "skill": "PyTorch",
         "jobs": 10,
-        "share_pct": 20.4
+        "share_pct": 17.9
       },
       {
         "skill": "Databricks",
         "jobs": 9,
-        "share_pct": 18.4
-      },
-      {
-        "skill": "Go",
-        "jobs": 9,
-        "share_pct": 18.4
+        "share_pct": 16.1
       }
     ]
   },
   "top_unclassified_titles": [
     {
-      "raw_title": "בנקאים.ות לסניפי השפלה והדרום",
-      "title_en": "Branch Bankers - Shfela & South",
-      "count": 3
-    },
-    {
-      "raw_title": "Strategy & Ops Senior Lead",
-      "title_en": "Strategy & Ops Senior Lead",
+      "raw_title": "Information Systems Manager",
+      "title_en": "Information Systems Manager",
       "count": 1
     },
     {
-      "raw_title": "User communications Product leader",
-      "title_en": "User communications Product leader",
+      "raw_title": "NOC - Student Position",
+      "title_en": "NOC - Student Position",
       "count": 1
     },
     {
-      "raw_title": "Chief Information Security Officer",
-      "title_en": "Chief Information Security Officer",
+      "raw_title": "SecOps Specialist",
+      "title_en": "SecOps Specialist",
       "count": 1
     },
     {
-      "raw_title": "Senior Car Insurance Pricing Expert (Relocation to TLV)",
-      "title_en": "Senior Car Insurance Pricing Expert (Relocation to TLV)",
+      "raw_title": "Solution Architect (Israel)",
+      "title_en": "Solution Architect (Israel)",
       "count": 1
     },
     {
-      "raw_title": "Senior Car Insurance Pricing Expert",
-      "title_en": "Senior Car Insurance Pricing Expert",
+      "raw_title": "Director of Software Engineering",
+      "title_en": "Director of Software Engineering",
       "count": 1
     },
     {
-      "raw_title": "IT Manager, AI Ops",
-      "title_en": "IT Manager, AI Ops",
+      "raw_title": "AI Engineering Tech Lead – Hands-on",
+      "title_en": "AI Engineering Tech Lead – Hands-on",
       "count": 1
     },
     {
-      "raw_title": "Ecosystem Startups, Account Director",
-      "title_en": "Ecosystem Startups, Account Director",
+      "raw_title": "Banking & Financial Regulation Manager",
+      "title_en": "Banking & Financial Regulation Manager",
       "count": 1
     },
     {
-      "raw_title": "Systems & Infrastructure Administrator (AI-Enabled)",
-      "title_en": "Systems & Infrastructure Administrator (AI-Enabled)",
+      "raw_title": "Senior Privacy & Data Protection Consultant",
+      "title_en": "Senior Privacy & Data Protection Consultant",
       "count": 1
     },
     {
-      "raw_title": "רכזי.ות עסקים במרכז",
-      "title_en": "Business Banking Coordinators - Center",
+      "raw_title": "Sustainability Consultant",
+      "title_en": "Sustainability Consultant",
       "count": 1
     },
     {
-      "raw_title": "Low Level Developer",
-      "title_en": "Low Level Developer",
+      "raw_title": "Technology Transformation Consulting Manager",
+      "title_en": "Technology Transformation Consulting Manager",
       "count": 1
     },
     {
-      "raw_title": "Employee Experience Specialist",
-      "title_en": "Employee Experience Specialist",
+      "raw_title": "רפרנט.ית גבייה וכספים",
+      "title_en": "Collections & Finance Specialist",
       "count": 1
     },
     {
-      "raw_title": "Developer Community Manager",
-      "title_en": "Developer Community Manager",
+      "raw_title": "רפרנט.ית בקרת פרויקטים SAP",
+      "title_en": "SAP Project Control Specialist",
       "count": 1
     },
     {
-      "raw_title": "IT Service Desk Specialist",
-      "title_en": "IT Service Desk Specialist",
+      "raw_title": "רפרנט.ית Salesforce",
+      "title_en": "Salesforce Specialist",
       "count": 1
     },
     {
-      "raw_title": "Affiliate Manager",
-      "title_en": "Affiliate Manager",
+      "raw_title": "רפרנט.ית מכרזים",
+      "title_en": "Tenders Specialist",
       "count": 1
     },
     {
-      "raw_title": "UX & Marketing Content Writer",
-      "title_en": "UX & Marketing Content Writer",
+      "raw_title": "AI/ML Developer",
+      "title_en": "AI/ML Developer",
       "count": 1
     },
     {
-      "raw_title": "Affiliate Manager & Analyst",
-      "title_en": "Affiliate Manager & Analyst",
+      "raw_title": "יועצ.ת אסטרטגי.ת",
+      "title_en": "Strategy Consultant",
       "count": 1
     },
     {
-      "raw_title": "Business Development Analyst",
-      "title_en": "Business Development Analyst",
+      "raw_title": "Finance Transformation Manager",
+      "title_en": "Finance Transformation Manager",
       "count": 1
     },
     {
-      "raw_title": "Customer Onboarding Operator",
-      "title_en": "Customer Onboarding Operator",
+      "raw_title": "מתמחים עתידיים",
+      "title_en": "Future Interns / Articled Clerks",
       "count": 1
     },
     {
-      "raw_title": "Customer Onboarding Operator - Student Position",
-      "title_en": "Customer Onboarding Operator - Student Position",
+      "raw_title": "מתמחים עתידיים- ירושלים",
+      "title_en": "Future Interns / Articled Clerks - Jerusalem",
       "count": 1
     },
     {
-      "raw_title": "SOX Compliance Manager",
-      "title_en": "SOX Compliance Manager",
+      "raw_title": "Actuarial Analyst",
+      "title_en": "Actuarial Analyst",
       "count": 1
     },
     {
-      "raw_title": "Customer Support Representative",
-      "title_en": "Customer Support Representative",
+      "raw_title": "Regulatory Compliance Consultant",
+      "title_en": "Regulatory Compliance Consultant",
       "count": 1
     },
     {
-      "raw_title": "Research Engineer",
-      "title_en": "Research Engineer",
+      "raw_title": "Head of Delivery",
+      "title_en": "Head of Delivery",
       "count": 1
     },
     {
-      "raw_title": "Director of Revenue Assurance",
-      "title_en": "Director of Revenue Assurance",
+      "raw_title": "IT Audit Consultant",
+      "title_en": "IT Audit Consultant",
       "count": 1
     },
     {
-      "raw_title": "Revenue Assurance Analyst",
-      "title_en": "Revenue Assurance Analyst",
+      "raw_title": "Cyber Security Expert",
+      "title_en": "Cyber Security Expert",
+      "count": 1
+    },
+    {
+      "raw_title": "Risk & Business Advisory Consultant",
+      "title_en": "Risk & Business Advisory Consultant",
       "count": 1
     }
   ]
