@@ -661,8 +661,7 @@
         <div id="methodology-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;font-size:0.83rem;color:var(--ink-secondary);">
           <div><strong style="color:var(--ink);">1. Defined Universe</strong><br/>Israeli NASDAQ-listed tech firms, TA-125 Tech, global R&amp;D hubs in Israel, Israeli unicorns, and finance firms with open ATS APIs (e.g., Discount Bank, Lemonade).</div>
           <div><strong style="color:var(--ink);">2. Strict API Policy</strong><br/>Included only if the employer exposes an official, keyless public ATS API (<strong>Greenhouse, Comeet, Ashby, Lever</strong>) with ≥1 active Israel role. No LinkedIn, no scraping.</div>
-          <div><strong style="color:var(--ink);">3. Explicitly Excluded</strong><br/>AllJobs, Drushim &amp; JobMaster (block <code>/api/</code> in <code>robots.txt</code>); Bank Hapoalim (<code>Disallow: /api/</code>); Leumi, Harel &amp; Phoenix (WAF <code>403</code>); Mizrahi &amp; Menora (closed forms).</div>
-          <div><strong style="color:var(--ink);">4. Panel Expansion</strong><br/>New candidates are vetted periodically and added to <code>config/companies.yml</code> with <code>onboarding_date</code> so initial roles never distort daily &ldquo;opened&rdquo; spikes.</div>
+          <div><strong style="color:var(--ink);">3. Panel Expansion</strong><br/>New candidates are vetted periodically and added to the tracking panel.</div>
         </div>
       </div>
 
@@ -1330,8 +1329,7 @@
       'methodology-grid': `
         <div><strong style="color:var(--ink);">1. יקום מוגדר (Defined Universe)</strong><br/>חברות הייטק ישראליות ב־NASDAQ, חברות ת״א־125 טק, מרכזי פיתוח גלובליים בישראל, יוניקורנים וגופים פיננסיים עם API פתוח (כמו בנק דיסקונט ו־Lemonade).</div>
         <div><strong style="color:var(--ink);">2. מדיניות API קשיחה</strong><br/>נכללת רק חברה שמציגה API ציבורי רשמי ללא מפתח (<strong>Greenhouse, Comeet, Ashby, Lever</strong>) עם לפחות משרה אחת פעילה בישראל. בלי LinkedIn ובלי scraping.</div>
-        <div><strong style="color:var(--ink);">3. הוחרגו במפורש</strong><br/>AllJobs, Drushim ו־JobMaster (חוסמים <code>/api/</code> ב־<code>robots.txt</code>); בנק הפועלים (<code>Disallow: /api/</code>); לאומי, הראל והפניקס (חסימת <code>403</code>); מזרחי ומנורה (טפסים סגורים).</div>
-        <div><strong style="color:var(--ink);">4. הרחבת הפאנל</strong><br/>מועמדות חדשות נבדקות תקופתית ומתווספות ל־<code>config/companies.yml</code> עם תאריך הצטרפות (<code>onboarding_date</code>) כדי שמשרות קיימות לא ייראו כ״פתיחות חדשות״.</div>
+        <div><strong style="color:var(--ink);">3. הרחבת הפאנל</strong><br/>מועמדות חדשות נבדקות תקופתית ומתווספות לפאנל המעקב.</div>
       `,
       'closed-empty-text': `המעקב התחיל ב־2026-12-23. כל משרה שתיעלם מצילום המצב היומי העתידי תועבר לכאן אוטומטית עם תאריך הסגירה (<code>closed_date</code>) וכמות הימים שהייתה פתוחה (<code>days_open</code>).`
     };
