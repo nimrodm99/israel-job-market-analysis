@@ -15,16 +15,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <script>
-    // Apply the saved theme (or the OS preference) before first paint.
+    // Apply the saved theme before first paint; dark is the default.
     (function () {
       try {
         var saved = localStorage.getItem('ijmw_theme');
-        var theme = (saved === 'dark' || saved === 'light')
-          ? saved
-          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.theme =
+          (saved === 'dark' || saved === 'light') ? saved : 'dark';
       } catch (e) {
-        document.documentElement.dataset.theme = 'light';
+        document.documentElement.dataset.theme = 'dark';
       }
     })();
   </script>
