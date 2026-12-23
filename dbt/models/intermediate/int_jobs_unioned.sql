@@ -4,6 +4,8 @@ with unioned as (
     select * from {{ ref('stg_ashby_jobs') }}
     union all
     select * from {{ ref('stg_lever_jobs') }}
+    union all
+    select * from {{ ref('stg_comeet_jobs') }}
 ),
 
 rules as (

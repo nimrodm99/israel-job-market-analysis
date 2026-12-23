@@ -31,6 +31,16 @@ models:
       - name: job_title
         tests: [not_null]
 
+  - name: stg_comeet_jobs
+    description: "Cleaned Comeet (Spark Hire Recruit) job postings parsed from raw JSON payloads."
+    columns:
+      - name: external_job_id
+        tests: [not_null]
+      - name: snapshot_date
+        tests: [not_null]
+      - name: job_title
+        tests: [not_null]
+
   - name: stg_ingestion_runs
     description: "Daily ingestion run telemetry for monitoring and freshness."
     columns:

@@ -20,7 +20,7 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: ["greenhouse", "ashby", "lever"]
+              values: ["greenhouse", "ashby", "lever", "comeet"]
 
   - name: dim_category
     description: "Normalized top-level job category dimension."

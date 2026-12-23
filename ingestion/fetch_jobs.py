@@ -40,7 +40,7 @@ ISRAEL_LOCATION_RE = re.compile(
     r"rehovot|caesarea|yokneam|kfar[\s-]?saba|hod[\s-]?hasharon|"
     r"modi'?in|bne?i[\s-]?brak|givatayim|holon|rishon[\s-]?le?zion|"
     r"ashdod|rosh[\s-]?ha'?ayin|azrieli|kiryat[\s-]?gat|yavne|nes[\s-]?ziona"
-    r")\b",
+    r")\b|ישראל|תל[\s-]?אביב|חיפה|ירושלים|רמת[\s-]?גן|פתח[\s-]?תקווה|הרצליה|ראשון[\s-]?לציון|נתניה|רעננה|באר[\s-]?שבע|לוד",
     re.IGNORECASE,
 )
 
@@ -49,6 +49,7 @@ DEFAULT_RATE_LIMIT_SECONDS = {
     "greenhouse": 1.0,
     "ashby": 1.0,
     "lever": 1.0,
+    "comeet": 1.0,
 }
 
 RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
@@ -61,6 +62,8 @@ class CompanyConfig:
     ats: str
     onboarding_date: str
     enabled: bool = True
+    company_uid: str = ""
+    public_token: str = ""
 
 
 @dataclass
@@ -92,6 +95,8 @@ def load_companies(config_path: Path) -> list[CompanyConfig]:
                 ats=str(item["ats"]).strip().lower(),
                 onboarding_date=str(item.get("onboarding_date", "")).strip(),
                 enabled=bool(item.get("enabled", True)),
+                company_uid=str(item.get("company_uid", "")).strip(),
+                public_token=str(item.get("public_token", "")).strip(),
             )
         )
     return companies
@@ -104,6 +109,13 @@ def build_api_url(company: CompanyConfig) -> str:
         return f"https://api.ashbyhq.com/posting-api/job-board/{company.slug}"
     if company.ats == "lever":
         return f"https://api.lever.co/v0/postings/{company.slug}?mode=json"
+    if company.ats == "comeet":
+        if not company.company_uid or not company.public_token:
+            raise ValueError(f"Comeet board '{company.slug}' requires company_uid and public_token")
+        return (
+            f"https://www.comeet.co/careers-api/2.0/company/{company.company_uid}"
+            f"/positions?token={company.public_token}&details=true"
+        )
     raise ValueError(f"Unsupported ATS provider: {company.ats}")
 
 
@@ -191,6 +203,13 @@ def is_israel_job(ats: str, job: dict[str, Any]) -> bool:
             candidates.append(str(loc))
         if str(job.get("country", "")).upper() == "IL":
             return True
+    elif ats == "comeet":
+        loc = job.get("location") or {}
+        if isinstance(loc, dict):
+            if str(loc.get("country", "")).upper() == "IL":
+                return True
+            for k in ("name", "city", "country"):
+                candidates.append(str(loc.get(k, "")))
 
     combined = " | ".join(c for c in candidates if c)
     return bool(ISRAEL_LOCATION_RE.search(combined))
@@ -201,7 +220,7 @@ def extract_jobs_list(ats: str, payload: Any) -> list[dict[str, Any]]:
         return list(payload.get("jobs", [])) if isinstance(payload, dict) else []
     if ats == "ashby":
         return list(payload.get("jobs", [])) if isinstance(payload, dict) else []
-    if ats == "lever":
+    if ats in ("lever", "comeet"):
         return list(payload) if isinstance(payload, list) else []
     raise ValueError(f"Unsupported ATS provider: {ats}")
 
@@ -238,7 +257,7 @@ def run_fetch(
             all_jobs = extract_jobs_list(company.ats, payload)
             il_jobs = [j for j in all_jobs if is_israel_job(company.ats, j)]
             for job in il_jobs:
-                job_id = str(job.get("id") or "").strip()
+                job_id = str(job.get("id") or job.get("uid") or "").strip()
                 if not job_id:
                     continue
                 raw_str = canonical_json(job)

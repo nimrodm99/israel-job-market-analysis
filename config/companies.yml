@@ -209,3 +209,96 @@ companies:
     ats: lever
     onboarding_date: "2026-12-23"
     enabled: true
+
+  # --- Comeet / Spark Hire Recruit (13 boards, public careers-page tokens) ---
+  - slug: dbank
+    company_name: Discount Bank
+    ats: comeet
+    company_uid: "F8.004"
+    public_token: "8F435B847A035B802CC42CC4509447A035B8"
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: comm-it
+    company_name: CommIT
+    ats: comeet
+    company_uid: "76.008"
+    public_token: "67826D067833C0CF002D48020581368"
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: vastdata
+    company_name: VAST Data
+    ats: comeet
+    company_uid: "43.001"
+    public_token: "34110453411D4968234168209C31D49"
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: somekhchaikin
+    company_name: KPMG Israel
+    ats: comeet
+    company_uid: "F3.007"
+    public_token: "3F713D3FDCFDC17CA3F713D3BE57EEBE5"
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: plus500
+    company_name: Plus500
+    ats: comeet
+    company_uid: "A1.00F"
+    public_token: "1AF6BCA1AF27A1A35E86B6BC50D0"
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: groundcover
+    company_name: groundcover
+    ats: comeet
+    company_uid: "88.008"
+    public_token: "88833303BB81998222022202220044403330"
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: rapyd
+    company_name: Rapyd
+    ats: comeet
+    company_uid: "73.00E"
+    public_token: "37E11766FC1F6E11761F6E6FC01BF06FC"
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: wiliot
+    company_name: Wiliot
+    ats: comeet
+    company_uid: "F6.003"
+    public_token: "6F329B2DE6379829B229B2037983E8B3E8B"
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: papayaglobal
+    company_name: Papaya Global
+    ats: comeet
+    company_uid: "16.005"
+    public_token: "615247E02A931E6930A81E691E691E6936BD"
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: dualbird
+    company_name: DualBird
+    ats: comeet
+    company_uid: "2B.00C"
+    public_token: "B2C4E344E3459602184648C5960648C648C4308"
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: scylladb
+    company_name: ScyllaDB
+    ats: comeet
+    company_uid: "E4.006"
+    public_token: "4E6187E1D64224A0013984E60187E"
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: qodo
+    company_name: Qodo
+    ats: comeet
+    company_uid: "B8.00B"
+    public_token: "8BB34623D1D45D8346203D1D08BB8BB"
+    onboarding_date: "2026-12-23"
+    enabled: true
+  - slug: sedric
+    company_name: Sedric.ai
+    ats: comeet
+    company_uid: "0A.00F"
+    public_token: "A0F46691E2D324B324B324B3C5A5078141E141E"
+    onboarding_date: "2026-12-23"
+    enabled: true

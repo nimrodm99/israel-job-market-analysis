@@ -20,11 +20,11 @@ sources:
             description: "UTC timestamp when the snapshot was ingested."
             tests: [not_null]
           - name: source_ats
-            description: "ATS provider (greenhouse, ashby, lever)."
+            description: "ATS provider (greenhouse, ashby, lever, comeet)."
             tests:
               - not_null
               - accepted_values:
-                  values: ["greenhouse", "ashby", "lever"]
+                  values: ["greenhouse", "ashby", "lever", "comeet"]
           - name: company_slug
             tests: [not_null]
           - name: external_job_id
