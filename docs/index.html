@@ -390,6 +390,7 @@
     <div class="tabs-inner">
       <button class="tab-btn active" data-tab="overview">Overview</button>
       <button class="tab-btn" data-tab="open-jobs">Open Jobs</button>
+      <button class="tab-btn" data-tab="closed-archive">Closed Archive</button>
       <button class="tab-btn" data-tab="data-ai">Data &amp; AI/ML Deep Dive</button>
       <button class="tab-btn" data-tab="companies">Companies &amp; Roles</button>
       <button class="tab-btn" data-tab="audit">Taxonomy Audit</button>
@@ -488,8 +489,10 @@
       </div>
 
       <div class="callout">
-        <strong>Data Provenance &amp; Scope:</strong> All data is collected daily (batch, 05:00 UTC) from official, keyless public ATS APIs (Greenhouse, Comeet, Ashby, Lever).
-        Zero LinkedIn scraping and zero fabrication. Time-series flow metrics (opened/closed per day and monthly category trend) accumulate automatically over time.
+        <strong>How Companies Are Selected &amp; Data Provenance:</strong> The 64 tracked companies come from a defined universe of
+        <strong>Israeli NASDAQ-listed tech firms, TA-125 Tech companies, global R&amp;D centers in Israel, Israeli unicorns, and finance firms with open ATS feeds</strong>
+        (e.g., Discount Bank on Comeet, Lemonade on Ashby). Only employers exposing an <strong>official, keyless public ATS API</strong> (Greenhouse, Comeet, Ashby, Lever) with active Israel roles are included — zero scraping, zero LinkedIn.
+        Job boards that block APIs in <code>robots.txt</code> (AllJobs, Drushim, JobMaster) and banks/insurers behind WAF or closed forms (Leumi, Hapoalim, Harel, Phoenix, Mizrahi, Menora) are intentionally excluded.
       </div>
     </section>
 
@@ -537,6 +540,43 @@
       </div>
     </section>
 
+    <!-- TAB: Closed Jobs Archive -->
+    <section class="tab-panel" id="tab-closed-archive">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Closed Jobs Archive</h2>
+          <span class="card-subtitle mono" id="closed-count-label">Loading archive…</span>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="closed-search" class="search-input" placeholder="Search closed title, company, or role…" />
+          <select id="closed-role-filter" class="select-input"><option value="all">All Roles</option></select>
+          <select id="closed-company-filter" class="select-input"><option value="all">All Companies</option></select>
+          <select id="closed-city-filter" class="select-input"><option value="all">All Cities</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Role</th>
+                <th>Company</th>
+                <th>City</th>
+                <th>First Seen</th>
+                <th>Closed Date</th>
+                <th class="num-col">Days Open</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody id="closed-jobs-body"></tbody>
+          </table>
+        </div>
+        <div id="closed-empty-state" style="display:none;padding:28px 18px;text-align:center;color:var(--ink-secondary);background:var(--surface-subtle);border:1px dashed var(--border-strong);border-radius:10px;margin-top:12px;">
+          <strong style="color:var(--ink);display:block;margin-bottom:4px;">No closed jobs archived yet</strong>
+          <span id="closed-empty-text" style="font-size:0.84rem;">Tracking started on 2026-12-23. Any posting that disappears from a future daily snapshot is automatically moved here with its <code>closed_date</code> and <code>days_open</code>.</span>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 2: Data & AI/ML Deep Dive -->
     <section class="tab-panel" id="tab-data-ai">
       <div class="grid-7-5">
@@ -576,6 +616,19 @@
 
     <!-- TAB 3: Companies & Roles -->
     <section class="tab-panel" id="tab-companies">
+      <div class="card" style="margin-bottom: 18px; border-left: 3px solid var(--teal);">
+        <div class="card-header" style="margin-bottom: 8px;">
+          <h2 class="card-title">How Companies Are Selected</h2>
+          <span class="card-subtitle">Transparent, reproducible panel methodology</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;font-size:0.83rem;color:var(--ink-secondary);">
+          <div><strong style="color:var(--ink);">1. Defined Universe</strong><br/>Israeli NASDAQ-listed tech firms, TA-125 Tech, global R&amp;D hubs in Israel, Israeli unicorns, and finance firms with open ATS APIs (e.g., Discount Bank, Lemonade).</div>
+          <div><strong style="color:var(--ink);">2. Strict API Policy</strong><br/>Included only if the employer exposes an official, keyless public ATS API (<strong>Greenhouse, Comeet, Ashby, Lever</strong>) with ≥1 active Israel role. No LinkedIn, no scraping.</div>
+          <div><strong style="color:var(--ink);">3. Explicitly Excluded</strong><br/>AllJobs, Drushim &amp; JobMaster (block <code>/api/</code> in <code>robots.txt</code>); Bank Hapoalim (<code>Disallow: /api/</code>); Leumi, Harel &amp; Phoenix (WAF <code>403</code>); Mizrahi &amp; Menora (closed forms).</div>
+          <div><strong style="color:var(--ink);">4. Panel Expansion</strong><br/>New candidates are vetted periodically and added to <code>config/companies.yml</code> with <code>onboarding_date</code> so initial roles never distort daily &ldquo;opened&rdquo; spikes.</div>
+        </div>
+      </div>
+
       <div class="card" style="margin-bottom: 18px;">
         <div class="card-header">
           <h2 class="card-title">Hiring Companies Directory</h2>
@@ -1047,6 +1100,67 @@
         document.getElementById('jobs-next').addEventListener('click', () => { currentPage++; render(); });
 
         render();
+      });
+
+    // Closed Jobs Archive (automatically populated by ingestion/export_dashboard_data.py)
+    fetch(`data/closed_jobs_archive.json${CACHE_BUST}`, { cache: 'no-store' })
+      .then(r => r.json())
+      .then(arch => {
+        const closedJobs = arch.jobs || [];
+        const searchEl = document.getElementById('closed-search');
+        const roleEl = document.getElementById('closed-role-filter');
+        const compEl = document.getElementById('closed-company-filter');
+        const cityEl = document.getElementById('closed-city-filter');
+        const emptyEl = document.getElementById('closed-empty-state');
+        const bodyEl = document.getElementById('closed-jobs-body');
+
+        const populate = (el, values) => {
+          [...new Set(values)].sort((a, b) => a.localeCompare(b)).forEach(v => {
+            const o = document.createElement('option');
+            o.value = v;
+            o.textContent = v;
+            el.appendChild(o);
+          });
+        };
+        populate(roleEl, closedJobs.map(j => j.role));
+        populate(compEl, closedJobs.map(j => j.company));
+        populate(cityEl, closedJobs.map(j => j.city));
+
+        const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+        const renderClosed = () => {
+          const q = searchEl.value.trim().toLowerCase();
+          const filtered = closedJobs.filter(j =>
+            (!q || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q) || j.role.toLowerCase().includes(q)) &&
+            (roleEl.value === 'all' || j.role === roleEl.value) &&
+            (compEl.value === 'all' || j.company === compEl.value) &&
+            (cityEl.value === 'all' || j.city === cityEl.value)
+          );
+          document.getElementById('closed-count-label').textContent = `${filtered.length} archived (started ${arch.archive_started || '2026-12-23'})`;
+          if (filtered.length === 0) {
+            bodyEl.innerHTML = '';
+            emptyEl.style.display = 'block';
+            return;
+          }
+          emptyEl.style.display = 'none';
+          bodyEl.innerHTML = filtered.map(j => `
+            <tr>
+              <td style="font-weight:500;">${esc(j.title)}</td>
+              <td><span class="pill pill-gray">${esc(j.role)}</span></td>
+              <td>${esc(j.company)}</td>
+              <td style="white-space:nowrap;">${esc(j.city)}</td>
+              <td class="mono" style="white-space:nowrap;">${esc(j.first_seen_date)}</td>
+              <td class="mono" style="white-space:nowrap;color:var(--amber);font-weight:500;">${esc(j.closed_date)}</td>
+              <td class="num-col">${j.days_open ?? '—'}</td>
+              <td style="white-space:nowrap;">${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;font-weight:500;">Link →</a>` : '—'}</td>
+            </tr>
+          `).join('');
+        };
+
+        [searchEl, roleEl, compEl, cityEl].forEach(el => {
+          el.addEventListener(el === searchEl ? 'input' : 'change', renderClosed);
+        });
+        renderClosed();
       });
   </script>
 </body>

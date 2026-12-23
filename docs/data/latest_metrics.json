@@ -1,13 +1,14 @@
 {
   "last_updated": "2026-12-23",
-  "total_open_jobs": 685,
+  "total_open_jobs": 647,
+  "total_closed_jobs": 0,
   "companies_tracked": 64,
   "classified_jobs": 416,
-  "coverage_pct": 60.7,
-  "unclassified_jobs": 269,
+  "coverage_pct": 64.3,
+  "unclassified_jobs": 231,
   "manager_jobs": 86,
   "ai_mentioned_jobs": 244,
-  "ai_mention_share_pct": 35.6,
+  "ai_mention_share_pct": 37.7,
   "by_ats": {
     "ashby": 46,
     "comeet": 252,
