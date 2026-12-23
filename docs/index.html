@@ -693,7 +693,9 @@
       return `<div class="meter-cell"><div class="meter"><div class="meter-fill" style="width:${Math.min(pct, 100)}%;background:${color}"></div></div><span class="mono">${pct}%</span></div>`;
     }
 
-    fetch('data/latest_metrics.json')
+    const CACHE_BUST = `?t=${Date.now()}`;
+
+    fetch(`data/latest_metrics.json${CACHE_BUST}`, { cache: 'no-store' })
       .then(r => r.json())
       .then(d => {
         // KPIs
@@ -906,7 +908,7 @@
       });
 
     // Monthly Category Trend Chart (real accumulating data)
-    fetch('data/monthly_category_history.json')
+    fetch(`data/monthly_category_history.json${CACHE_BUST}`, { cache: 'no-store' })
       .then(r => r.json())
       .then(h => {
         const months = Object.keys(h.months || {}).sort();
@@ -962,7 +964,7 @@
       });
 
     // Open Jobs Explorer (all live postings with Role, Company, City, Category, AI & search filters)
-    fetch('data/open_jobs.json')
+    fetch(`data/open_jobs.json${CACHE_BUST}`, { cache: 'no-store' })
       .then(r => r.json())
       .then(data => {
         const allJobs = data.jobs || [];
