@@ -1,0 +1,70 @@
+name: Build Documentation Assets (PDF & PWA Icons)
+
+# Regenerates binary assets from text sources so they never need manual
+# binary commits: the technical PDF from docs/report.html and the PWA PNG
+# icons from scripts/generate_pwa_icons.py.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/report.html"
+      - "docs/icons/icon.svg"
+      - "scripts/generate_pwa_icons.py"
+      - ".github/workflows/docs-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-assets
+  cancel-in-progress: false
+
+jobs:
+  build-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow and Hebrew fonts
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core fonts-dejavu-core
+
+      - name: Generate PWA PNG icons
+        run: python scripts/generate_pwa_icons.py
+
+      - name: Render technical documentation PDF from docs/report.html
+        run: |
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium-browser || command -v chromium)"
+          if [ -z "$CHROME" ]; then
+            echo "No Chrome/Chromium found on runner" >&2
+            exit 1
+          fi
+          "$CHROME" --headless=new --disable-gpu --no-sandbox \
+            --no-pdf-header-footer \
+            --print-to-pdf="docs/israel-job-market-warehouse-report.pdf" \
+            "file://$PWD/docs/report.html"
+          ls -lh docs/israel-job-market-warehouse-report.pdf docs/icons/
+
+      - name: Commit generated assets if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/israel-job-market-warehouse-report.pdf docs/icons/icon-192.png docs/icons/icon-512.png docs/icons/apple-touch-icon.png
+          if git diff --cached --quiet; then
+            echo "Generated assets unchanged — nothing to commit."
+          else
+            git commit -m "chore(docs): regenerate technical PDF & PWA icons from text sources"
+            git push origin HEAD:main
+          fi

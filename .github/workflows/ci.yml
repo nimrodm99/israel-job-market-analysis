@@ -26,7 +26,7 @@ jobs:
 
       - name: Compile Python modules & validate config/sample
         run: |
-          python -m py_compile ingestion/fetch_jobs.py ingestion/load_to_databricks.py
+          python -m py_compile ingestion/fetch_jobs.py ingestion/load_to_databricks.py ingestion/export_dashboard_data.py scripts/generate_pwa_icons.py
           python - << 'EOF'
           import json
           from pathlib import Path
@@ -41,6 +41,18 @@ jobs:
           keys = {(r["snapshot_date"], r["source_ats"], r["company_slug"], r["external_job_id"]) for r in rows}
           assert len(keys) == len(rows), "Duplicate natural keys in sample JSONL"
           print(f"Validated {len(cfg['companies'])} companies and {len(rows)} sample rows.")
+
+          # Dashboard metrics must be internally consistent: every breakdown
+          # sums to the deduplicated total (regression guard for raw-row counts).
+          m = json.loads(Path("docs/data/latest_metrics.json").read_text(encoding="utf-8"))
+          total = m["total_open_jobs"]
+          for key in ["by_category", "by_ats", "all_companies", "by_role", "by_seniority", "by_city"]:
+              ssum = sum(m[key].values())
+              assert ssum == total, f"{key} sums to {ssum}, expected {total}"
+          assert m["classified_jobs"] + m["unclassified_jobs"] == total
+          assert abs(m["coverage_pct"] - round(100 * m["classified_jobs"] / total, 1)) < 0.11
+          assert abs(m["ai_mention_share_pct"] - round(100 * m["ai_mentioned_jobs"] / total, 1)) < 0.11
+          print(f"Dashboard metrics consistent: {total} unique jobs, coverage {m['coverage_pct']}%.")
           EOF
 
       - name: Parse dbt project (offline validation)

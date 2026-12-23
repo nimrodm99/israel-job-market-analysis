@@ -15,10 +15,18 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: daily-job-snapshot-ingestion
+  cancel-in-progress: false
+
 jobs:
   ingest:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_HTTP_PATH: ${{ secrets.DATABRICKS_HTTP_PATH }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
 
     steps:
       - name: Checkout repository
@@ -50,11 +58,14 @@ jobs:
             --summary-dir data/runs \
             --snapshot-date "${{ steps.meta.outputs.snapshot_date }}"
 
+      - name: Warn if Databricks secrets are not configured
+        if: env.DATABRICKS_HOST == '' || env.DATABRICKS_HTTP_PATH == '' || env.DATABRICKS_TOKEN == ''
+        run: |
+          echo "::warning::Databricks secrets (DATABRICKS_HOST, DATABRICKS_HTTP_PATH, DATABRICKS_TOKEN) are not all set in GitHub Settings > Secrets and variables > Actions. Skipping the Databricks Bronze load for this run; the dashboard JSON refresh and commit below still run so daily snapshots are not lost."
+
       - name: Load snapshot to Databricks Delta Bronze
+        if: env.DATABRICKS_HOST != '' && env.DATABRICKS_HTTP_PATH != '' && env.DATABRICKS_TOKEN != ''
         env:
-          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
-          DATABRICKS_HTTP_PATH: ${{ secrets.DATABRICKS_HTTP_PATH }}
-          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
           DATABRICKS_CATALOG: ${{ vars.DATABRICKS_CATALOG || 'workspace' }}
           DATABRICKS_BRONZE_SCHEMA: ${{ vars.DATABRICKS_BRONZE_SCHEMA || 'bronze' }}
         run: |
