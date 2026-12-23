@@ -58,6 +58,8 @@
       --chart-label: #475569;
       --chart-strong: #0f172a;
       --chart-total: #cbd5e1;
+      --chart-blue: #1d4ed8;
+      --chart-teal: #0f766e;
       color-scheme: light;
     }
 
@@ -86,7 +88,9 @@
       --chart-tick: #94a3b8;
       --chart-label: #cbd5e1;
       --chart-strong: #f1f5f9;
-      --chart-total: #475569;
+      --chart-total: #64748b;
+      --chart-blue: #60a5fa;
+      --chart-teal: #2dd4bf;
       color-scheme: dark;
     }
 
@@ -902,7 +906,9 @@
       tick: cssVar('--chart-tick'),
       label: cssVar('--chart-label'),
       strong: cssVar('--chart-strong'),
-      total: cssVar('--chart-total')
+      total: cssVar('--chart-total'),
+      blue: cssVar('--chart-blue'),
+      teal: cssVar('--chart-teal')
     });
     let CC = chartColors();
 
@@ -916,7 +922,7 @@
       });
     });
 
-    function pctBar(pct, color = '#1d4ed8') {
+    function pctBar(pct, color = 'var(--blue)') {
       return `<div class="meter-cell"><div class="meter"><div class="meter-fill" style="width:${Math.min(pct, 100)}%;background:${color}"></div></div><span class="mono">${pct}%</span></div>`;
     }
 
@@ -958,7 +964,7 @@
             labels: d.by_category.map(x => x.category),
             datasets: [
               { label: 'Total Open', data: d.by_category.map(x => x.open_jobs), backgroundColor: CC.total, borderRadius: 4, barPercentage: 0.72 },
-              { label: 'AI/ML Mentioned', data: d.by_category.map(x => x.ai_jobs), backgroundColor: '#1d4ed8', borderRadius: 4, barPercentage: 0.72 }
+              { label: 'AI/ML Mentioned', data: d.by_category.map(x => x.ai_jobs), backgroundColor: CC.blue, borderRadius: 4, barPercentage: 0.72 }
             ]
           },
           options: {
@@ -977,7 +983,7 @@
           type: 'bar',
           data: {
             labels: d.by_seniority.map(x => x.seniority),
-            datasets: [{ label: 'Open Jobs', data: d.by_seniority.map(x => x.open_jobs), backgroundColor: '#0f766e', borderRadius: 4 }]
+            datasets: [{ label: 'Open Jobs', data: d.by_seniority.map(x => x.open_jobs), backgroundColor: CC.teal, borderRadius: 4 }]
           },
           options: {
             indexAxis: 'y',
@@ -997,7 +1003,7 @@
           type: 'bar',
           data: {
             labels: top12.map(x => x.company),
-            datasets: [{ label: 'Open Jobs', data: top12.map(x => x.open_jobs), backgroundColor: '#1d4ed8', borderRadius: 4 }]
+            datasets: [{ label: 'Open Jobs', data: top12.map(x => x.open_jobs), backgroundColor: CC.blue, borderRadius: 4 }]
           },
           options: {
             indexAxis: 'y',
@@ -1014,7 +1020,7 @@
         // City Table
         document.getElementById('city-body').innerHTML = d.by_city.map(x => {
           const share = ((x.open_jobs * 100) / d.total_open_jobs).toFixed(1);
-          return `<tr><td>${x.city}</td><td class="num-col">${x.open_jobs}</td><td class="num-col">${pctBar(share, '#0f766e')}</td></tr>`;
+          return `<tr><td>${x.city}</td><td class="num-col">${x.open_jobs}</td><td class="num-col">${pctBar(share, 'var(--teal)')}</td></tr>`;
         }).join('');
 
         // Skills Chart
@@ -1023,7 +1029,7 @@
           type: 'bar',
           data: {
             labels: topSkills.map(x => x.skill),
-            datasets: [{ label: '% of Data & AI/ML Jobs', data: topSkills.map(x => x.share_pct), backgroundColor: '#0f766e', borderRadius: 4 }]
+            datasets: [{ label: '% of Data & AI/ML Jobs', data: topSkills.map(x => x.share_pct), backgroundColor: CC.teal, borderRadius: 4 }]
           },
           options: {
             indexAxis: 'y',
@@ -1054,7 +1060,7 @@
             <td><strong>${x.category}</strong></td>
             <td class="num-col">${x.open_jobs}</td>
             <td class="num-col">${x.ai_jobs}</td>
-            <td class="num-col">${pctBar(x.ai_share_pct, '#b45309')}</td>
+            <td class="num-col">${pctBar(x.ai_share_pct, 'var(--amber)')}</td>
           </tr>
         `).join('');
 
@@ -1075,7 +1081,7 @@
               <td>${atsLabel}</td>
               <td class="num-col">${c.open_jobs}</td>
               <td class="num-col">${c.ai_jobs}</td>
-              <td class="num-col">${pctBar(c.ai_share_pct, '#1d4ed8')}</td>
+              <td class="num-col">${pctBar(c.ai_share_pct, 'var(--blue)')}</td>
             </tr>`;
           }).join('');
         };
@@ -1130,7 +1136,7 @@
           type: 'bar',
           data: {
             labels: topRoles.map(x => x.role_name),
-            datasets: [{ label: 'Open Jobs', data: topRoles.map(x => x.open_jobs), backgroundColor: '#1d4ed8', borderRadius: 4 }]
+            datasets: [{ label: 'Open Jobs', data: topRoles.map(x => x.open_jobs), backgroundColor: CC.blue, borderRadius: 4 }]
           },
           options: {
             indexAxis: 'y',
@@ -1153,8 +1159,23 @@
         const months = Object.keys(h.months || {}).sort();
         const cats = [...new Set(months.flatMap(m => Object.keys(h.months[m] || {})))];
         cats.sort((a, b) => (h.months[months[months.length - 1]][b] || 0) - (h.months[months[months.length - 1]][a] || 0));
-        const palette = {
-          '__all__': CC.strong,
+        const paletteFor = () => document.documentElement.dataset.theme === 'dark' ? {
+          '__all__': '#60a5fa',
+          'Software': '#60a5fa',
+          'Product': '#2dd4bf',
+          'GTM': '#fbbf24',
+          'Banking': '#38bdf8',
+          'Finance': '#4ade80',
+          'Business Operations': '#38bdf8',
+          'Platform/Infrastructure': '#818cf8',
+          'Cybersecurity': '#f87171',
+          'AI/ML': '#a78bfa',
+          'Data': '#2dd4bf',
+          'Design': '#f472b6',
+          'QA': '#94a3b8',
+          'Other/Unclassified': '#cbd5e1'
+        } : {
+          '__all__': '#1d4ed8',
           'Software': '#1d4ed8',
           'Product': '#0f766e',
           'GTM': '#b45309',
@@ -1181,7 +1202,7 @@
         const renderMonthly = () => {
           const selected = selectEl.value;
           const isHeNow = document.documentElement.lang === 'he';
-          const color = palette[selected] || '#1d4ed8';
+          const color = paletteFor()[selected] || CC.blue;
           const values = months.map(m =>
             selected === '__all__'
               ? Object.values(h.months[m] || {}).reduce((s, v) => s + v, 0)
@@ -1207,7 +1228,7 @@
               datasets: [{
                 label: seriesLabel,
                 data: values,
-                backgroundColor: useLine ? 'rgba(29,78,216,0.08)' : color,
+                backgroundColor: useLine ? color + '26' : color,
                 borderColor: color,
                 borderWidth: useLine ? 2.5 : 0,
                 borderRadius: useLine ? 0 : 6,
@@ -1535,7 +1556,7 @@
       setTimeout(() => applyLanguage('he'), 250);
     }
 
-    // Light / Dark mode (persisted; default = OS preference)
+    // Light / Dark mode (persisted; default = dark)
     const themeToggle = document.getElementById('theme-toggle');
     const syncThemeButton = () => {
       const isDark = document.documentElement.dataset.theme === 'dark';
@@ -1562,8 +1583,14 @@
         const legend = chart.options.plugins && chart.options.plugins.legend;
         if (legend && legend.labels) legend.labels.color = CC.label;
         (chart.data.datasets || []).forEach(ds => {
-          if (ds.backgroundColor === '#cbd5e1' || ds.backgroundColor === '#475569') {
+          if (['#cbd5e1', '#475569', '#64748b'].includes(ds.backgroundColor)) {
             ds.backgroundColor = CC.total;
+          }
+          if (['#1d4ed8', '#60a5fa'].includes(ds.backgroundColor)) {
+            ds.backgroundColor = CC.blue;
+          }
+          if (['#0f766e', '#2dd4bf'].includes(ds.backgroundColor)) {
+            ds.backgroundColor = CC.teal;
           }
           if (ds.borderColor === '#0f172a' || ds.borderColor === '#f1f5f9') {
             ds.borderColor = CC.strong;
