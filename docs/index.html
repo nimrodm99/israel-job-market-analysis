@@ -525,7 +525,7 @@
         </div>
       </div>
 
-      <div class="callout">
+      <div class="callout" id="overview-callout">
         <strong>How Companies Are Selected &amp; Data Provenance:</strong> The 64 tracked companies come from a defined universe of
         <strong>Israeli NASDAQ-listed tech firms, TA-125 Tech companies, global R&amp;D centers in Israel, Israeli unicorns, and finance firms with open ATS feeds</strong>
         (e.g., Discount Bank on Comeet, Lemonade on Ashby). Only employers exposing an <strong>official, keyless public ATS API</strong> (Greenhouse, Comeet, Ashby, Lever) with active Israel roles are included — zero scraping, zero LinkedIn.
@@ -656,9 +656,9 @@
       <div class="card" style="margin-bottom: 18px; border-left: 3px solid var(--teal);">
         <div class="card-header" style="margin-bottom: 8px;">
           <h2 class="card-title">How Companies Are Selected</h2>
-          <span class="card-subtitle">Transparent, reproducible panel methodology</span>
+          <span class="card-subtitle" id="methodology-subtitle">Transparent, reproducible panel methodology</span>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;font-size:0.83rem;color:var(--ink-secondary);">
+        <div id="methodology-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;font-size:0.83rem;color:var(--ink-secondary);">
           <div><strong style="color:var(--ink);">1. Defined Universe</strong><br/>Israeli NASDAQ-listed tech firms, TA-125 Tech, global R&amp;D hubs in Israel, Israeli unicorns, and finance firms with open ATS APIs (e.g., Discount Bank, Lemonade).</div>
           <div><strong style="color:var(--ink);">2. Strict API Policy</strong><br/>Included only if the employer exposes an official, keyless public ATS API (<strong>Greenhouse, Comeet, Ashby, Lever</strong>) with ≥1 active Israel role. No LinkedIn, no scraping.</div>
           <div><strong style="color:var(--ink);">3. Explicitly Excluded</strong><br/>AllJobs, Drushim &amp; JobMaster (block <code>/api/</code> in <code>robots.txt</code>); Bank Hapoalim (<code>Disallow: /api/</code>); Leumi, Harel &amp; Phoenix (WAF <code>403</code>); Mizrahi &amp; Menora (closed forms).</div>
@@ -1323,6 +1323,24 @@
       'All ATS Sources': 'כל מקורות ה־ATS'
     };
 
+    // Hebrew HTML blocks for explanatory cards
+    const HTML_BLOCKS_HE = {
+      'overview-callout': `<strong>איך נבחרות החברות ומאיפה הנתונים:</strong> 64 החברות במעקב נבחרו מתוך יקום מוגדר של <strong>חברות הייטק ישראליות ב־NASDAQ, מדד ת״א־125 טק, מרכזי פיתוח גלובליים בישראל, יוניקורנים ישראליים וגופים פיננסיים עם ATS פתוח</strong> (לדוגמה בנק דיסקונט ב־Comeet ו־Lemonade ב־Ashby). נכללות רק חברות שחושפות <strong>API ציבורי רשמי ללא מפתח</strong> (Greenhouse, Comeet, Ashby, Lever) עם משרות פעילות בישראל — ללא scraping וללא LinkedIn. לוחות דרושים שחוסמים <code>/api/</code> ב־<code>robots.txt</code> (AllJobs, Drushim, JobMaster) ובנקים/חברות ביטוח מאחורי WAF או טפסים סגורים (לאומי, הפועלים, הראל, הפניקס, מזרחי, מנורה) הוצאו מהפאנל בכוונה.`,
+      'methodology-subtitle': `מתודולוגיית בחירת פאנל שקופה וניתנת לשחזור`,
+      'methodology-grid': `
+        <div><strong style="color:var(--ink);">1. יקום מוגדר (Defined Universe)</strong><br/>חברות הייטק ישראליות ב־NASDAQ, חברות ת״א־125 טק, מרכזי פיתוח גלובליים בישראל, יוניקורנים וגופים פיננסיים עם API פתוח (כמו בנק דיסקונט ו־Lemonade).</div>
+        <div><strong style="color:var(--ink);">2. מדיניות API קשיחה</strong><br/>נכללת רק חברה שמציגה API ציבורי רשמי ללא מפתח (<strong>Greenhouse, Comeet, Ashby, Lever</strong>) עם לפחות משרה אחת פעילה בישראל. בלי LinkedIn ובלי scraping.</div>
+        <div><strong style="color:var(--ink);">3. הוחרגו במפורש</strong><br/>AllJobs, Drushim ו־JobMaster (חוסמים <code>/api/</code> ב־<code>robots.txt</code>); בנק הפועלים (<code>Disallow: /api/</code>); לאומי, הראל והפניקס (חסימת <code>403</code>); מזרחי ומנורה (טפסים סגורים).</div>
+        <div><strong style="color:var(--ink);">4. הרחבת הפאנל</strong><br/>מועמדות חדשות נבדקות תקופתית ומתווספות ל־<code>config/companies.yml</code> עם תאריך הצטרפות (<code>onboarding_date</code>) כדי שמשרות קיימות לא ייראו כ״פתיחות חדשות״.</div>
+      `,
+      'closed-empty-text': `המעקב התחיל ב־2026-12-23. כל משרה שתיעלם מצילום המצב היומי העתידי תועבר לכאן אוטומטית עם תאריך הסגירה (<code>closed_date</code>) וכמות הימים שהייתה פתוחה (<code>days_open</code>).`
+    };
+    const origHtmlMap = {};
+    Object.keys(HTML_BLOCKS_HE).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) origHtmlMap[id] = el.innerHTML;
+    });
+
     const origTextMap = new WeakMap();
     function applyLanguage(lang) {
       const isHe = lang === 'he';
@@ -1343,6 +1361,12 @@
         }
         const en = origTextMap.get(el);
         el.textContent = isHe && I18N_HE[en] ? I18N_HE[en] : en;
+      });
+
+      Object.keys(HTML_BLOCKS_HE).forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = isHe ? HTML_BLOCKS_HE[id] : (origHtmlMap[id] || el.innerHTML);
       });
 
       const lu = document.getElementById('last-updated');
