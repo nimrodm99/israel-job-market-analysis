@@ -58,6 +58,16 @@
   .step .n { color: #38bdf8; font-weight: 800; font-size: 9pt; }
   .step .t { font-weight: 700; color: #fff; margin: 3px 0; }
   .step .d { font-size: 8.8pt; color: #cbd5e1; }
+  pre {
+    background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px 16px;
+    font-family: 'IBM Plex Mono', 'DejaVu Sans Mono', monospace; font-size: 8.4pt; line-height: 1.5;
+    direction: ltr; text-align: left; overflow-x: hidden; white-space: pre-wrap; word-break: break-word;
+    page-break-inside: avoid;
+  }
+  .layer-tag {
+    display: inline-block; background: #dbeafe; color: #1e3a8a; border-radius: 999px;
+    padding: 2px 11px; font-size: 8.6pt; font-weight: 700; margin-bottom: 4px;
+  }
   footer { margin-top: 26px; padding-top: 10px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 8.8pt; }
   a { color: #1d4ed8; text-decoration: none; }
   .page-break { page-break-before: always; }
@@ -126,7 +136,224 @@
   <div class="step"><div class="n">04 · SERVE</div><div class="t">Dashboard + PDF</div><div class="d">GitHub Pages PWA, EN/HE, Light/Dark, דוח PDF</div></div>
 </div>
 
-<h2>2. מקורות נתונים ו־Provenance</h2>
+<div class="page-break"></div>
+<h2>2. שכבה 1 — Config ומקורות: פאנל החברות כקוד</h2>
+<span class="layer-tag">config/companies.yml · 361 שורות · 64 חברות</span>
+<p>הפאנל כולו מוגדר בקובץ YAML אחד מגורסן בגיט. כל חברה היא רשומה עם <code>slug</code> של לוח ה־ATS,
+<code>company_name</code> לתצוגה, <code>ats</code> (אחד מארבעה ספקים), <code>onboarding_date</code> ודגל <code>enabled</code>.
+החלוקה בפועל: Greenhouse ‏41 לוחות, Comeet ‏13, Ashby ‏8, Lever ‏2 — סה"כ 64 חברות הייטק עם משרות פתוחות בישראל,
+כולן אומתו ב־23.12.2026 מול ה־API הציבורי עצמו, לא מול אתר דרושים.</p>
+<pre>companies:
+  - slug: catonetworks
+    company_name: Cato Networks
+    ats: greenhouse
+    onboarding_date: "2026-12-23"
+    enabled: true</pre>
+<ul>
+  <li><strong>למה <code>onboarding_date</code> הוא שדה חובה:</strong> כשחברה נכנסת לפאנל, כל המשרות הפתוחות שלה מופיעות
+      ב־snapshot הראשון בבת אחת. בלי תיוג, זה נראה כגל גיוס. התאריך זורם דרך כל השכבות עד
+      <code>is_baseline_load</code> ב־Gold, ומרטי הזרימה היומית מסננים אותו החוצה.</li>
+  <li><strong>הוספת חברה = PR של חמש שורות.</strong> אין קוד חדש: <code>build_api_url()</code> ב־<code>fetch_jobs.py</code>
+      בונה את כתובת ה־API לפי הספק, ומודל ה־staging המתאים כבר יודע לפרוס את ה־JSON.</li>
+  <li><strong>Comeet הוא החריג:</strong> ה־API הציבורי שלו דורש <code>company_uid</code> וטוקן ציבורי של לוח הקריירה
+      (הטוקן שהחברה עצמה מפרסמת בעמוד הקריירה שלה). שלושת הספקים האחרים הם keyless לחלוטין.</li>
+  <li><strong>מטא־דאטה משלים:</strong> <code>dbt/seeds/companies_metadata.csv</code> ‏(64 שורות) מחזיק תעשייה וגודל חברה
+      לממד <code>dim_company</code>, בנפרד מהקונפיג התפעולי — הפרדה בין "איך שולפים" ל"מה יודעים על החברה".</li>
+</ul>
+
+<h2>3. שכבה 2 — Ingestion: שליפה מנומסת וסינון ישראל</h2>
+<span class="layer-tag">ingestion/fetch_jobs.py · 402 שורות · Python סטנדרטי + PyYAML בלבד</span>
+<p>השליפה רצה ב־GitHub Actions כל יום ב־05:00 UTC. לכל לוח נבנית כתובת API רשמית:
+Greenhouse עם <code>content=true</code> (כולל תיאור מלא), Ashby posting-api, Lever v0 עם <code>mode=json</code>,
+ו־Comeet careers-api עם <code>details=true</code>. אין scraping, אין HTML parsing, אין עקיפת חסימות —
+רק JSON שהספק מפרסם לציבור.</p>
+<h3>איך מחליטים שמשרה היא "בישראל"</h3>
+<p>זו נקודת הכשל הקלאסית של פרויקטי משרות, ולכן הסינון נעשה על שדות מיקום מובנים של כל ספק, לא על טקסט חופשי בתיאור:
+Greenhouse בודק <code>location.name</code> וגם כל <code>offices[]</code>; Ashby בודק <code>location</code>,
+<code>secondaryLocations</code> וכתובת הדואר (<code>addressCountry</code>); Lever בודק <code>categories.location</code>,
+<code>allLocations</code> וקוד מדינה <code>IL</code>; Comeet בודק <code>location.country == IL</code>.
+המחרוזות שנאספו עוברות regex דו־לשוני עם כ־30 ערי הייטק ישראליות באנגלית ובעברית
+(תל אביב, הרצליה, חיפה, ירושלים, רמת גן, פתח תקווה, רעננה, יקנעם, קיסריה ועוד), עם גבולות מילה כדי ש־"Israel"
+בתוך שם חברה זרה לא יסווג בטעות.</p>
+<h3>אמינות תפעולית</h3>
+<ul>
+  <li><strong>Rate limiting פר־ספק:</strong> מינימום שנייה אחת בין בקשות לאותו ספק (<code>RateLimiter</code> עם שעון מונוטוני).
+      64 לוחות = ריצה של דקות בודדות, בלי להעמיס על אף API.</li>
+  <li><strong>Retry עם backoff:</strong> עד 3 ניסיונות על 429/500/502/503/504 ושגיאות רשת, כיבוד כותרת
+      <code>Retry-After</code> כשהספק שולח אותה, timeout של 25 שניות לבקשה.</li>
+  <li><strong>שער איכות:</strong> אם יותר מ־25% מהלוחות נכשלו, או שלא נשמרה אף משרה — הריצה נכשלת בקול
+      (<code>RuntimeError</code>) במקום לכתוב snapshot חלקי שייראה כגל סגירות. כשל של לוח בודד נרשם וממשיכים.</li>
+  <li><strong>זהות וחתימה:</strong> כל רשומה מקבלת <code>run_id</code> ‏(UUID לריצה), <code>ingested_at_utc</code>,
+      ו־<code>payload_sha256</code> על ה־JSON הקנוני (מפתחות ממוינים) — אפשר לזהות שינוי בתוכן משרה גם כשהכותרת לא השתנתה.</li>
+  <li><strong>Dedup בתוך הריצה:</strong> מפתח טבעי <code>(ats, slug, external_job_id)</code> במילון, כך שמשרה שמופיעה
+      פעמיים באותו לוח נספרת פעם אחת כבר ב־Bronze.</li>
+</ul>
+<pre>failure_ratio = failed_boards / len(companies)
+if failure_ratio &gt; max_failure_ratio or len(sorted_records) == 0:
+    raise RuntimeError("Ingestion failed quality gate: ...")</pre>
+<p>הפלט הוא JSONL מחולק לפי תאריך, <code>data/bronze/snapshot_date=YYYY-MM-DD/jobs.jsonl</code>, בכתיבה אטומית:
+כותבים לקובץ <code>.tmp</code> ואז <code>os.replace</code> — ריצה חוזרת באותו יום מחליפה את הקובץ, לעולם לא מוסיפה כפילויות.
+לצדו נכתב <code>{date}_summary.json</code> עם סטטוס לכל לוח (סה"כ משרות, מתוכן ישראל, זמן תגובה, שגיאה אם הייתה),
+שמועלה כ־artifact של ה־workflow ומזין את טבלת ה־runs ב־Databricks.</p>
+
+<h2>4. שכבה 3 — Bronze ב־Databricks: Delta אידמפוטנטי</h2>
+<span class="layer-tag">ingestion/load_to_databricks.py · 217 שורות · databricks-sql-connector</span>
+<p>הטעינה ל־Databricks Free Edition נעשית דרך SQL Warehouse בלבד, בלי Spark cluster:
+<code>CREATE SCHEMA/TABLE IF NOT EXISTS</code> לשתי טבלאות Delta —
+<code>bronze.bronze_job_snapshots</code> (שורה למשרה ליום, ה־<code>raw_payload</code> נשמר verbatim כ־STRING)
+ו־<code>bronze.bronze_ingestion_runs</code> (מטא־דאטה תפעולי לכל ריצה).</p>
+<ul>
+  <li><strong>אידמפוטנטיות ברמת partition:</strong> לפני ההכנסה, <code>DELETE</code> של כל שורות ה־<code>snapshot_date</code>
+      הנוכחי, ואז INSERT בבאצ'ים של 50 שורות. ריצה חוזרת באותו יום מייצרת בדיוק את אותו מצב.</li>
+  <li><strong>למה raw כ־STRING ולא עמודות:</strong> סכמת ה־JSON שונה בין ארבעת הספקים ומשתנה אצלם בלי הודעה.
+      שמירת ה־payload המלא מאפשרת לפרוס מחדש ב־Silver אחרי תיקון לוגיקה, בלי לאבד היסטוריה —
+      וזה קריטי כי snapshot של אתמול אי אפשר לשלוף שוב מה־API.</li>
+  <li><strong>סודות מחוץ לגיט:</strong> <code>DATABRICKS_HOST / HTTP_PATH / TOKEN</code> מגיעים מ־GitHub Secrets.
+      אם הם לא מוגדרים, ה־workflow מדלג על טעינת ה־Bronze עם אזהרה וממשיך לרענון הדשבורד —
+      עדיף snapshot יומי בלי Databricks מאשר יום אבוד.</li>
+</ul>
+<pre>cursor.execute(f"DELETE FROM {fq_jobs} WHERE snapshot_date = DATE'{snapshot_date}'")
+for start in range(0, len(records), batch_size):   # batch_size = 50
+    ...  # batched INSERT of the day's partition</pre>
+
+<h2>5. שכבה 4 — Staging: ארבעה מודלים, סכמה אחת</h2>
+<span class="layer-tag">dbt/models/staging/stg_*.sql · views בסכמת silver_staging</span>
+<p>לכל ספק מודל staging משלו (37–45 שורות SQL), שפורס את ה־<code>raw_payload</code> ב־<code>get_json_object</code>
+וממפה אותו לסכמה אחידה אחת: כותרת, מחלקה, מיקום גולמי, סוג מקום עבודה, תאריכי פרסום/עדכון, URL ותיאור נקי מ־HTML.
+ההבדלים בין הספקים נספגים כאן בלבד — כל מה שמתחת לשכבה הזו לא יודע מאיזה ATS הגיעה המשרה.</p>
+<pre>trim(get_json_object(raw_payload, '$.title'))        as job_title,
+trim(get_json_object(raw_payload, '$.location.name')) as location_raw,
+to_timestamp(get_json_object(raw_payload, '$.first_published')) as published_at,
+{{ strip_html("get_json_object(raw_payload, '$.content')") }}    as description_plain</pre>
+<ul>
+  <li><strong>Materialization כ־view:</strong> staging לא מאחסן נתונים, רק מתרגם. אין כפילות אחסון ואין מצב ביניים שיכול להתיישן.</li>
+  <li><strong>חוזה מקור:</strong> <code>sources.yml</code> מגדיר freshness על <code>ingested_at_utc</code> —
+      warn אחרי 26 שעות, error אחרי 50 — ובדיקות <code>not_null</code> ו־<code>accepted_values</code> על ארבעת הספקים.
+      אם הריצה היומית נתקעה, dbt צועק לפני שהדשבורד מציג נתונים ישנים בשקט.</li>
+  <li><strong>מודל חמישי תפעולי:</strong> <code>stg_ingestion_runs</code> חושף את לוג הריצות לניתוח אמינות פר־לוח.</li>
+</ul>
+
+<h2>6. שכבה 5 — Silver: איחוד, סיווג, dedup ומחזור חיים</h2>
+<span class="layer-tag">dbt/models/intermediate/ · 3 מודלים · tables בסכמת silver_int</span>
+<h3>int_jobs_unioned — איחוד והעשרה</h3>
+<p>ארבעת מודלי ה־staging מתאחדים ב־<code>UNION ALL</code>, וכל שורה מועשרת במאקרואים מגורסנים:
+<code>normalize_city</code> ממפה מיקום גולמי ל־16 ערים קנוניות (כולל "Remote - Israel" ו־"Other Israel"),
+<code>extract_seniority</code> גוזר בכירות מהכותרת ב־9 רמות (VP עד Junior, ברירת מחדל Unknown),
+<code>is_manager_role</code> מסמן ניהול אנשים, ו־<code>classify_ai_mention</code> בודק אזכור AI/ML בכותרת ובתיאור
+מול רשימת מונחים (LLM, GenAI, RAG, PyTorch, LangChain, MLOps ועוד), כשהמילים הקצרות AI/ML נבדקות בכותרת בלבד
+כדי שתיאור שיווקי לא יצבע כל משרה.</p>
+<p>הסיווג עצמו הוא join מול seed הטקסונומיה: כל כותרת מותאמת regex לכל הכללים, ו־<code>row_number()</code>
+בוחר את הכלל בעל ה־<code>priority</code> הנמוך ביותר. ההתאמה היא על הכותרת בלבד, לא על המחלקה —
+מחלקה גנרית כמו "Engineering" לא כופה סיווג. כותרת שלא התאימה לאף כלל נשארת
+<code>Other/Unclassified</code> עם <code>is_classified = false</code>, ולא נדחפת לקטגוריה קרובה.</p>
+<h3>שני מפתחות, שני תפקידים</h3>
+<ul>
+  <li><code>source_job_key = md5(ats || slug || external_job_id)</code> — זהות בתוך מקור, ל־dedup תפעולי.</li>
+  <li><code>cross_source_job_key = md5(company || normalized_title || city)</code> — זהות חוצת־מקורות:
+      אותה משרה שפורסמה בשני לוחות (למשל אחרי מעבר ATS) נספרת פעם אחת במדדים.</li>
+</ul>
+<h3>int_jobs_deduped — בחירת השורה המנצחת</h3>
+<p>כשאותו <code>cross_source_job_key</code> מופיע כמה פעמים באותו יום, <code>row_number()</code> בוחר נציג אחד
+לפי סדר עדיפויות מפורש: תיאור מלא (מעל 50 תווים) קודם, אחר כך תאריך פרסום קיים, העדכון האחרון ביותר,
+ולבסוף מפתח יציב לשבירת שוויון דטרמיניסטית. לצד הנציג נשמרים <code>duplicate_record_count</code> ו־
+<code>distinct_source_count</code> — כך שהכפילות עצמה היא נתון מדיד, לא מידע שאבד. ב־baseline של 23.12.2026
+השלב הזה כיווץ את שורות ה־snapshot הגולמיות ל־647 משרות ייחודיות.</p>
+<h3>int_job_lifecycle — מה־snapshot למחזור חיים</h3>
+<p>המודל האחרון בשכבה הופך סדרת snapshots יומיים לשורה אחת למשרה: <code>first_seen_date</code>,
+<code>last_seen_date</code>, <code>snapshots_observed</code>, <code>ever_ai_mentioned</code>, והתכונות מה־snapshot האחרון.
+משרה שנעדרת מהתאריך המקסימלי נחשבת סגורה, עם <code>closed_date = last_seen + 1</code> ו־<code>days_open</code> כוללני.
+זה הלב האנליטי של הפרויקט: מכאן נגזרים זמן־פתוח חציוני, תחלופה וזרימה יומית — מדדים שאף לוח דרושים לא מפרסם.</p>
+<pre>(a.last_seen_date = b.max_snapshot_date) as is_open,
+case when a.last_seen_date = b.max_snapshot_date then null
+     else date_add(a.last_seen_date, 1) end as closed_date,
+(a.first_seen_date = l.onboarding_date) as is_baseline_load</pre>
+<div class="callout warn"><strong>פשרה מתועדת:</strong> סגירה מוסקת מהיעלמות מול התאריך הגלובלי האחרון.
+אם לוח אחד נכשל יום אחד, משרותיו עלולות להיראות סגורות. שער האיכות ב־ingestion (מקסימום 25% כשל)
+מצמצם את הסיכון, והשיפור המתוכנן הוא הסקה פר־חברה מול ה־snapshot המוצלח האחרון שלה.</div>
+
+<h2>7. טקסונומיה וכישורים: seeds כמוצר נתונים</h2>
+<span class="layer-tag">dbt/seeds/ · 4 קבצי CSV מגורסנים</span>
+<table>
+  <tr><th>Seed</th><th>שורות</th><th>תפקיד</th></tr>
+  <tr><td><code>role_taxonomy.csv</code></td><td class="num">76 כללים</td><td>מיפוי regex של כותרת → <code>role_name</code> ספציפי + <code>category</code>, עם priority והערות alias</td></tr>
+  <tr><td><code>skill_keywords.csv</code></td><td class="num">36 כישורים</td><td>מילות מפתח ב־8 קבוצות (Programming, Data Platform, Cloud, AI/ML ועוד) לניתוח ביקוש</td></tr>
+  <tr><td><code>title_translations_he_en.csv</code></td><td class="num">57</td><td>תרגום כותרות עברית→אנגלית לסיווג, הכותרת הגולמית נשמרת verbatim</td></tr>
+  <tr><td><code>companies_metadata.csv</code></td><td class="num">64</td><td>תעשייה וגודל חברה לממד <code>dim_company</code></td></tr>
+</table>
+<p>76 הכללים מתחלקים ל־12 קטגוריות: GTM ‏10, Data ‏9, AI/ML ‏8, Software ‏8, Platform/Infrastructure ‏7,
+Product ‏7, Cybersecurity ‏6, Business Operations ‏6, Design ‏5, Finance ‏5, QA ‏3, Banking ‏2.
+הסדר אינו מקרי: כללי Data ו־AI/ML מקבלים priority ‏10–27, לפני הקטגוריות הכלליות, כדי ש"Data Platform Engineer"
+לא ייבלע ב־Platform ו"AI/GenAI Engineer" לא ייבלע ב־Software. בתוך Data ההפרדה מפורשת ומכוונת:
+Analytics Engineer (10) לפני Data Platform (11), Data Architect (12), ETL Developer (13), DBA (14),
+BI Developer (15), ורק אז Data Engineer (16) — כי כותרת כמו "Senior BI Developer" מכילה גם "developer"
+וגם אותות Data, והספציפי חייב לנצח את הכללי. התוצאה ב־baseline: 558 מתוך 647 מסווגות (86.2%),
+ו־89 הכותרות הנותרות מוצגות בדוח ביקורת ולא מוסתרות.</p>
+<pre>10,\b(analytics engineer|dbt developer)\b,Analytics Engineer,Data,...
+15,\b(bi developer|power ?bi developer|tableau developer)\b,BI Developer,Data,...
+16,\b(data engineer|spark engineer|snowflake engineer)\b,Data Engineer,Data,...</pre>
+
+<h2>8. שכבה 6 — Gold: Star Schema, SCD2 ומרטים</h2>
+<span class="layer-tag">dbt/models/marts/ · fact + 4 ממדים + 8 מרטים · tables בסכמת gold</span>
+<p><code>fct_jobs</code> הוא טבלת עובדות בגרעין של משרה אחת ייחודית, עם מפתחות זרים מחושבים ב־md5
+(<code>company_key</code>, <code>category_key</code>, <code>role_key</code> שכולל בכירות ודגל ניהול)
+ומפתחות תאריך בפורמט <code>yyyyMMdd</code> ל־first_seen ול־closed. הממדים: <code>dim_company</code> (עם מטא־דאטה מה־seed),
+<code>dim_role</code>, <code>dim_category</code> ו־<code>dim_date</code>. לצד הכוכב יושב
+<code>snap_job_attributes_scd2</code> — snapshot של dbt באסטרטגיית <code>check</code> על 8 עמודות
+(כותרת, תפקיד, קטגוריה, בכירות, ניהול, מחלקה, עיר, דגל AI) עם <code>invalidate_hard_deletes</code>,
+כך ששינוי כותרת באמצע חיי משרה נשמר כגרסה היסטורית ולא דורס את העבר.</p>
+<table>
+  <tr><th>מרט</th><th>שאלה שהוא עונה עליה</th></tr>
+  <tr><td><code>mart_daily_job_flow</code></td><td>כמה נפתחו/נסגרו היום, נטו, בלי רעש baseline של חברות חדשות</td></tr>
+  <tr><td><code>mart_category_demand_daily</code></td><td>מגמת ביקוש יומית לפי קטגוריה</td></tr>
+  <tr><td><code>mart_role_demand_daily</code></td><td>אותו דבר ברמת <code>role_name</code> ספציפי × בכירות × עיר</td></tr>
+  <tr><td><code>mart_role_duration_stats</code></td><td>חציון ו־IQR של ימי־פתוח לפי תפקיד — כמה זמן באמת לוקח לאייש</td></tr>
+  <tr><td><code>mart_ai_impact_daily</code></td><td>שיעור אזכורי AI/ML לפי קטגוריה לאורך זמן</td></tr>
+  <tr><td><code>mart_data_ai_skills_demand</code></td><td>ביקוש ל־36 הכישורים בתוך משרות Data + AI/ML בלבד</td></tr>
+  <tr><td><code>mart_top_hiring_companies</code></td><td>טבלת מובילות גיוס ותחלופה פר־חברה</td></tr>
+  <tr><td><code>mart_unclassified_titles</code></td><td>דוח ביקורת: הכותרות שהטקסונומיה עוד לא מכסה, לפי שכיחות</td></tr>
+</table>
+<p>שמונה שאילתות מוכנות ב־<code>sql/dashboard_queries.sql</code> (111 שורות) חושפות את המרטים ל־Databricks AI/BI,
+כולל ביקורת שינויי SCD2 — כך שאותו Gold משרת גם דשבורד ציבורי וגם BI ארגוני בלי שכפול לוגיקה.</p>
+
+<h2>9. בדיקות, CI והגשה: איך יודעים שהמספרים נכונים</h2>
+<span class="layer-tag">dbt tests · GitHub Actions ×3 · GitHub Pages PWA</span>
+<h3>שכבות בדיקה</h3>
+<ul>
+  <li><strong>Generic tests ב־schema.yml:</strong> ‏<code>unique</code> + <code>not_null</code> על מפתחות, <code>relationships</code>
+      בין fact לממדים, <code>accepted_values</code> על סטטוסים וספקים — בכל שלוש שכבות המודלים.</li>
+  <li><strong>Singular tests:</strong> שלושה קבצי SQL ב־<code>dbt/tests/</code> — אין כפילויות משרה ליום,
+      <code>days_open</code> חיובי, ותאריך סגירה אחרי תאריך הופעה ראשונה.</li>
+  <li><strong>Source freshness:</strong> warn ב־26 שעות, error ב־50, על שתי טבלאות ה־Bronze.</li>
+  <li><strong>CI בכל push:</strong> קומפילציית Python, ולידציית קונפיג ודוגמת JSONL (מפתחות טבעיים ייחודיים),
+      בדיקת עקביות מדדי דשבורד — כל פילוח חייב להסתכם ל־647, והאחוזים חייבים להתאים למונים —
+      ו־<code>dbt parse</code> אופליין עם פרופיל CI מדומה, בלי לגעת ב־Databricks.</li>
+</ul>
+<div class="callout">בדיקת העקביות ב־CI נולדה מתקלה אמיתית: גרסה מוקדמת של הדשבורד חישבה מונים משורות snapshot גולמיות
+ומכנה מרשימה מנוכת־כפילויות, והציגה כיסוי מנופח של 92.1%. התיקון — חישוב כל האגרגטים אחרי dedup בלבד —
+נעול עכשיו בבדיקה אוטומטית שמפילה את ה־CI אם פילוח כלשהו לא מסתכם למספר הכותרת.</div>
+<h3>ייצוא לדשבורד</h3>
+<p><code>ingestion/export_dashboard_data.py</code> ‏(478 שורות) הוא גשר ההגשה: הוא קורא את ה־snapshot היומי,
+מסווג באותם seeds בדיוק כמו dbt, מנכה כפילויות לפי <code>job_key</code> (חברה + כותרת + עיר מנורמלים),
+ומחשב מחדש את כל האגרגטים מהרשימה הייחודית בלבד. הפלט שלושה קבצי JSON ב־<code>docs/data/</code>:
+<code>open_jobs.json</code> ‏(647 משרות עם קישורי הגשה), <code>latest_metrics.json</code> (כל ה־KPI והפילוחים),
+ו־<code>closed_jobs_archive.json</code> — ארכיון append-only של משרות שנסגרו, מנוכה לפי
+<code>job_key + closed_date</code>, שמזין את טאב הארכיון בדשבורד. היסטוריית קטגוריות חודשית נשמרת בקובץ רביעי לגרף המגמה.</p>
+<h3>שלושה workflows, אפס שרתים</h3>
+<table>
+  <tr><th>Workflow</th><th>מתי</th><th>מה הוא עושה</th></tr>
+  <tr><td><code>daily_ingest.yml</code></td><td>יומי 05:00 UTC</td><td>שליפה → Bronze (אם יש secrets) → ייצוא JSON → commit ל־main; כשל פותח Issue עם תווית <code>pipeline-failure</code>; concurrency guard מונע ריצות חופפות</td></tr>
+  <tr><td><code>ci.yml</code></td><td>כל push / PR</td><td>קומפילציה, ולידציית נתונים ועקביות מדדים, <code>dbt parse</code> אופליין</td></tr>
+  <tr><td><code>docs-assets.yml</code></td><td>שינוי במקורות תיעוד</td><td>מרנדר את ה־PDF הזה מ־<code>report.html</code> ב־Chrome headless ומייצר אייקוני PWA, ומקמט אותם בעצמו</td></tr>
+</table>
+<h3>הדשבורד עצמו</h3>
+<p><code>docs/index.html</code> ‏(1,723 שורות, בלי build step) הוא אפליקציית PWA סטטית על GitHub Pages:
+דו־לשוני EN/HE עם RTL מלא, Light/Dark עם Dark כברירת מחדל ושמירת העדפה, טאבים לסקירה כללית,
+ניתוח עומק Data &amp; AI/ML, חברות ותפקידים, חוקר משרות פתוחות עם קישורי הגשה חיים וארכיון סגורות.
+ה־service worker עובד network-first ל־HTML ולנתוני JSON — גרסה חדשה ו־snapshot יומי מגיעים בפתיחה הבאה,
+והמטמון הוא רק גיבוי אופליין; cache-first נשמר לאייקונים בלבד. במובייל קוביות ה־KPI קומפקטיות
+וסרגל הטאבים דבוק, כדי שמעבר טאב יהיה נראה מיד.</p>
+
+<h2>10. מקורות נתונים ו־Provenance</h2>
 <table>
   <tr><th>מקור</th><th>לוחות</th><th>משרות IL ייחודיות (23.12.2026)</th><th>מזהה יציב</th></tr>
   <tr><td>Greenhouse Job Board API</td><td class="num">41</td><td class="num">354</td><td><code>id</code></td></tr>
@@ -140,7 +367,7 @@
 במקומו נמדדים מדדים אמיתיים עקיפים: זמן חציוני שמשרה פתוחה, פתיחות/סגירות יומיות ותחלופה.
 הפאנל הוא חתך מייצג של שוק ההייטק הישראלי — לא כלל המשק — והטיית הכיסוי מתועדת בשקיפות.</div>
 
-<h2>3. ממצאי Baseline אמיתיים (23 בדצמבר 2026)</h2>
+<h2>11. ממצאי Baseline אמיתיים (23 בדצמבר 2026)</h2>
 <p>כל המספרים מחושבים מהרשימה הייחודית אחרי dedup לפי <code>job_key</code>, כך שכל חלוקה מסתכמת ל־647.</p>
 
 <h3>משרות פתוחות לפי קטגוריה</h3>
@@ -179,7 +406,7 @@
 <div class="bar-row"><span>Databricks</span><div class="bar-track"><div class="bar-fill teal" style="width:16%"></div></div><span class="num">15.5%</span></div>
 
 <div class="page-break"></div>
-<h2>4. קטלוג מדדי KPI</h2>
+<h2>12. קטלוג מדדי KPI</h2>
 <table>
   <tr><th>KPI</th><th>הגדרה</th><th>מקור (Gold)</th><th>זמינות</th></tr>
   <tr><td><strong>Active Open Jobs</strong></td><td><code>COUNT(DISTINCT job_key)</code> ב־snapshot האחרון</td><td><code>mart_daily_job_flow</code></td><td>זמין (647)</td></tr>
@@ -193,7 +420,7 @@
   <tr><td><strong>Turnover Rate</strong></td><td>סגירות / פתוחות לפי חברה — חלופה עקיפה ל"מספר מועמדים"</td><td><code>mart_top_hiring_companies</code></td><td>מיום 14+</td></tr>
 </table>
 
-<h2>5. טקסונומיית תפקידים דטרמיניסטית</h2>
+<h2>13. טקסונומיית תפקידים דטרמיניסטית</h2>
 <ul>
   <li>מנוהלת כ־seed מגורסן בגיט: <code>dbt/seeds/role_taxonomy.csv</code> ‏(76 כללים עם <code>priority</code>); הוספת כלל היא PR של שורה אחת.</li>
   <li>12 קטגוריות + Other/Unclassified; ‏<code>role_name</code> ספציפי, <code>category</code> רחבה, <code>seniority</code> נפרדת ודגל <code>is_manager</code>.</li>
@@ -203,7 +430,7 @@
   <li>אין סיווג כפוי ואין LLM: 89 כותרות נשארות Other/Unclassified ומוצגות בדוח ביקורת בדשבורד.</li>
 </ul>
 
-<h2>6. החלטות הנדסיות מרכזיות ופשרות</h2>
+<h2>14. החלטות הנדסיות מרכזיות ופשרות</h2>
 <table>
   <tr><th style="width:32%">החלטה</th><th>רציונל ופשרה</th></tr>
   <tr><td><strong>Daily Batch, לא Streaming</strong></td><td>המקורות מתעדכנים בקצב יומי; snapshot יומי ב־GitHub Actions ‏(05:00 UTC) מספיק וזול. ימים שמתפספסים אי אפשר לשחזר — לכן התראת Issue אוטומטית ו־freshness checks.</td></tr>
@@ -215,7 +442,7 @@
   <tr><td><strong>בינארי נוצר ב־CI</strong></td><td>ה־PDF והאייקונים נוצרים ב־GitHub Actions ממקורות טקסט (<code>docs/report.html</code>, <code>scripts/generate_pwa_icons.py</code>) — הריפו נשאר ניתן לשחזור מלא מהקוד.</td></tr>
 </table>
 
-<h2>7. מה הייתי עושה אחרת בקנה מידה גדול</h2>
+<h2>15. מה הייתי עושה אחרת בקנה מידה גדול</h2>
 <ul>
   <li><strong>Object Storage + Auto Loader:</strong> Parquet ל־S3/ADLS/GCS עם Databricks Auto Loader / <code>MERGE</code> במקום batched INSERT דרך SQL connector.</li>
   <li><strong>Per-company closed inference:</strong> השוואה מול ה־snapshot המוצלח האחרון של אותה חברה, לא הגלובלי.</li>
