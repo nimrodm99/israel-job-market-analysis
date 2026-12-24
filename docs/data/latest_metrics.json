@@ -1,50 +1,50 @@
 {
-  "last_updated": "2026-12-23",
-  "total_open_jobs": 647,
-  "total_closed_jobs": 0,
+  "last_updated": "2026-12-24",
+  "total_open_jobs": 643,
+  "total_closed_jobs": 13,
   "companies_tracked": 64,
-  "classified_jobs": 558,
-  "coverage_pct": 86.2,
-  "unclassified_jobs": 89,
-  "manager_jobs": 91,
-  "ai_mentioned_jobs": 233,
-  "ai_mention_share_pct": 36.0,
+  "classified_jobs": 549,
+  "coverage_pct": 85.4,
+  "unclassified_jobs": 94,
+  "manager_jobs": 88,
+  "ai_mentioned_jobs": 230,
+  "ai_mention_share_pct": 35.8,
   "by_ats": {
-    "greenhouse": 354,
-    "comeet": 231,
-    "ashby": 46,
-    "lever": 16
+    "greenhouse": 352,
+    "ashby": 44,
+    "lever": 16,
+    "comeet": 231
   },
   "by_category": [
     {
       "category": "Software",
-      "open_jobs": 123,
-      "ai_jobs": 49,
-      "ai_share_pct": 39.8
+      "open_jobs": 120,
+      "ai_jobs": 46,
+      "ai_share_pct": 38.3
     },
     {
       "category": "Other/Unclassified",
-      "open_jobs": 89,
-      "ai_jobs": 25,
-      "ai_share_pct": 28.1
+      "open_jobs": 94,
+      "ai_jobs": 26,
+      "ai_share_pct": 27.7
     },
     {
       "category": "Product",
-      "open_jobs": 76,
+      "open_jobs": 77,
       "ai_jobs": 34,
-      "ai_share_pct": 44.7
+      "ai_share_pct": 44.2
     },
     {
       "category": "GTM",
-      "open_jobs": 74,
-      "ai_jobs": 21,
-      "ai_share_pct": 28.4
+      "open_jobs": 70,
+      "ai_jobs": 20,
+      "ai_share_pct": 28.6
     },
     {
       "category": "Platform/Infrastructure",
-      "open_jobs": 54,
+      "open_jobs": 53,
       "ai_jobs": 18,
-      "ai_share_pct": 33.3
+      "ai_share_pct": 34.0
     },
     {
       "category": "Finance",
@@ -60,9 +60,9 @@
     },
     {
       "category": "Business Operations",
-      "open_jobs": 41,
+      "open_jobs": 39,
       "ai_jobs": 6,
-      "ai_share_pct": 14.6
+      "ai_share_pct": 15.4
     },
     {
       "category": "Cybersecurity",
@@ -97,13 +97,13 @@
   ],
   "by_role": [
     {
-      "role_name": "Backend Engineer",
-      "category": "Software",
-      "open_jobs": 91
-    },
-    {
       "role_name": "Other/Unclassified",
       "category": "Other/Unclassified",
+      "open_jobs": 94
+    },
+    {
+      "role_name": "Backend Engineer",
+      "category": "Software",
       "open_jobs": 89
     },
     {
@@ -124,7 +124,7 @@
     {
       "role_name": "Account Executive",
       "category": "GTM",
-      "open_jobs": 21
+      "open_jobs": 18
     },
     {
       "role_name": "AI/GenAI Engineer",
@@ -134,7 +134,7 @@
     {
       "role_name": "Operations Manager",
       "category": "Business Operations",
-      "open_jobs": 17
+      "open_jobs": 16
     },
     {
       "role_name": "Project Manager",
@@ -154,11 +154,6 @@
     {
       "role_name": "Accountant",
       "category": "Finance",
-      "open_jobs": 13
-    },
-    {
-      "role_name": "Legal Counsel",
-      "category": "Business Operations",
       "open_jobs": 13
     },
     {
@@ -187,9 +182,9 @@
       "open_jobs": 12
     },
     {
-      "role_name": "Network Engineer",
-      "category": "Platform/Infrastructure",
-      "open_jobs": 11
+      "role_name": "Legal Counsel",
+      "category": "Business Operations",
+      "open_jobs": 12
     },
     {
       "role_name": "Controller",
@@ -202,8 +197,13 @@
       "open_jobs": 10
     },
     {
-      "role_name": "Full Stack Engineer",
-      "category": "Software",
+      "role_name": "Network Engineer",
+      "category": "Platform/Infrastructure",
+      "open_jobs": 10
+    },
+    {
+      "role_name": "Account Manager",
+      "category": "GTM",
       "open_jobs": 9
     },
     {
@@ -222,18 +222,13 @@
       "open_jobs": 8
     },
     {
-      "role_name": "Account Manager",
-      "category": "GTM",
+      "role_name": "Full Stack Engineer",
+      "category": "Software",
       "open_jobs": 8
     },
     {
       "role_name": "Security Researcher",
       "category": "Cybersecurity",
-      "open_jobs": 7
-    },
-    {
-      "role_name": "Technical Support Engineer",
-      "category": "GTM",
       "open_jobs": 7
     },
     {
@@ -252,7 +247,7 @@
       "open_jobs": 6
     },
     {
-      "role_name": "Customer Success Manager",
+      "role_name": "Technical Support Engineer",
       "category": "GTM",
       "open_jobs": 6
     },
@@ -264,6 +259,11 @@
     {
       "role_name": "Investment Advisor",
       "category": "Finance",
+      "open_jobs": 5
+    },
+    {
+      "role_name": "Customer Success Manager",
+      "category": "GTM",
       "open_jobs": 5
     },
     {
@@ -322,6 +322,11 @@
       "open_jobs": 3
     },
     {
+      "role_name": "Business Analyst",
+      "category": "Product",
+      "open_jobs": 3
+    },
+    {
       "role_name": "Technical Program Manager",
       "category": "Product",
       "open_jobs": 2
@@ -344,11 +349,6 @@
     {
       "role_name": "Brand Designer",
       "category": "Design",
-      "open_jobs": 2
-    },
-    {
-      "role_name": "Business Analyst",
-      "category": "Product",
       "open_jobs": 2
     },
     {
@@ -424,11 +424,11 @@
     },
     {
       "seniority": "Senior",
-      "open_jobs": 136
+      "open_jobs": 134
     },
     {
       "seniority": "Manager",
-      "open_jobs": 121
+      "open_jobs": 119
     },
     {
       "seniority": "Lead",
@@ -510,20 +510,6 @@
       "ai_share_pct": 35.7
     },
     {
-      "company": "Lemonade",
-      "ats": "ashby",
-      "open_jobs": 22,
-      "ai_jobs": 11,
-      "ai_share_pct": 50.0
-    },
-    {
-      "company": "Payoneer",
-      "ats": "greenhouse",
-      "open_jobs": 22,
-      "ai_jobs": 9,
-      "ai_share_pct": 40.9
-    },
-    {
       "company": "JFrog",
       "ats": "greenhouse",
       "open_jobs": 21,
@@ -538,11 +524,25 @@
       "ai_share_pct": 38.1
     },
     {
+      "company": "Lemonade",
+      "ats": "ashby",
+      "open_jobs": 20,
+      "ai_jobs": 9,
+      "ai_share_pct": 45.0
+    },
+    {
+      "company": "Payoneer",
+      "ats": "greenhouse",
+      "open_jobs": 20,
+      "ai_jobs": 9,
+      "ai_share_pct": 45.0
+    },
+    {
       "company": "Riskified",
       "ats": "greenhouse",
-      "open_jobs": 19,
+      "open_jobs": 20,
       "ai_jobs": 7,
-      "ai_share_pct": 36.8
+      "ai_share_pct": 35.0
     },
     {
       "company": "AppsFlyer",
@@ -617,20 +617,6 @@
       "ai_share_pct": 35.7
     },
     {
-      "company": "Lemonade",
-      "ats": "ashby",
-      "open_jobs": 22,
-      "ai_jobs": 11,
-      "ai_share_pct": 50.0
-    },
-    {
-      "company": "Payoneer",
-      "ats": "greenhouse",
-      "open_jobs": 22,
-      "ai_jobs": 9,
-      "ai_share_pct": 40.9
-    },
-    {
       "company": "JFrog",
       "ats": "greenhouse",
       "open_jobs": 21,
@@ -645,11 +631,25 @@
       "ai_share_pct": 38.1
     },
     {
+      "company": "Lemonade",
+      "ats": "ashby",
+      "open_jobs": 20,
+      "ai_jobs": 9,
+      "ai_share_pct": 45.0
+    },
+    {
+      "company": "Payoneer",
+      "ats": "greenhouse",
+      "open_jobs": 20,
+      "ai_jobs": 9,
+      "ai_share_pct": 45.0
+    },
+    {
       "company": "Riskified",
       "ats": "greenhouse",
-      "open_jobs": 19,
+      "open_jobs": 20,
       "ai_jobs": 7,
-      "ai_share_pct": 36.8
+      "ai_share_pct": 35.0
     },
     {
       "company": "AppsFlyer",
@@ -680,18 +680,18 @@
       "ai_share_pct": 0.0
     },
     {
+      "company": "Navan",
+      "ats": "greenhouse",
+      "open_jobs": 11,
+      "ai_jobs": 5,
+      "ai_share_pct": 45.5
+    },
+    {
       "company": "groundcover",
       "ats": "comeet",
       "open_jobs": 10,
       "ai_jobs": 2,
       "ai_share_pct": 20.0
-    },
-    {
-      "company": "Navan",
-      "ats": "greenhouse",
-      "open_jobs": 10,
-      "ai_jobs": 5,
-      "ai_share_pct": 50.0
     },
     {
       "company": "WalkMe",
@@ -703,20 +703,13 @@
     {
       "company": "Axonius",
       "ats": "greenhouse",
-      "open_jobs": 8,
-      "ai_jobs": 6,
-      "ai_share_pct": 75.0
+      "open_jobs": 9,
+      "ai_jobs": 7,
+      "ai_share_pct": 77.8
     },
     {
       "company": "ClickHouse",
       "ats": "ashby",
-      "open_jobs": 8,
-      "ai_jobs": 2,
-      "ai_share_pct": 25.0
-    },
-    {
-      "company": "Datadog",
-      "ats": "greenhouse",
       "open_jobs": 8,
       "ai_jobs": 2,
       "ai_share_pct": 25.0
@@ -727,6 +720,13 @@
       "open_jobs": 8,
       "ai_jobs": 3,
       "ai_share_pct": 37.5
+    },
+    {
+      "company": "Datadog",
+      "ats": "greenhouse",
+      "open_jobs": 7,
+      "ai_jobs": 2,
+      "ai_share_pct": 28.6
     },
     {
       "company": "Fireblocks",
@@ -778,14 +778,14 @@
       "ai_share_pct": 16.7
     },
     {
-      "company": "Transmit Security",
+      "company": "Forter",
       "ats": "greenhouse",
-      "open_jobs": 6,
-      "ai_jobs": 5,
-      "ai_share_pct": 83.3
+      "open_jobs": 5,
+      "ai_jobs": 4,
+      "ai_share_pct": 80.0
     },
     {
-      "company": "Forter",
+      "company": "Transmit Security",
       "ats": "greenhouse",
       "open_jobs": 5,
       "ai_jobs": 4,
@@ -890,13 +890,6 @@
       "ai_share_pct": 66.7
     },
     {
-      "company": "DoiT",
-      "ats": "greenhouse",
-      "open_jobs": 2,
-      "ai_jobs": 2,
-      "ai_share_pct": 100.0
-    },
-    {
       "company": "Finout",
       "ats": "ashby",
       "open_jobs": 2,
@@ -960,6 +953,13 @@
       "ai_share_pct": 0.0
     },
     {
+      "company": "DoiT",
+      "ats": "greenhouse",
+      "open_jobs": 1,
+      "ai_jobs": 1,
+      "ai_share_pct": 100.0
+    },
+    {
       "company": "Island",
       "ats": "greenhouse",
       "open_jobs": 1,
@@ -1019,7 +1019,7 @@
   "by_city": [
     {
       "city": "Tel Aviv",
-      "open_jobs": 412
+      "open_jobs": 408
     },
     {
       "city": "Other Israel",
@@ -1085,22 +1085,22 @@
         "share_pct": 46.6
       },
       {
-        "skill": "RAG",
-        "jobs": 17,
-        "share_pct": 29.3
-      },
-      {
-        "skill": "OpenAI / Anthropic",
-        "jobs": 17,
-        "share_pct": 29.3
-      },
-      {
         "skill": "SQL",
         "jobs": 17,
         "share_pct": 29.3
       },
       {
         "skill": "GCP",
+        "jobs": 17,
+        "share_pct": 29.3
+      },
+      {
+        "skill": "RAG",
+        "jobs": 17,
+        "share_pct": 29.3
+      },
+      {
+        "skill": "OpenAI / Anthropic",
         "jobs": 17,
         "share_pct": 29.3
       },
@@ -1135,12 +1135,12 @@
         "share_pct": 19.0
       },
       {
-        "skill": "Kubernetes",
+        "skill": "Airflow",
         "jobs": 10,
         "share_pct": 17.2
       },
       {
-        "skill": "Airflow",
+        "skill": "Kubernetes",
         "jobs": 10,
         "share_pct": 17.2
       },
@@ -1153,8 +1153,18 @@
   },
   "top_unclassified_titles": [
     {
+      "raw_title": "Senior Security Operations Engineer",
+      "title_en": "Senior Security Operations Engineer",
+      "count": 1
+    },
+    {
       "raw_title": "Talent Network - Didn't See the Role You Were Looking for? Apply Here!",
       "title_en": "Talent Network - Didn't See the Role You Were Looking for? Apply Here!",
+      "count": 1
+    },
+    {
+      "raw_title": "Support Enablement Engineer",
+      "title_en": "Support Enablement Engineer",
       "count": 1
     },
     {
@@ -1165,6 +1175,11 @@
     {
       "raw_title": "Partnerships Operations",
       "title_en": "Partnerships Operations",
+      "count": 1
+    },
+    {
+      "raw_title": "Senior Network Technical Lead",
+      "title_en": "Senior Network Technical Lead",
       "count": 1
     },
     {
@@ -1260,21 +1275,6 @@
     {
       "raw_title": "Capital Markets Compliance & Risk Lead | Senior Manager / Director",
       "title_en": "Capital Markets Compliance & Risk Lead | Senior Manager / Director",
-      "count": 1
-    },
-    {
-      "raw_title": "Director – Operational Excellence, Banking Sector",
-      "title_en": "Director – Operational Excellence, Banking Sector",
-      "count": 1
-    },
-    {
-      "raw_title": "Risk & Control Advisory Manager",
-      "title_en": "Risk & Control Advisory Manager",
-      "count": 1
-    },
-    {
-      "raw_title": "Sustainability Consultant",
-      "title_en": "Sustainability Consultant",
       "count": 1
     }
   ]
