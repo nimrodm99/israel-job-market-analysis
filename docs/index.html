@@ -1674,7 +1674,20 @@
 
     // PWA: service worker + install prompt (Android/Chrome) + iOS fallback
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      // updateViaCache 'none': always check the network for a new sw.js so
+      // deploys reach installed apps promptly instead of after the HTTP
+      // cache expires. When a new worker takes control, reload once so the
+      // fresh HTML is what the user sees (guard prevents reload loops).
+      let swReloaded = false;
+      const hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (swReloaded || !hadController) return;
+        swReloaded = true;
+        window.location.reload();
+      });
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => { reg.update().catch(() => {}); })
+        .catch(() => {});
     }
     const installBtn = document.getElementById('install-app-btn');
     const installHint = document.getElementById('install-hint');
