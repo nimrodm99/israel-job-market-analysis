@@ -560,6 +560,21 @@
 
       .tab-panel { scroll-margin-top: 52px; }
     }
+    /* Phone in landscape: width exceeds 640px but height is small.
+       Mirror the portrait mobile behaviour — static header, sticky
+       tab bar — so tab taps can scroll to the tab content. */
+    @media (pointer: coarse) and (max-height: 500px) {
+      .topbar { position: static; }
+      .tabs-bar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        box-shadow: var(--shadow-md);
+      }
+      .tab-btn { padding: 9px 10px; font-size: 0.82rem; border-bottom-width: 3px; }
+      .tab-btn.active { background: var(--blue-soft); }
+      .tab-panel { scroll-margin-top: 52px; }
+    }
   </style>
 </head>
 <body>
@@ -973,12 +988,19 @@
             - (tabsInner.clientWidth - btn.offsetWidth) / 2;
           tabsInner.scrollBy({ left: delta, behavior: 'smooth' });
         }
-        // On mobile, scroll to the tab content (below the sticky tab bar)
-        // so it is obvious the content below changed.
-        if (!alreadyActive && window.matchMedia('(max-width: 640px)').matches) {
+        // On mobile (portrait, or landscape where width > 640px but
+        // height is small), scroll to the tab content below the sticky
+        // tab bar so it is obvious the content below changed.
+        const isMobile = window.matchMedia(
+          '(max-width: 640px), (pointer: coarse) and (max-height: 500px)'
+        ).matches;
+        if (!alreadyActive && isMobile) {
           const tabsBar = document.querySelector('.tabs-bar');
+          const stickyOffset = tabsBar
+            && getComputedStyle(tabsBar).position === 'sticky'
+            ? tabsBar.offsetHeight : 0;
           const y = panel.getBoundingClientRect().top + window.scrollY
-            - (tabsBar ? tabsBar.offsetHeight : 0) - 8;
+            - stickyOffset - 8;
           window.scrollTo({ top: Math.max(y, 0), behavior: 'smooth' });
         }
       });
