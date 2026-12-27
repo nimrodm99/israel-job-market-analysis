@@ -1,32 +1,32 @@
 {
-  "last_updated": "2026-12-26",
-  "total_open_jobs": 647,
-  "total_closed_jobs": 17,
+  "last_updated": "2026-12-27",
+  "total_open_jobs": 646,
+  "total_closed_jobs": 24,
   "companies_tracked": 64,
   "classified_jobs": 550,
-  "coverage_pct": 85.0,
-  "unclassified_jobs": 97,
+  "coverage_pct": 85.1,
+  "unclassified_jobs": 96,
   "manager_jobs": 86,
-  "ai_mentioned_jobs": 231,
-  "ai_mention_share_pct": 35.7,
+  "ai_mentioned_jobs": 230,
+  "ai_mention_share_pct": 35.6,
   "by_ats": {
-    "greenhouse": 354,
+    "greenhouse": 352,
     "ashby": 45,
     "lever": 16,
-    "comeet": 232
+    "comeet": 233
   },
   "by_category": [
     {
       "category": "Software",
-      "open_jobs": 121,
-      "ai_jobs": 47,
-      "ai_share_pct": 38.8
+      "open_jobs": 122,
+      "ai_jobs": 48,
+      "ai_share_pct": 39.3
     },
     {
       "category": "Other/Unclassified",
-      "open_jobs": 97,
-      "ai_jobs": 27,
-      "ai_share_pct": 27.8
+      "open_jobs": 96,
+      "ai_jobs": 26,
+      "ai_share_pct": 27.1
     },
     {
       "category": "Product",
@@ -42,27 +42,27 @@
     },
     {
       "category": "Platform/Infrastructure",
-      "open_jobs": 53,
-      "ai_jobs": 18,
-      "ai_share_pct": 34.0
-    },
-    {
-      "category": "Finance",
-      "open_jobs": 45,
-      "ai_jobs": 6,
-      "ai_share_pct": 13.3
+      "open_jobs": 52,
+      "ai_jobs": 17,
+      "ai_share_pct": 32.7
     },
     {
       "category": "AI/ML",
+      "open_jobs": 46,
+      "ai_jobs": 44,
+      "ai_share_pct": 95.7
+    },
+    {
+      "category": "Finance",
       "open_jobs": 44,
-      "ai_jobs": 43,
-      "ai_share_pct": 97.7
+      "ai_jobs": 6,
+      "ai_share_pct": 13.6
     },
     {
       "category": "Business Operations",
-      "open_jobs": 40,
-      "ai_jobs": 6,
-      "ai_share_pct": 15.0
+      "open_jobs": 39,
+      "ai_jobs": 5,
+      "ai_share_pct": 12.8
     },
     {
       "category": "Cybersecurity",
@@ -99,12 +99,12 @@
     {
       "role_name": "Other/Unclassified",
       "category": "Other/Unclassified",
-      "open_jobs": 97
+      "open_jobs": 96
     },
     {
       "role_name": "Backend Engineer",
       "category": "Software",
-      "open_jobs": 89
+      "open_jobs": 90
     },
     {
       "role_name": "Product Manager",
@@ -144,11 +144,11 @@
     {
       "role_name": "DevOps Engineer",
       "category": "Platform/Infrastructure",
-      "open_jobs": 14
+      "open_jobs": 13
     },
     {
-      "role_name": "FP&A Analyst",
-      "category": "Finance",
+      "role_name": "Data Scientist",
+      "category": "AI/ML",
       "open_jobs": 13
     },
     {
@@ -162,13 +162,13 @@
       "open_jobs": 12
     },
     {
-      "role_name": "Data Scientist",
-      "category": "AI/ML",
+      "role_name": "Marketing Manager",
+      "category": "GTM",
       "open_jobs": 12
     },
     {
-      "role_name": "Marketing Manager",
-      "category": "GTM",
+      "role_name": "FP&A Analyst",
+      "category": "Finance",
       "open_jobs": 12
     },
     {
@@ -184,7 +184,7 @@
     {
       "role_name": "Legal Counsel",
       "category": "Business Operations",
-      "open_jobs": 12
+      "open_jobs": 11
     },
     {
       "role_name": "Controller",
@@ -352,6 +352,11 @@
       "open_jobs": 2
     },
     {
+      "role_name": "Data Analyst",
+      "category": "Data",
+      "open_jobs": 2
+    },
+    {
       "role_name": "Product Owner",
       "category": "Product",
       "open_jobs": 2
@@ -387,17 +392,12 @@
       "open_jobs": 1
     },
     {
-      "role_name": "Data Analyst",
-      "category": "Data",
+      "role_name": "MLOps Engineer",
+      "category": "AI/ML",
       "open_jobs": 1
     },
     {
       "role_name": "BI Developer",
-      "category": "Data",
-      "open_jobs": 1
-    },
-    {
-      "role_name": "Product Analyst",
       "category": "Data",
       "open_jobs": 1
     },
@@ -420,7 +420,7 @@
   "by_seniority": [
     {
       "seniority": "Unknown",
-      "open_jobs": 298
+      "open_jobs": 297
     },
     {
       "seniority": "Senior",
@@ -461,6 +461,13 @@
   ],
   "top_companies": [
     {
+      "company": "Discount Bank",
+      "ats": "comeet",
+      "open_jobs": 51,
+      "ai_jobs": 1,
+      "ai_share_pct": 2.0
+    },
+    {
       "company": "CommIT",
       "ats": "comeet",
       "open_jobs": 50,
@@ -468,18 +475,11 @@
       "ai_share_pct": 34.0
     },
     {
-      "company": "Discount Bank",
-      "ats": "comeet",
-      "open_jobs": 50,
-      "ai_jobs": 1,
-      "ai_share_pct": 2.0
-    },
-    {
       "company": "Cato Networks",
       "ats": "greenhouse",
-      "open_jobs": 40,
+      "open_jobs": 39,
       "ai_jobs": 11,
-      "ai_share_pct": 27.5
+      "ai_share_pct": 28.2
     },
     {
       "company": "KPMG Israel",
@@ -492,8 +492,8 @@
       "company": "Nebius",
       "ats": "greenhouse",
       "open_jobs": 39,
-      "ai_jobs": 18,
-      "ai_share_pct": 46.2
+      "ai_jobs": 17,
+      "ai_share_pct": 43.6
     },
     {
       "company": "VAST Data",
@@ -505,9 +505,9 @@
     {
       "company": "Wiz",
       "ats": "greenhouse",
-      "open_jobs": 28,
+      "open_jobs": 27,
       "ai_jobs": 10,
-      "ai_share_pct": 35.7
+      "ai_share_pct": 37.0
     },
     {
       "company": "Payoneer",
@@ -515,6 +515,13 @@
       "open_jobs": 24,
       "ai_jobs": 10,
       "ai_share_pct": 41.7
+    },
+    {
+      "company": "Riskified",
+      "ats": "greenhouse",
+      "open_jobs": 22,
+      "ai_jobs": 9,
+      "ai_share_pct": 40.9
     },
     {
       "company": "Via",
@@ -538,25 +545,18 @@
       "ai_share_pct": 42.9
     },
     {
-      "company": "Riskified",
-      "ats": "greenhouse",
-      "open_jobs": 20,
-      "ai_jobs": 7,
-      "ai_share_pct": 35.0
-    },
-    {
-      "company": "AppsFlyer",
-      "ats": "greenhouse",
-      "open_jobs": 17,
-      "ai_jobs": 6,
-      "ai_share_pct": 35.3
-    },
-    {
       "company": "NICE",
       "ats": "greenhouse",
       "open_jobs": 17,
       "ai_jobs": 10,
       "ai_share_pct": 58.8
+    },
+    {
+      "company": "AppsFlyer",
+      "ats": "greenhouse",
+      "open_jobs": 16,
+      "ai_jobs": 6,
+      "ai_share_pct": 37.5
     },
     {
       "company": "Similarweb",
@@ -568,6 +568,13 @@
   ],
   "all_companies": [
     {
+      "company": "Discount Bank",
+      "ats": "comeet",
+      "open_jobs": 51,
+      "ai_jobs": 1,
+      "ai_share_pct": 2.0
+    },
+    {
       "company": "CommIT",
       "ats": "comeet",
       "open_jobs": 50,
@@ -575,18 +582,11 @@
       "ai_share_pct": 34.0
     },
     {
-      "company": "Discount Bank",
-      "ats": "comeet",
-      "open_jobs": 50,
-      "ai_jobs": 1,
-      "ai_share_pct": 2.0
-    },
-    {
       "company": "Cato Networks",
       "ats": "greenhouse",
-      "open_jobs": 40,
+      "open_jobs": 39,
       "ai_jobs": 11,
-      "ai_share_pct": 27.5
+      "ai_share_pct": 28.2
     },
     {
       "company": "KPMG Israel",
@@ -599,8 +599,8 @@
       "company": "Nebius",
       "ats": "greenhouse",
       "open_jobs": 39,
-      "ai_jobs": 18,
-      "ai_share_pct": 46.2
+      "ai_jobs": 17,
+      "ai_share_pct": 43.6
     },
     {
       "company": "VAST Data",
@@ -612,9 +612,9 @@
     {
       "company": "Wiz",
       "ats": "greenhouse",
-      "open_jobs": 28,
+      "open_jobs": 27,
       "ai_jobs": 10,
-      "ai_share_pct": 35.7
+      "ai_share_pct": 37.0
     },
     {
       "company": "Payoneer",
@@ -622,6 +622,13 @@
       "open_jobs": 24,
       "ai_jobs": 10,
       "ai_share_pct": 41.7
+    },
+    {
+      "company": "Riskified",
+      "ats": "greenhouse",
+      "open_jobs": 22,
+      "ai_jobs": 9,
+      "ai_share_pct": 40.9
     },
     {
       "company": "Via",
@@ -645,25 +652,18 @@
       "ai_share_pct": 42.9
     },
     {
-      "company": "Riskified",
-      "ats": "greenhouse",
-      "open_jobs": 20,
-      "ai_jobs": 7,
-      "ai_share_pct": 35.0
-    },
-    {
-      "company": "AppsFlyer",
-      "ats": "greenhouse",
-      "open_jobs": 17,
-      "ai_jobs": 6,
-      "ai_share_pct": 35.3
-    },
-    {
       "company": "NICE",
       "ats": "greenhouse",
       "open_jobs": 17,
       "ai_jobs": 10,
       "ai_share_pct": 58.8
+    },
+    {
+      "company": "AppsFlyer",
+      "ats": "greenhouse",
+      "open_jobs": 16,
+      "ai_jobs": 6,
+      "ai_share_pct": 37.5
     },
     {
       "company": "Similarweb",
@@ -778,13 +778,6 @@
       "ai_share_pct": 16.7
     },
     {
-      "company": "Transmit Security",
-      "ats": "greenhouse",
-      "open_jobs": 5,
-      "ai_jobs": 4,
-      "ai_share_pct": 80.0
-    },
-    {
       "company": "BigID",
       "ats": "greenhouse",
       "open_jobs": 4,
@@ -821,6 +814,13 @@
     },
     {
       "company": "Taboola",
+      "ats": "greenhouse",
+      "open_jobs": 4,
+      "ai_jobs": 2,
+      "ai_share_pct": 50.0
+    },
+    {
+      "company": "Transmit Security",
       "ats": "greenhouse",
       "open_jobs": 4,
       "ai_jobs": 2,
@@ -1039,7 +1039,7 @@
     },
     {
       "city": "Herzliya",
-      "open_jobs": 22
+      "open_jobs": 21
     },
     {
       "city": "Raanana",
@@ -1067,87 +1067,87 @@
     }
   ],
   "data_ai_deep_dive": {
-    "total_jobs": 58,
+    "total_jobs": 60,
     "top_skills": [
       {
         "skill": "Python",
-        "jobs": 36,
-        "share_pct": 62.1
+        "jobs": 39,
+        "share_pct": 65.0
       },
       {
         "skill": "LLM / GenAI",
         "jobs": 31,
-        "share_pct": 53.4
+        "share_pct": 51.7
       },
       {
         "skill": "AWS",
-        "jobs": 27,
-        "share_pct": 46.6
+        "jobs": 28,
+        "share_pct": 46.7
       },
       {
         "skill": "SQL",
-        "jobs": 17,
-        "share_pct": 29.3
+        "jobs": 19,
+        "share_pct": 31.7
       },
       {
         "skill": "GCP",
         "jobs": 17,
-        "share_pct": 29.3
+        "share_pct": 28.3
       },
       {
         "skill": "RAG",
         "jobs": 17,
-        "share_pct": 29.3
+        "share_pct": 28.3
       },
       {
         "skill": "OpenAI / Anthropic",
         "jobs": 17,
-        "share_pct": 29.3
+        "share_pct": 28.3
       },
       {
         "skill": "Azure",
         "jobs": 15,
-        "share_pct": 25.9
+        "share_pct": 25.0
       },
       {
         "skill": "Go",
         "jobs": 14,
-        "share_pct": 24.1
+        "share_pct": 23.3
+      },
+      {
+        "skill": "Spark",
+        "jobs": 13,
+        "share_pct": 21.7
       },
       {
         "skill": "LangChain / LangGraph",
         "jobs": 13,
-        "share_pct": 22.4
+        "share_pct": 21.7
       },
       {
-        "skill": "Spark",
-        "jobs": 12,
-        "share_pct": 20.7
+        "skill": "Airflow",
+        "jobs": 11,
+        "share_pct": 18.3
       },
       {
         "skill": "Docker",
         "jobs": 11,
-        "share_pct": 19.0
+        "share_pct": 18.3
       },
       {
         "skill": "PyTorch",
         "jobs": 11,
-        "share_pct": 19.0
+        "share_pct": 18.3
       },
       {
-        "skill": "Airflow",
+        "skill": "Databricks",
         "jobs": 10,
-        "share_pct": 17.2
+        "share_pct": 16.7
       },
       {
         "skill": "Kubernetes",
         "jobs": 10,
-        "share_pct": 17.2
-      },
-      {
-        "skill": "Databricks",
-        "jobs": 9,
-        "share_pct": 15.5
+        "share_pct": 16.7
       }
     ]
   },
@@ -1200,6 +1200,11 @@
     {
       "raw_title": "Manager I, Engineering - Sensitive Data Scanner",
       "title_en": "Manager I, Engineering - Sensitive Data Scanner",
+      "count": 1
+    },
+    {
+      "raw_title": "יועצי.ות השקעות להתמחות בבנק דיסקונט",
+      "title_en": "יועצי.ות השקעות להתמחות בבנק דיסקונט",
       "count": 1
     },
     {
@@ -1270,11 +1275,6 @@
     {
       "raw_title": "Technical Success Manager",
       "title_en": "Technical Success Manager",
-      "count": 1
-    },
-    {
-      "raw_title": "VP of Professional Services",
-      "title_en": "VP of Professional Services",
       "count": 1
     }
   ]
