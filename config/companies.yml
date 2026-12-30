@@ -359,3 +359,310 @@ companies:
     ats: ashby
     onboarding_date: "2026-12-23"
     enabled: true
+
+  # --- Wave 3 expansion (2026-12-30): verified Israel roles on public ATS APIs ---
+  - slug: monday.com
+    company_name: monday.com
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: aidocmedical
+    company_name: Aidoc
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: wonderful
+    company_name: Wonderful
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: chainalysis-careers
+    company_name: Chainalysis
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: glow
+    company_name: Glow
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: irregular
+    company_name: Irregular
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: 1password
+    company_name: 1Password
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: safebreach
+    company_name: SafeBreach
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: viz.ai
+    company_name: Viz.ai
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: oak
+    company_name: Oak
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: moonactive
+    company_name: Moon Active
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: airwallex
+    company_name: Airwallex
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: biocatch
+    company_name: BioCatch
+    ats: lever
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: bluevineisrael
+    company_name: Bluevine
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: apiiro
+    company_name: Apiiro
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: menlosecurity
+    company_name: Menlo Security
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: bay
+    company_name: Bay AI
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: harmony
+    company_name: Harmony
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: omnea
+    company_name: Omnea
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: legitsecurity
+    company_name: Legit Security
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: pendo
+    company_name: Pendo
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: jamf
+    company_name: Jamf
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: telnyx54
+    company_name: Telnyx
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: sayari
+    company_name: Sayari
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: descope
+    company_name: Descope
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: cognition
+    company_name: Cognition
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: singular
+    company_name: Singular
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: sisense
+    company_name: Sisense
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: asteralabs
+    company_name: Astera Labs
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: scaleops
+    company_name: ScaleOps
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: nextinsurance66
+    company_name: Next Insurance
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: ora
+    company_name: Ora Labs
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: honeybook
+    company_name: HoneyBook
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: echo.ai
+    company_name: Echo
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: doorloop
+    company_name: DoorLoop
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: zafran-security
+    company_name: Zafran Security
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: tavily
+    company_name: Tavily
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: empathy
+    company_name: Empathy
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: tipaltisolutions
+    company_name: Tipalti
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: sensi-ai
+    company_name: Sensi.AI
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: huskeys
+    company_name: Huskeys
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: myheritage
+    company_name: MyHeritage
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: helloheart
+    company_name: Hello Heart
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: wayve
+    company_name: Wayve
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: lendbuzz
+    company_name: Lendbuzz
+    ats: lever
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: mettel
+    company_name: MetTel
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: como
+    company_name: Como
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: tenableinc
+    company_name: Tenable
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: stencil
+    company_name: Stencil
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: 4M
+    company_name: 4M Analytics
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: metropolis
+    company_name: Metropolis
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: partnerize
+    company_name: Partnerize
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: aquant
+    company_name: Aquant
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: zoox
+    company_name: Zoox
+    ats: lever
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: augury
+    company_name: Augury
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: blackduck
+    company_name: Black Duck
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: facetune
+    company_name: Facetune
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: guardz
+    company_name: Guardz
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: scopely
+    company_name: Scopely
+    ats: greenhouse
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: human
+    company_name: HUMAN
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true
+  - slug: enclave
+    company_name: Enclave
+    ats: ashby
+    onboarding_date: "2026-12-30"
+    enabled: true

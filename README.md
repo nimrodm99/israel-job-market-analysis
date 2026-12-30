@@ -59,7 +59,7 @@ All data comes from **real, publicly documented, keyless employer ATS APIs** —
 - **LinkedIn:** Forbidden by ToS and blocked against automated collection.
 - **Israeli job boards (AllJobs, Drushim, JobMaster):** No documented public API or RSS feed; excluded to keep provenance 100% legitimate.
 - **Applicant count metric:** Only available inside LinkedIn; intentionally omitted and replaced with indirect proxies (`median_days_open`, daily churn, AI/ML mention share).
-- **Scope note:** This warehouse tracks a representative panel of 64 Israeli tech companies, global R&D centers and finance employers and global R&D centers in Israel — not the entire Israeli labor market.
+- **Scope note:** This warehouse tracks a representative panel of 125 Israeli tech companies, global R&D centers and finance employers and global R&D centers in Israel — not the entire Israeli labor market.
 
 ## Baseline Snapshot Highlights (2026-12-23)
 
@@ -72,7 +72,7 @@ All data comes from **real, publicly documented, keyless employer ATS APIs** —
 ## Project Structure
 
 ```text
-├── config/companies.yml                  # Verified 64-company panel & onboarding_date
+├── config/companies.yml                  # Verified 125-company panel & onboarding_date
 ├── ingestion/
 │   ├── fetch_jobs.py                     # Polite API fetcher -> atomic JSONL snapshot
 │   └── load_to_databricks.py             # Idempotent Delta Bronze loader
