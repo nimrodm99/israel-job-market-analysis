@@ -14,7 +14,22 @@
       "Banking": 24,
       "Design": 23,
       "QA": 14
+    },
+    "2027-01": {
+      "Other/Unclassified": 233,
+      "Software": 201,
+      "GTM": 125,
+      "Product": 101,
+      "Platform/Infrastructure": 72,
+      "AI/ML": 71,
+      "Cybersecurity": 69,
+      "Finance": 51,
+      "Business Operations": 43,
+      "Banking": 24,
+      "Data": 23,
+      "Design": 23,
+      "QA": 14
     }
   },
-  "last_updated": "2026-12-31"
+  "last_updated": "2027-01-01"
 }
